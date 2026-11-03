@@ -19,7 +19,8 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @Entity
-@Table(name = "bancaTccMembro", uniqueConstraints = @UniqueConstraint(
+@Table(name = "bancaTccMembro",
+        uniqueConstraints = @UniqueConstraint(
                 name = "ukBancaTccMembroTccProfessor", columnNames = {"tccId", "professorId"})
 )
 public class BancaTccMembro extends SqlServerBaseEntity {

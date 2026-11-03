@@ -22,7 +22,7 @@ public class CadastrarCursoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM CURSO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Cadastra um curso",
             description = "Cria o curso e devolve o uid gerado. Sem 'ativo', o curso é cadastrado como ativo.")
     public Uid cadastrar(@Valid @RequestBody CadastrarCursoParamsV1 params) {

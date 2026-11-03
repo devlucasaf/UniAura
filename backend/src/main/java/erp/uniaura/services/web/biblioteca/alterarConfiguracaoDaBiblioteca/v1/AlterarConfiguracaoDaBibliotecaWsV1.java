@@ -21,7 +21,7 @@ public class AlterarConfiguracaoDaBibliotecaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA OS PARÂMETROS DA BIBLIOTECA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_BIBLIOTECARIO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_BIBLIOTECARIO'"})
     @Operation(summary = "Altera os parâmetros da biblioteca",
             description = "Grava os prazos de empréstimo, os limites e o valor da multa por dia; vale para os empréstimos feitos a partir dali. Erro 422 se a configuração não tiver sido inicializada.")
     public void alterar(@Valid @RequestBody AlterarConfiguracaoDaBibliotecaParamsV1 params) {

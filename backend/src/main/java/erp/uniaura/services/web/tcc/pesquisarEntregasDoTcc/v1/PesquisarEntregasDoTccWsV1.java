@@ -20,6 +20,7 @@ public class PesquisarEntregasDoTccWsV1 extends BaseWs {
 
     private final PesquisarEntregasDoTccServiceV1 pesquisarEntregasDoTccServiceV1;
 
+    // --- ENDPOINT QUE LISTA AS ENTREGAS DE UM TCC DE FORMA PAGINADA ---
     @GetMapping
     @IsAuthenticated
     @Operation(summary = "Pesquisa as entregas de um TCC de forma paginada",

@@ -21,7 +21,7 @@ public class PesquisarMateriaisDaTurmaDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS MATERIAIS DA DISCIPLINA NA TURMA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR", "ROLE_ALUNO", "ROLE_RESPONSAVEL"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Pesquisa os materiais de uma disciplina em uma turma",
             description = "Lista os materiais didáticos da disciplina ('disciplinaUid') na turma ('turmaUid'). A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo), por padrão os mais recentes primeiro. Sem materiais, devolve a lista vazia.")

@@ -21,7 +21,7 @@ public class RemoverParticipanteDaReuniaoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN REMOVEM CONVOCADOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Remove um convocado da reunião do colegiado",
             description = "Retira o usuário da lista de convocados de uma reunião ainda AGENDADA. "
                     + "Erro 422 se a reunião ou o usuário não existirem, se a reunião já foi realizada ou cancelada ou se o usuário não foi convocado.")

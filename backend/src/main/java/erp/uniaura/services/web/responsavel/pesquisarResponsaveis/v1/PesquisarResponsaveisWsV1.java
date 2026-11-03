@@ -21,7 +21,7 @@ public class PesquisarResponsaveisWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS RESPONSÁVEIS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa responsáveis de forma paginada",
             description = "Lista os responsáveis, opcionalmente filtrando por parentesco. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). O retorno traz o total e a página pedida.")

@@ -27,7 +27,7 @@ public class RegistrarAtendimentoDeAcompanhamentoServiceV1 extends BaseService {
     // --- ACRESCENTA UM REGISTRO AO HISTÓRICO DE UM ACOMPANHAMENTO EM ANDAMENTO, TENDO COMO AUTOR O USUÁRIO LOGADO ---
     @Transactional
     public Uid registrar(Long usuarioId, RegistrarAtendimentoDeAcompanhamentoParamsV1 params) {
-        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarPorUid(params.getAcompanhamentoUid());
+        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarAcompanhamentoEspecialPorUid(params.getAcompanhamentoUid());
 
         if (acompanhamento.getStatus() == StatusAcompanhamento.ENCERRADO) {
             throw new BusinessException("Acompanhamento encerrado não aceita novos registros.");

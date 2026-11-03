@@ -17,10 +17,19 @@ public class CadastrarUsuarioServiceV1 extends BaseService {
 
     private final CriarUsuarioComponent criarUsuarioComponent;
 
+    // --- CRIA O USUÁRIO COM OS DADOS INFORMADOS ---
     @Transactional
     public Uid cadastrar(CadastrarUsuarioParamsV1 params) {
-        Usuario usuario = criarUsuarioComponent.criar(params.getNome(), params.getEmail(), params.getSenha(),
-                params.getCpf(), params.getTelefone(), params.getDataNascimento(), params.getAtivo(), params.getRole());
+        Usuario usuario = criarUsuarioComponent.criar(
+                params.getNome(),
+                params.getEmail(),
+                params.getSenha(),
+                params.getCpf(),
+                params.getTelefone(),
+                params.getDataNascimento(),
+                params.getAtivo(),
+                params.getRole()
+        );
 
         return new Uid(usuario.getUid());
     }

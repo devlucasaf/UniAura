@@ -15,7 +15,7 @@ import java.time.temporal.ChronoUnit;
 @Component
 public class CalcularMultaDaMensalidadeComponent extends BaseComponent {
 
-    private static final int        ESCALA                  = 2;
+    private static final int ESCALA = 2;
     private static final BigDecimal PERCENTUAL_MULTA_ATRASO = new BigDecimal("0.02");
     private static final BigDecimal PERCENTUAL_JUROS_AO_DIA = new BigDecimal("0.00033");
 

@@ -22,7 +22,7 @@ public class CadastrarResponsavelWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM RESPONSÁVEL E SEU USUÁRIO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Cadastra um responsável",
             description = "Cria o responsável e o usuário vinculado (com perfil RESPONSAVEL) e devolve o uid do responsável. "
                     + "Erro 422 se já existir usuário com o mesmo e-mail.")

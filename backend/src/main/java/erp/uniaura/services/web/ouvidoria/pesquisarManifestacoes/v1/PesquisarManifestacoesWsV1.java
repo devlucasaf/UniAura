@@ -21,7 +21,7 @@ public class PesquisarManifestacoesWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA A FILA DE MANIFESTAÇÕES DA OUVIDORIA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa a fila de manifestações da ouvidoria de forma paginada",
             description = "Lista as manifestações de todos os autores, filtrando opcionalmente por status e tipo. O nome do autor não é devolvido nas manifestações anônimas. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")

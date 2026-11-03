@@ -2,11 +2,15 @@ package erp.uniaura.services.common.biblioteca;
 
 import cloudsupport.services.BaseComponent;
 
+import erp.uniaura.infra.email.EmailService;
 import erp.uniaura.persistence.entities.Exemplar;
 import erp.uniaura.persistence.entities.Livro;
 import erp.uniaura.persistence.entities.Reserva;
 import erp.uniaura.persistence.entities.StatusExemplar;
 import erp.uniaura.persistence.entities.StatusReserva;
+import erp.uniaura.persistence.entities.TipoNotificacao;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.notificacao.CriarNotificacaoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,6 +27,8 @@ public class ExpirarReservasNaoRetiradasComponent extends BaseComponent {
     private static final int PRAZO_DE_RETIRADA_DA_RESERVA_EM_DIAS = 2;
 
     private final ReordenarFilaDeReservasComponent reordenarFilaDeReservasComponent;
+    private final EmailService emailService;
+    private final CriarNotificacaoComponent criarNotificacaoComponent;
 
     // --- RESERVAS CUJO PRAZO DE RETIRADA PASSOU EXPIRAM, E O EXEMPLAR VAI PARA O PRÓXIMO DA FILA OU FICA DISPONÍVEL ---
     @Transactional
@@ -74,6 +80,12 @@ public class ExpirarReservasNaoRetiradasComponent extends BaseComponent {
 
             proxima.setPrazoRetirada(LocalDateTime.now().plusDays(PRAZO_DE_RETIRADA_DA_RESERVA_EM_DIAS));
             proxima.merge();
+
+            Usuario usuario = proxima.getUsuario();
+
+            emailService.notificarReservaDisponivel(usuario.getEmail(), usuario.getNome(), livro.getTitulo(), proxima.getPrazoRetirada());
+            criarNotificacaoComponent.criar(usuario, TipoNotificacao.BIBLIOTECA, "Livro reservado disponível",
+                    "O livro \"" + livro.getTitulo() + "\" está disponível para retirada.", "/portal-do-aluno/biblioteca/minhas-reservas");
         }
     }
 }

@@ -8,11 +8,12 @@ public enum TipoEntregaTcc {
     PARCIAL,
     VERSAO_FINAL;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O TIPO DE ENTREGA DO TCC A PARTIR DO ID GRAVADO ---
     public static Optional<TipoEntregaTcc> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

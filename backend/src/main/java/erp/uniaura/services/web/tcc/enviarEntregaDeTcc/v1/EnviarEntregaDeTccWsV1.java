@@ -23,6 +23,7 @@ public class EnviarEntregaDeTccWsV1 extends BaseWs {
 
     private final EnviarEntregaDeTccServiceV1 enviarEntregaDeTccServiceV1;
 
+    // --- ENDPOINT QUE ENVIA UMA ENTREGA DO TCC ---
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @IsAuthenticated
     @Operation(summary = "Envia uma entrega do TCC (projeto, parcial ou versão final)",

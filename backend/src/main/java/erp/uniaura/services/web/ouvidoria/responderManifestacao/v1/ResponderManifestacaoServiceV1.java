@@ -6,7 +6,9 @@ import cloudsupport.services.BusinessException;
 import erp.uniaura.persistence.entities.Manifestacao;
 import erp.uniaura.persistence.entities.RespostaManifestacao;
 import erp.uniaura.persistence.entities.StatusManifestacao;
+import erp.uniaura.persistence.entities.TipoNotificacao;
 import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.notificacao.CriarNotificacaoComponent;
 import erp.uniaura.services.common.ouvidoria.BuscarManifestacaoComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
@@ -36,6 +38,7 @@ public class ResponderManifestacaoServiceV1 extends BaseService {
 
     private final BuscarManifestacaoComponent buscarManifestacaoComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
+    private final CriarNotificacaoComponent criarNotificacaoComponent;
 
     // --- RESPONDE A MANIFESTAÇÃO VALIDANDO A TRANSIÇÃO DE STATUS E GRAVANDO O HISTÓRICO ---
     @Transactional
@@ -84,5 +87,11 @@ public class ResponderManifestacaoServiceV1 extends BaseService {
         resposta.setMensagem(params.getMensagem());
         resposta.setVisivelParaAutor(!Boolean.FALSE.equals(params.getVisivelParaAutor()));
         resposta.persist();
+
+        // --- QUEM ABRIU LOGADO É AVISADO DA RESPOSTA; MANIFESTAÇÃO DO SITE NÃO TEM USUÁRIO E ACOMPANHA PELO PROTOCOLO ---
+        if (Boolean.TRUE.equals(resposta.getVisivelParaAutor()) && manifestacao.getAutor() != null) {
+            criarNotificacaoComponent.criar(manifestacao.getAutor(), TipoNotificacao.OUVIDORIA, "Sua manifestação foi respondida",
+                    "A ouvidoria respondeu a manifestação " + manifestacao.getProtocolo() + ".", null);
+        }
     }
 }

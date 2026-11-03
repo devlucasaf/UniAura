@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -26,6 +27,7 @@ public class Material extends SqlServerBaseEntity {
 
     @Column(name = "descricao", length = 2000)
     private String descricao;
+
     @Column(name = "tipo", nullable = false, length = 20)
     private TipoMaterial tipo;
 

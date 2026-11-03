@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @Setter
 public class AlterarAtividadeParamsV1 {
 
-    @Schema(description = "Identificador público da atividade a alterar")
+    @Schema(description = "Identificador público da atividade a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid da atividade é obrigatório.")
     private Long uid;
 

@@ -21,7 +21,7 @@ public class PesquisarCursosWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS CURSOS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa cursos de forma paginada",
             description = "Lista os cursos, opcionalmente filtrando por nível. A paginação usa 'de' (posição inicial) e 'qtd' (quantidade); "
                     + "a ordenação usa 'ordem' (+campo ou -campo). O retorno traz o total de cursos e a página pedida.")

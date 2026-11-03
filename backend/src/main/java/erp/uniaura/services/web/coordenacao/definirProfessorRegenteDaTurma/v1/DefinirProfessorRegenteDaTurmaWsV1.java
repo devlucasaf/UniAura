@@ -21,7 +21,7 @@ public class DefinirProfessorRegenteDaTurmaWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN DEFINEM O REGENTE ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Define ou remove o professor regente de uma turma",
             description = "Com 'professorUid' define o regente; sem ele, a turma fica sem regente. Erro 422 se a turma ou o professor não existirem.")
     public void definir(@Valid @RequestBody DefinirProfessorRegenteDaTurmaParamsV1 params) {

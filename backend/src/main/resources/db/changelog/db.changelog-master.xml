@@ -7,4 +7,10 @@
 
     <!-- Cada mudanca de banco entra como um novo arquivo em changes/, na ordem em que deve rodar. Nunca edite um arquivo ja executado. -->
     <include file="db/changelog/changes/001-esquema-inicial.sql"/>
+    <include file="db/changelog/changes/002-manifestacao-publica.sql"/>
+    <include file="db/changelog/changes/003-mensagem-contato.sql"/>
+    <include file="db/changelog/changes/004-atividades-complementares-e-inscricoes.sql"/>
+    <include file="db/changelog/changes/005-mensagem-contato-respondida.sql"/>
+    <include file="db/changelog/changes/006-registro-de-requisicao.sql"/>
+    <include file="db/changelog/changes/007-notificacao.sql"/>
 </databaseChangeLog>

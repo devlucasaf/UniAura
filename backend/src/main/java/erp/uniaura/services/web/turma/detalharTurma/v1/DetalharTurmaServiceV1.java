@@ -17,6 +17,7 @@ public class DetalharTurmaServiceV1 extends BaseService {
 
     private final BuscarTurmaComponent buscarTurmaComponent;
 
+    // --- DETALHA A TURMA PELO UID, INCLUINDO O PROFESSOR REGENTE ---
     @Transactional(readOnly = true)
     public DetalharTurmaRetornoV1 detalhar(DetalharTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getUid());

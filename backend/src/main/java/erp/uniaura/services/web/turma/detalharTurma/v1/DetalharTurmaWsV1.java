@@ -19,8 +19,9 @@ public class DetalharTurmaWsV1 extends BaseWs {
 
     private final DetalharTurmaServiceV1 detalharTurmaServiceV1;
 
+    // --- ENDPOINT QUE DETALHA UMA TURMA PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha uma turma",
             description = "Devolve os dados completos da turma identificada pelo uid. Erro 422 se a turma não existir.")
     public DetalharTurmaRetornoV1 detalhar(@Valid @ParameterObject DetalharTurmaParamsV1 params) {

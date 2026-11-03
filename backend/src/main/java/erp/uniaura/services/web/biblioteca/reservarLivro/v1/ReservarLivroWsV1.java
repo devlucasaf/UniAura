@@ -22,7 +22,7 @@ public class ReservarLivroWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE RESERVA UM LIVRO PARA O USUÁRIO LOGADO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ALUNO", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ALUNO'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Reserva um livro para o usuário autenticado",
             description = "Coloca o usuário no fim da fila de reservas do livro e devolve o uid e a posição. "
                     + "Erro 422 se o livro não existir, se houver exemplar disponível (nesse caso basta pedir o empréstimo) ou se o usuário já tiver reserva ativa do livro.")

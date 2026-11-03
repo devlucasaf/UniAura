@@ -21,7 +21,7 @@ public class PesquisarPlanosDeEnsinoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN VEEM A FILA DE PLANOS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa planos de ensino por status, curso e período letivo de forma paginada",
             description = "Lista os planos sem o conteúdo e sem o histórico. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o curso informado não existir.")

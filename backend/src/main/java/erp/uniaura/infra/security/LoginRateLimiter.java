@@ -18,7 +18,7 @@ public class LoginRateLimiter {
     private final Map<String, Tentativas> tentativasPorEmail = new ConcurrentHashMap<>();
 
     // --- BLOQUEIA O LOGIN SE O E-MAIL JÁ ATINGIU O LIMITE DE TENTATIVAS FALHAS NA JANELA ATUAL ---
-    public void verificarBloqueio(String email) {
+    public void verificarBloqueioLoginEmail(String email) {
         Tentativas tentativas = tentativasPorEmail.get(normalizar(email));
         if (tentativas == null) {
             return;
@@ -30,7 +30,7 @@ public class LoginRateLimiter {
     }
 
     // --- REGISTRA UMA TENTATIVA DE LOGIN FALHA, ACUMULANDO NA JANELA ATUAL ---
-    public void registrarFalha(String email) {
+    public void registrarFalhaLogin(String email) {
         tentativasPorEmail.compute(normalizar(email), (chave, atual) -> {
             if (atual == null || !Instant.now().isBefore(atual.expiraEm())) {
                 return new Tentativas(1, Instant.now().plus(JANELA_BLOQUEIO));
@@ -49,6 +49,4 @@ public class LoginRateLimiter {
         return email == null ? "" : email.trim().toLowerCase();
     }
 
-    private record Tentativas(int quantidade, Instant expiraEm) {
-    }
 }

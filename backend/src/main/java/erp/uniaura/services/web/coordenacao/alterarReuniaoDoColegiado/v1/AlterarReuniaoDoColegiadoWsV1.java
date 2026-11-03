@@ -21,7 +21,7 @@ public class AlterarReuniaoDoColegiadoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN ALTERAM REUNIÕES ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Altera uma reunião do colegiado",
             description = "Atualiza curso, título, data, local e pauta de uma reunião ainda AGENDADA. "
                     + "Erro 422 se a reunião ou o curso não existirem ou se a reunião já foi realizada ou cancelada.")

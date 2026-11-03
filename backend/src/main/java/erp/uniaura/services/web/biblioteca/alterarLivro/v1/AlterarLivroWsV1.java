@@ -23,7 +23,7 @@ public class AlterarLivroWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM LIVRO DO ACERVO E SUA CAPA ---
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Altera um livro do acervo",
             description = "Os dados vão na parte 'dados' (JSON) e a nova capa, opcional, na parte 'capa'; ao trocar a capa, a anterior é apagada. "
                     + "Erro 422 se o livro não existir ou se outro livro já tiver o mesmo ISBN.")

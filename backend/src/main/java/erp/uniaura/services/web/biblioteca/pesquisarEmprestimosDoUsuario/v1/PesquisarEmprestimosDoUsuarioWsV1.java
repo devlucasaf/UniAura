@@ -21,7 +21,7 @@ public class PesquisarEmprestimosDoUsuarioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS EMPRÉSTIMOS DE UM USUÁRIO DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa os empréstimos de um usuário de forma paginada",
             description = "Para a equipe da biblioteca consultar o histórico de qualquer usuário. O próprio usuário usa 'pesquisarMeusEmprestimos'. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o usuário não existir.")

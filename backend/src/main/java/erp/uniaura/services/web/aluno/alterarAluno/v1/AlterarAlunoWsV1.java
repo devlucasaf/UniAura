@@ -21,11 +21,11 @@ public class AlterarAlunoWsV1 extends BaseWs {
 
     // --- A EQUIPE ACADÊMICA ALTERA ALUNOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Altera um aluno",
             description = "Atualiza os dados acadêmicos e os do usuário vinculado. "
                     + "Erro 422 se o aluno ou a turma não existirem ou se a nova matrícula ou o novo e-mail já estiverem em uso.")
     public void alterar(@Valid @RequestBody AlterarAlunoParamsV1 params) {
-        alterarAlunoServiceV1.alterar(params);
+        alterarAlunoServiceV1.alterarDadosAcademicosUsuario(params);
     }
 }

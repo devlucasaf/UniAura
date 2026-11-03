@@ -19,8 +19,9 @@ public class FinalizarTccWsV1 extends BaseWs {
 
     private final FinalizarTccServiceV1 finalizarTccServiceV1;
 
+    // --- ENDPOINT QUE FINALIZA O TCC COM A MÉDIA DAS NOTAS DA BANCA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Finaliza um TCC com base nas notas da banca",
             description = "Calcula a média das notas lançadas pela banca, grava como nota final e muda o status para APROVADO (média a partir de 6) ou REPROVADO. "
                     + "Erro 422 se o TCC não existir, não estiver AGUARDANDO_BANCA ou se nenhum membro da banca tiver lançado nota.")

@@ -25,7 +25,7 @@ public class EmitirCertificadoDeConclusaoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE EMITE O CERTIFICADO DE CONCLUSÃO EM PDF ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ALUNO", "ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_ALUNO'", "'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Emite o certificado de conclusão do aluno em PDF",
             description = "Gera o PDF, registra a emissão com um código de verificação e devolve o arquivo como anexo. "
                     + "Erro 422 se o aluno não existir, se não estiver com status FORMADO ou se o aluno tentar emitir o documento de outra pessoa.")

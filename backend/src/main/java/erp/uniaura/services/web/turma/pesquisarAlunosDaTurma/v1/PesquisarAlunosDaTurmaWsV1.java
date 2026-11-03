@@ -19,8 +19,9 @@ public class PesquisarAlunosDaTurmaWsV1 extends BaseWs {
 
     private final PesquisarAlunosDaTurmaServiceV1 pesquisarAlunosDaTurmaServiceV1;
 
+    // --- ENDPOINT QUE LISTA OS ALUNOS DA TURMA DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa os alunos de uma turma de forma paginada",
             description = "Lista os alunos matriculados na turma identificada por 'turmaUid'. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se a turma não existir.")

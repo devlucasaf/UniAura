@@ -21,7 +21,7 @@ public class PesquisarFilaDeReservasDoLivroWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA A FILA DE RESERVAS ATIVAS DO LIVRO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa a fila de reservas ativas de um livro",
             description = "Lista as reservas aguardando, na ordem da fila. A paginação usa 'de' e 'qtd'. Erro 422 se o livro não existir.")
     public PesquisarFilaDeReservasDoLivroRetornoV1 pesquisar(@Valid @ParameterObject PesquisarFilaDeReservasDoLivroParamsV1 params) {

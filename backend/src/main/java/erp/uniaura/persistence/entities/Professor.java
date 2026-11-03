@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -24,11 +25,8 @@ import java.time.LocalDateTime;
 @Table(name = "professor")
 public class Professor extends SqlServerBaseEntity {
 
-    // Cardinalidade esperada: 1 para 1 (garantida por unique = true no JoinColumn).
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "usuarioId", nullable = false, unique = true,
-            foreignKey = @ForeignKey(name = "fkProfessorUsuario"))
+    @JoinColumn(name = "usuarioId", nullable = false, unique = true, foreignKey = @ForeignKey(name = "fkProfessorUsuario"))
     private Usuario usuario;
 
     @Column(name = "formacao", length = 200)

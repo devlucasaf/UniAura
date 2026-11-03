@@ -16,11 +16,12 @@ public enum TipoProcesso {
     COLACAO_GRAU,
     OUTROS;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O TIPO DE PROCESSO A PARTIR DO ID GRAVADO ---
     public static Optional<TipoProcesso> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

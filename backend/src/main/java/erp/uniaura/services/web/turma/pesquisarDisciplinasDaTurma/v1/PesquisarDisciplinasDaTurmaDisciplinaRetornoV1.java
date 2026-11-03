@@ -15,23 +15,21 @@ import java.time.LocalTime;
 public class PesquisarDisciplinasDaTurmaDisciplinaRetornoV1 {
 
     @Schema(description = "Identificador público do vínculo entre a turma e a disciplina")
-    private Long          uid;
+    private Long            uid;
 
     @Schema(description = "TRANSITÓRIO: id sequencial do vínculo, ainda exigido por Atividade, Avaliação, Frequência, Material, Nota e Coordenação; sai quando eles migrarem")
-    private Long          id;
+    private Long            id;
 
     @Schema(description = "Identificador público da disciplina")
-    private Long          disciplinaUid;
-
-    private String        disciplinaCodigo;
-    private String        disciplinaNome;
+    private Long            disciplinaUid;
+    private String          disciplinaCodigo;
+    private String          disciplinaNome;
 
     @Schema(description = "TRANSITÓRIO: id do professor responsável; vira uid quando Professor migrar")
-    private Long          professorId;
-
-    private String        professorNome;
-    private DiaSemana     diaSemana;
-    private LocalTime     horarioInicio;
-    private LocalTime     horarioFim;
-    private LocalDateTime criadoEm;
+    private Long            professorId;
+    private String          professorNome;
+    private DiaSemana       diaSemana;
+    private LocalTime       horarioInicio;
+    private LocalTime       horarioFim;
+    private LocalDateTime   criadoEm;
 }

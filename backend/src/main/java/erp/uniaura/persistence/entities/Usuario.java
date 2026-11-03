@@ -44,6 +44,7 @@ public class Usuario extends SqlServerBaseEntity {
 
     @Column(name = "ativo", nullable = false)
     private Boolean ativo;
+
     @Column(name = "role", nullable = false, length = 30)
     private TipoUsuario role;
 

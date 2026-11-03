@@ -22,7 +22,7 @@ public class CadastrarMensalidadeWsV1 extends BaseWs {
 
     // --- SÓ A EQUIPE FINANCEIRA E O ADMIN LANÇAM MENSALIDADES ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'"})
     @Operation(summary = "Cadastra uma mensalidade",
             description = "Lança a mensalidade de uma competência para o aluno e devolve o uid gerado. "
                     + "Erro 422 se o aluno não existir ou se já houver mensalidade dele na mesma competência.")

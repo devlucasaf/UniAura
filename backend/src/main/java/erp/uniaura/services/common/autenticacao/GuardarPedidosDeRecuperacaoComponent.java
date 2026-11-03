@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Component
 public class GuardarPedidosDeRecuperacaoComponent extends BaseComponent {
 
-    // --- OS PEDIDOS FICAM EM MEMÓRIA; REINICIAR O SERVIDOR OS DESCARTA, E O USUÁRIO SOLICITA OUTRO CÓDIGO ---
     private final Map<String, PedidoDeRecuperacaoDeSenha> pedidos = new ConcurrentHashMap<>();
 
     // --- REGISTRA PEDIDO DE RECUPERAÇÃO PARA O EMAIL ---

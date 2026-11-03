@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -32,6 +33,7 @@ public class Turma extends SqlServerBaseEntity {
 
     @Column(name = "sala", length = 50)
     private String sala;
+
     @Column(name = "turno", nullable = false, length = 20)
     private Turno turno;
 

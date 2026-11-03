@@ -22,7 +22,7 @@ public class AbrirEstagioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ABRE UM NOVO ESTÁGIO PARA UM ALUNO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Abre um novo estágio para um aluno",
             description = "Cria o estágio EM_ANDAMENTO, com carga horária cumprida zerada, e devolve o uid gerado. "
                     + "Erro 422 se o aluno ou o professor orientador informado não existirem ou se a data de fim prevista for anterior à de início.")

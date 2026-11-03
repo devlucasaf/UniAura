@@ -22,7 +22,7 @@ public class ConvocarParticipanteDaReuniaoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN CONVOCAM PARTICIPANTES ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Convoca um participante para a reunião do colegiado",
             description = "Devolve o uid do participante convocado. "
                     + "Erro 422 se a reunião ou o usuário não existirem, se a reunião já foi realizada ou cancelada ou se o usuário já foi convocado.")

@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -37,6 +38,7 @@ public class Mensalidade extends SqlServerBaseEntity {
 
     @Column(name = "vencimento", nullable = false)
     private LocalDate vencimento;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusMensalidade status;
 

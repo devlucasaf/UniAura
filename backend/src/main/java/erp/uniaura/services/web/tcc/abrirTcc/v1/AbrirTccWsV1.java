@@ -22,7 +22,7 @@ public class AbrirTccWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ABRE UM NOVO TCC PARA UM ALUNO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Abre um novo TCC para um aluno",
             description = "Cria o TCC EM_ANDAMENTO e devolve o uid gerado. Erro 422 se o aluno, o orientador ou o coorientador informados não existirem.")
     public Uid abrir(@Valid @RequestBody AbrirTccParamsV1 params) {

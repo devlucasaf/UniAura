@@ -22,6 +22,7 @@ public class DetalharEventoAcademicoRetornoV1 {
     private LocalDate       dataFim;
     private TipoEvento      tipo;
     private Boolean         publico;
+    private Integer         vagas;
     private LocalDateTime   criadoEm;
     private LocalDateTime   atualizadoEm;
 }

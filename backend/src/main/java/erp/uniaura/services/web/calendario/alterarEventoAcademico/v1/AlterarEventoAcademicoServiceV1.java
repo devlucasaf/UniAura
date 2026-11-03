@@ -27,6 +27,7 @@ public class AlterarEventoAcademicoServiceV1 extends BaseService {
         evento.setDataFim(params.getDataFim());
         evento.setTipo(params.getTipo());
         evento.setPublico(Boolean.TRUE.equals(params.getPublico()));
+        evento.setVagas(params.getVagas());
         evento.merge();
     }
 }

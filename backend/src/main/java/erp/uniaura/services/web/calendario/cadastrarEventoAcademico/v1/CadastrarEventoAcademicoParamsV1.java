@@ -5,6 +5,7 @@ import erp.uniaura.persistence.entities.TipoEvento;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -39,4 +40,8 @@ public class CadastrarEventoAcademicoParamsV1 {
 
     @Schema(description = "Se o evento aparece no calendário público do site; sem valor, não é público")
     private Boolean publico;
+
+    @Schema(description = "Limite de inscrições do evento; sem valor, não há limite")
+    @Min(value = 1, message = "O número de vagas deve ser de pelo menos 1.")
+    private Integer vagas;
 }

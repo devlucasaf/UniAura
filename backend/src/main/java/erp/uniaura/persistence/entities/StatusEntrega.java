@@ -9,11 +9,12 @@ public enum StatusEntrega {
     AVALIADA,
     ATRASADA;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O STATUS DA ENTREGA A PARTIR DO ID GRAVADO ---
     public static Optional<StatusEntrega> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -21,4 +22,3 @@ public enum StatusEntrega {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

@@ -23,7 +23,7 @@ public class CadastrarPlanoDeEnsinoWsV1 extends BaseWs {
 
     // --- O PROFESSOR RESPONSÁVEL, A COORDENAÇÃO E O ADMIN CRIAM O PLANO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_PROFESSOR", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Cadastra o plano de ensino de uma turma e disciplina",
             description = "Cria o plano em RASCUNHO e devolve o uid gerado. "
                     + "Erro 422 se o vínculo não existir, se já houver plano para ele ou se o usuário não for o professor responsável.")

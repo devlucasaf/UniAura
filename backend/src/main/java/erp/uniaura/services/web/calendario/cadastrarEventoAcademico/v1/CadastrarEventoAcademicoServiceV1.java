@@ -22,6 +22,7 @@ public class CadastrarEventoAcademicoServiceV1 extends BaseService {
         evento.setDataFim(params.getDataFim());
         evento.setTipo(params.getTipo());
         evento.setPublico(Boolean.TRUE.equals(params.getPublico()));
+        evento.setVagas(params.getVagas());
         evento.persist();
 
         return new Uid(evento.getUid());

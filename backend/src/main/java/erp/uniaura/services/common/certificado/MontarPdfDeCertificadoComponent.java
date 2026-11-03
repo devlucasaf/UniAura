@@ -42,6 +42,7 @@ public class MontarPdfDeCertificadoComponent extends BaseComponent {
                 conteudo.beginText();
                 conteudo.setFont(PDType1Font.HELVETICA, 11);
                 conteudo.newLineAtOffset(MARGEM_ESQUERDA, y);
+
                 for (String linha : linhasCorpo) {
                     conteudo.showText(linha);
                     conteudo.newLineAtOffset(0, -ALTURA_LINHA);
@@ -59,7 +60,7 @@ public class MontarPdfDeCertificadoComponent extends BaseComponent {
             documento.save(saida);
             return saida.toByteArray();
         } catch (IOException ex) {
-            throw new UncheckedIOException("Falha ao gerar o PDF do certificado.", ex);
+            throw new UncheckedIOException("Falha ao gerarProtocolo o PDF do certificado.", ex);
         }
     }
 

@@ -23,7 +23,7 @@ public class AgendarReuniaoDoColegiadoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN AGENDAM REUNIÕES ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Agenda uma reunião do colegiado",
             description = "Cria a reunião com status AGENDADA e devolve o uid gerado. Erro 422 se o curso não existir.")
     public Uid agendar(@LoggedInUserId String usuarioId, @Valid @RequestBody AgendarReuniaoDoColegiadoParamsV1 params) {

@@ -21,7 +21,7 @@ public class ConsultarPercentualDePresencaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CONSULTA O PERCENTUAL DE PRESENÇA DO ALUNO NA DISCIPLINA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Consulta o percentual de presença do aluno em uma disciplina",
             description = "Devolve o total de aulas, as presenças, as faltas e o percentual. Erro 422 se o aluno ou a disciplina não existirem, ou se o aluno não tiver frequência registrada na disciplina.")
     public ConsultarPercentualDePresencaRetornoV1 consultar(@Valid @ParameterObject ConsultarPercentualDePresencaParamsV1 params) {

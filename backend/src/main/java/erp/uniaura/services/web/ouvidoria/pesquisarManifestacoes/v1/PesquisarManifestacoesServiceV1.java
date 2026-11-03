@@ -66,7 +66,11 @@ public class PesquisarManifestacoesServiceV1 extends BaseService {
 
         // --- O SIGILO DO AUTOR DE MANIFESTAÇÃO ANÔNIMA VALE ATÉ PARA A EQUIPE ---
         if (!Boolean.TRUE.equals(manifestacao.getAnonima())) {
-            item.setAutorNome(manifestacao.getAutor().getNome());
+            if (manifestacao.getAutor() != null) {
+                item.setAutorNome(manifestacao.getAutor().getNome());
+            } else {
+                item.setAutorNome(manifestacao.getNomeSolicitante());
+            }
         }
 
         if (manifestacao.getResponsavel() != null) {

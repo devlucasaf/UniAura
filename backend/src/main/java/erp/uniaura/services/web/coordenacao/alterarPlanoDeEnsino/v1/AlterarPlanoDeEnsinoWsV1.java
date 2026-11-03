@@ -22,7 +22,7 @@ public class AlterarPlanoDeEnsinoWsV1 extends BaseWs {
 
     // --- O PROFESSOR RESPONSÁVEL, A COORDENAÇÃO E O ADMIN EDITAM O CONTEÚDO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_PROFESSOR", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Altera o conteúdo de um plano de ensino",
             description = "Só é possível enquanto o plano está em RASCUNHO ou DEVOLVIDO. "
                     + "Erro 422 se o plano não existir, se o usuário não for o professor responsável ou se o plano estiver em outro status.")

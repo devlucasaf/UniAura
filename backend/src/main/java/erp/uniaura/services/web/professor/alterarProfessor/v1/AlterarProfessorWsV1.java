@@ -21,7 +21,7 @@ public class AlterarProfessorWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM PROFESSOR ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Altera um professor",
             description = "Atualiza os dados do professor e do usuário vinculado, identificado pelo uid. A senha não é alterada aqui. "
                     + "Erro 422 se o professor não existir. Sem 'ativo', a situação atual é mantida.")

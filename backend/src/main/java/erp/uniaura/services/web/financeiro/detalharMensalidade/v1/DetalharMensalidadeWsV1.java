@@ -22,7 +22,7 @@ public class DetalharMensalidadeWsV1 extends BaseWs {
 
     // --- A EQUIPE FINANCEIRA VÊ QUALQUER MENSALIDADE ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO", "ROLE_SECRETARIA", "ROLE_ALUNO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'", "'ROLE_SECRETARIA'", "'ROLE_ALUNO'"})
     @Operation(summary = "Detalha uma mensalidade",
             description = "Devolve os dados da mensalidade e, quando já paga, os do pagamento. "
                     + "Erro 422 se a mensalidade não existir ou se o aluno tentar ver a mensalidade de outro aluno.")

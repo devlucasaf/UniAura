@@ -21,7 +21,7 @@ public class PesquisarComunicadosWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS COMUNICADOS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa comunicados de forma paginada",
             description = "Lista os comunicados, opcionalmente filtrando por público-alvo. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo), por padrão os mais recentes primeiro. "

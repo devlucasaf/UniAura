@@ -21,7 +21,7 @@ public class RemoverPrerequisitoDaDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM PRÉ-REQUISITO DE UMA DISCIPLINA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Remove um pré-requisito de uma disciplina",
             description = "Desfaz o vínculo entre 'disciplinaUid' e o pré-requisito 'prerequisitoUid'. Erro 422 se o vínculo não existir.")
     public void remover(@Valid @RequestBody RemoverPrerequisitoDaDisciplinaParamsV1 params) {

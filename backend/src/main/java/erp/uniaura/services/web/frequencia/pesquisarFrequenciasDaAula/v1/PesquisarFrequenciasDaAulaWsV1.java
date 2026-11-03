@@ -21,7 +21,7 @@ public class PesquisarFrequenciasDaAulaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS REGISTROS DE PRESENÇA E FALTA DA AULA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa os registros de presença e falta de uma aula",
             description = "Lista a frequência de cada aluno na aula. A paginação usa 'de' e 'qtd' (padrão 100, para a lista de chamada caber numa página); a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se a aula não existir.")

@@ -26,11 +26,12 @@ public class EnviarEntregaDeTccServiceV1 extends BaseService {
 
     private static final String SUBDIRETORIO_ENTREGAS = "entregas-tcc";
 
-    private final BuscarTccComponent          buscarTccComponent;
-    private final BuscarUsuarioComponent      buscarUsuarioComponent;
+    private final BuscarTccComponent buscarTccComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final VerificarAcessoAoTccComponent verificarAcessoAoTccComponent;
-    private final StorageService              storageService;
+    private final StorageService storageService;
 
+    // --- ENVIA A ENTREGA DO TCC, VALIDANDO ACESSO E STATUS EM ANDAMENTO ---
     @Transactional
     public Uid enviar(Long usuarioId, EnviarEntregaDeTccParamsV1 params, MultipartFile arquivo) {
         if (arquivo == null || arquivo.isEmpty()) {

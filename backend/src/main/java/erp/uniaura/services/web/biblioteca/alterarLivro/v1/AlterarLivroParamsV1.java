@@ -13,7 +13,7 @@ import lombok.Setter;
 @Setter
 public class AlterarLivroParamsV1 {
 
-    @Schema(description = "Identificador público do livro a alterar")
+    @Schema(description = "Identificador público do livro a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do livro é obrigatório.")
     private Long uid;
 

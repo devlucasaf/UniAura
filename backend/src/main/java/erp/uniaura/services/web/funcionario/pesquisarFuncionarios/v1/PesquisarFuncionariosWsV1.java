@@ -21,7 +21,7 @@ public class PesquisarFuncionariosWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS FUNCIONÁRIOS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa funcionários de forma paginada",
             description = "Lista os funcionários, opcionalmente filtrando por cargo. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). O retorno traz o total e a página pedida.")

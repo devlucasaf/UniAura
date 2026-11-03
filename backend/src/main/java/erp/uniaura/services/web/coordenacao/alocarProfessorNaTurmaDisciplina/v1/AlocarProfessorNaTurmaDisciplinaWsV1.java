@@ -21,7 +21,7 @@ public class AlocarProfessorNaTurmaDisciplinaWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN TROCAM O PROFESSOR RESPONSÁVEL ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Troca o professor responsável por uma turma e disciplina",
             description = "Valida habilitação na disciplina, conflito de horário e carga horária semanal antes de trocar. "
                     + "Erro 422 se o vínculo ou o professor não existirem, se o professor já for o responsável ou se alguma validação falhar.")

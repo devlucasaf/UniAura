@@ -24,6 +24,7 @@ public class AnalisarEntregaDeTccServiceV1 extends BaseService {
 
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
+    // --- ANALISA A ENTREGA DO TCC, VALIDANDO O ORIENTADOR E O STATUS ---
     @Transactional
     public void analisar(Long usuarioId, AnalisarEntregaDeTccParamsV1 params) {
         EntregaTcc entrega = findByUid(EntregaTcc.class, params.getEntregaUid())
@@ -61,6 +62,7 @@ public class AnalisarEntregaDeTccServiceV1 extends BaseService {
         throw new BusinessException("Apenas o orientador ou o coorientador pode analisar as entregas deste TCC.");
     }
 
+    // --- VERIFICA SE O PROFESSOR INFORMADO PERTENCE AO USUÁRIO AUTENTICADO ---
     private boolean ehUsuarioDoProfessor(Professor professor, Usuario autenticado) {
         return professor != null && professor.getUsuario().getId().equals(autenticado.getId());
     }

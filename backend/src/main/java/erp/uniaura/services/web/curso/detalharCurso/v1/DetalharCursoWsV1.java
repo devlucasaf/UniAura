@@ -21,7 +21,7 @@ public class DetalharCursoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM CURSO PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um curso",
             description = "Devolve os dados completos do curso identificado pelo uid. Erro 422 se o curso não existir.")
     public DetalharCursoRetornoV1 detalhar(@Valid @ParameterObject DetalharCursoParamsV1 params) {

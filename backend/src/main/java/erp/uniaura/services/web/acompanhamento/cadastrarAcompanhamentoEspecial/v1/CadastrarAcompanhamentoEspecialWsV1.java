@@ -23,7 +23,7 @@ public class CadastrarAcompanhamentoEspecialWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A COORDENAÇÃO ABREM UM ACOMPANHAMENTO, E QUEM ABRE FICA COMO RESPONSÁVEL ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Abre o acompanhamento de um aluno especial",
             description = "Cria o acompanhamento com status ATIVO e devolve o uid gerado; quem abre fica como responsável pelo acompanhamento. "
                     + "Erro 422 se o aluno não existir ou se já houver acompanhamento em andamento (ATIVO ou SUSPENSO) do mesmo aluno para esse tipo de necessidade.")

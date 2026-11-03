@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;

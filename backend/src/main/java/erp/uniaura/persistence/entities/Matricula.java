@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -28,6 +29,7 @@ public class Matricula extends SqlServerBaseEntity {
 
     @Column(name = "dataMatricula", nullable = false)
     private LocalDate dataMatricula;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusMatricula status;
 

@@ -14,7 +14,7 @@ import lombok.Setter;
 @Setter
 public class AlterarMaterialParamsV1 {
 
-    @Schema(description = "Identificador público do material a alterar")
+    @Schema(description = "Identificador público do material a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do material é obrigatório.")
     private Long uid;
 

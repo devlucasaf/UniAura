@@ -10,11 +10,12 @@ public enum StatusExemplar {
     MANUTENCAO,
     PERDIDO;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O STATUS DO EXEMPLAR A PARTIR DO ID GRAVADO ---
     public static Optional<StatusExemplar> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -22,4 +23,3 @@ public enum StatusExemplar {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

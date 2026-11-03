@@ -21,7 +21,7 @@ public class ConsultarBoletimWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CONSULTA O BOLETIM DO ALUNO NO PERÍODO LETIVO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Consulta o boletim do aluno em um período letivo",
             description = "Agrupa as notas do aluno por disciplina e calcula a média ponderada de cada uma. Erro 422 se o aluno não existir.")
     public ConsultarBoletimRetornoV1 consultar(@Valid @ParameterObject ConsultarBoletimParamsV1 params) {

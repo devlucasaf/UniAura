@@ -21,7 +21,7 @@ public class PesquisarMatriculasWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA AS MATRÍCULAS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa matrículas de forma paginada",
             description = "Lista as matrículas, filtrando opcionalmente por aluno (histórico do aluno) e status. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o aluno do filtro não existir.")

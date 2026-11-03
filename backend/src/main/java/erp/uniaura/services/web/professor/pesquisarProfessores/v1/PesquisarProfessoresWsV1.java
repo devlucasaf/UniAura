@@ -21,7 +21,7 @@ public class PesquisarProfessoresWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS PROFESSORES DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa professores de forma paginada",
             description = "Lista os professores, opcionalmente filtrando pela situação ('ativo'). A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). O retorno traz o total e a página pedida.")

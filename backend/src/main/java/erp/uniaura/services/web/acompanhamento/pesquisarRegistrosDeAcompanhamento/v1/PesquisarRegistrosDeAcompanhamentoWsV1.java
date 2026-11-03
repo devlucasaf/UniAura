@@ -21,7 +21,7 @@ public class PesquisarRegistrosDeAcompanhamentoWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A COORDENAÇÃO CONSULTAM O HISTÓRICO DE UM ACOMPANHAMENTO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Pesquisa o histórico de um acompanhamento de forma paginada",
             description = "Lista os registros do acompanhamento, filtrando opcionalmente por tipo. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o acompanhamento não existir.")

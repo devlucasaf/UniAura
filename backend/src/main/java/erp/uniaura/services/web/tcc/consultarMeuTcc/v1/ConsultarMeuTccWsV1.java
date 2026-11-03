@@ -17,6 +17,7 @@ public class ConsultarMeuTccWsV1 extends BaseWs {
 
     private final ConsultarMeuTccServiceV1 consultarMeuTccServiceV1;
 
+    // --- ENDPOINT QUE RETORNA O TCC EM ANDAMENTO DO ALUNO LOGADO ---
     @GetMapping
     @HasAuthority("ROLE_ALUNO")
     @Operation(summary = "Consulta o TCC em andamento do aluno autenticado",

@@ -16,6 +16,7 @@ public class DetalharUsuarioServiceV1 extends BaseService {
 
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
+    // --- DETALHA O USUÁRIO PELO UID ---
     @Transactional(readOnly = true)
     public DetalharUsuarioRetornoV1 detalhar(DetalharUsuarioParamsV1 params) {
         Usuario usuario = buscarUsuarioComponent.buscarPorUid(params.getUid());

@@ -6,6 +6,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 @Slf4j
 @Service
@@ -53,6 +56,45 @@ public class LogEmailService implements EmailService {
                 Olá, {}! O livro "{}" está atrasado há {} dia(s). Devolva-o para evitar o acúmulo de multa.
 
                 """, nome, destinatario, nome, livroTitulo, diasAtraso);
+    }
+
+    // --- AVISA O USUÁRIO QUE UM EMPRÉSTIMO DE LIVRO VENCE EM POUCOS DIAS ---
+    @Override
+    public void notificarEmprestimoPrestesAVencer(String destinatario, String nome, String livroTitulo, LocalDate vencimento) {
+        log.info("""
+
+                Para: {} <{}>
+                Assunto: Empréstimo de livro vence em breve
+
+                Olá, {}! O livro "{}" deve ser devolvido até {}. Renove ou devolva para evitar multa.
+
+                """, nome, destinatario, nome, livroTitulo, vencimento.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+    }
+
+    // --- AVISA O ALUNO QUE UMA MENSALIDADE VENCE EM POUCOS DIAS ---
+    @Override
+    public void notificarMensalidadeAVencer(String destinatario, String nome, String competencia, BigDecimal valor, LocalDate vencimento) {
+        log.info("""
+
+                Para: {} <{}>
+                Assunto: Mensalidade vence em breve
+
+                Olá, {}! A mensalidade de {} (R$ {}) vence em {}. Pague até a data para evitar multa e juros.
+
+                """, nome, destinatario, nome, competencia, valor, vencimento.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+    }
+
+    // --- AVISA QUEM ESTAVA NA FILA DE RESERVA QUE O LIVRO ESTÁ DISPONÍVEL PARA RETIRADA ---
+    @Override
+    public void notificarReservaDisponivel(String destinatario, String nome, String livroTitulo, LocalDateTime prazoRetirada) {
+        log.info("""
+
+                Para: {} <{}>
+                Assunto: Livro reservado disponível para retirada
+
+                Olá, {}! O livro "{}" que você reservou está disponível. Retire-o até {}, ou a reserva passa para o próximo da fila.
+
+                """, nome, destinatario, nome, livroTitulo, prazoRetirada.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
     }
 
     // --- AVISA O ALUNO QUE UMA NOTA FOI LANÇADA PARA ELE ---

@@ -21,7 +21,7 @@ public class AlterarFuncionarioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM FUNCIONÁRIO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Altera um funcionário",
             description = "Atualiza os dados do funcionário e do usuário vinculado, identificado pelo uid. A senha não é alterada aqui. "
                     + "Trocar o cargo troca também o perfil de acesso. Erro 422 se o funcionário não existir.")

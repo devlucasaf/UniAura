@@ -25,7 +25,7 @@ public class RegistrarManifestacaoParamsV1 {
 
     @Schema(description = "Descrição completa da manifestação")
     @NotNull(message = "A descrição é obrigatória.")
-    @Size(min = 20, max = 4000, message = "A descrição deve ter entre 20 e 4000 caracteres.")
+    @Size(min = 20, max = 20000, message = "A descrição deve ter entre 20 e 20000 caracteres.")
     private String descricao;
 
     @Schema(description = "Setor a que a manifestação se refere")

@@ -22,7 +22,7 @@ public class AdicionarDisciplinaAoProfessorWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE HABILITA O PROFESSOR A LECIONAR UMA DISCIPLINA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Habilita um professor a lecionar uma disciplina",
             description = "Vincula a disciplina ao professor e devolve o uid do vínculo. "
                     + "Erro 422 se professor ou disciplina não existirem ou se o vínculo já existir.")

@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Setter
 public class AlterarProfessorParamsV1 {
 
-    @Schema(description = "Identificador público do professor a alterar")
+    @Schema(description = "Identificador público do professor a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do professor é obrigatório.")
     private Long uid;
 

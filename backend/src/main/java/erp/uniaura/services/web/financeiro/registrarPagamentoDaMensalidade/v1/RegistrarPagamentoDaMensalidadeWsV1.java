@@ -22,7 +22,7 @@ public class RegistrarPagamentoDaMensalidadeWsV1 extends BaseWs {
 
     // --- O PRÓPRIO ALUNO OU A EQUIPE FINANCEIRA QUITAM A MENSALIDADE ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO", "ROLE_SECRETARIA", "ROLE_ALUNO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'", "'ROLE_SECRETARIA'", "'ROLE_ALUNO'"})
     @Operation(summary = "Registra o pagamento de uma mensalidade",
             description = "Quita a mensalidade, somando multa de 2% mais 0,033% ao dia quando atrasada, e grava só os 4 últimos dígitos do cartão. "
                     + "Erro 422 se a mensalidade não existir, se for de outro aluno, se já estiver paga ou cancelada ou se faltarem os dados do cartão.")

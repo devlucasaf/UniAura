@@ -8,11 +8,12 @@ public enum FormaPagamento {
     CARTAO,
     PIX;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA A FORMA DE PAGAMENTO A PARTIR DO ID GRAVADO ---
     public static Optional<FormaPagamento> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

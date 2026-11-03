@@ -22,7 +22,7 @@ public class SubmeterPlanoDeEnsinoWsV1 extends BaseWs {
 
     // --- O PROFESSOR RESPONSÁVEL, A COORDENAÇÃO E O ADMIN ENVIAM O PLANO PARA AVALIAÇÃO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_PROFESSOR", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Submete um plano de ensino à avaliação da coordenação",
             description = "Passa o plano para SUBMETIDO e registra o passo no histórico. "
                     + "Erro 422 se o plano não existir, se o usuário não for o professor responsável ou se o plano não estiver em RASCUNHO ou DEVOLVIDO.")

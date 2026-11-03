@@ -15,12 +15,11 @@ import java.time.LocalDateTime;
 public class PesquisarEntregasDoTccEntregaRetornoV1 {
 
     @Schema(description = "Identificador público da entrega")
-    private Long             uid;
-
-    private TipoEntregaTcc   tipo;
-    private String           arquivoUrl;
-    private StatusEntregaTcc status;
-    private String           observacoesOrientador;
-    private LocalDateTime    analisadoEm;
-    private LocalDateTime    enviadoEm;
+    private Long                uid;
+    private TipoEntregaTcc      tipo;
+    private String              arquivoUrl;
+    private StatusEntregaTcc    status;
+    private String              observacoesOrientador;
+    private LocalDateTime       analisadoEm;
+    private LocalDateTime       enviadoEm;
 }

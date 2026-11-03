@@ -21,7 +21,7 @@ public class PesquisarPrerequisitosDaDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS PRÉ-REQUISITOS DE UMA DISCIPLINA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa os pré-requisitos de uma disciplina",
             description = "Lista os pré-requisitos da disciplina identificada por 'disciplinaUid'. Erro 422 se a disciplina não existir.")
     public PesquisarPrerequisitosDaDisciplinaRetornoV1 pesquisar(@Valid @ParameterObject PesquisarPrerequisitosDaDisciplinaParamsV1 params) {

@@ -28,7 +28,7 @@ public class AutenticarUsuarioServiceV1 extends BaseService {
     // --- AUTENTICA O USUÁRIO E RETORNA TOKEN E REFRESH TOKEN ---
     @Transactional(readOnly = true)
     public AutenticarUsuarioRetornoV1 autenticar(AutenticarUsuarioParamsV1 params) {
-        loginRateLimiter.verificarBloqueio(params.getEmail());
+        loginRateLimiter.verificarBloqueioLoginEmail(params.getEmail());
 
         try {
             Authentication autenticacao = authenticationManager.authenticate(
@@ -40,7 +40,7 @@ public class AutenticarUsuarioServiceV1 extends BaseService {
 
             return montarRetorno(usuario);
         } catch (BadCredentialsException excecao) {
-            loginRateLimiter.registrarFalha(params.getEmail());
+            loginRateLimiter.registrarFalhaLogin(params.getEmail());
 
             throw new BusinessException("E-mail ou senha inválidos.");
         }

@@ -35,7 +35,9 @@ public class DetalharManifestacaoServiceV1 extends BaseService {
                 || autenticado.getRole() == TipoUsuario.COORDENADOR
                 || autenticado.getRole() == TipoUsuario.SECRETARIA;
 
-        if (!equipeDaOuvidoria && !manifestacao.getAutor().getId().equals(autenticado.getId())) {
+        boolean donoDaManifestacao = manifestacao.getAutor() != null && manifestacao.getAutor().getId().equals(autenticado.getId());
+
+        if (!equipeDaOuvidoria && !donoDaManifestacao) {
             throw new BusinessException("Você não tem permissão para consultar esta manifestação.");
         }
 
@@ -52,7 +54,11 @@ public class DetalharManifestacaoServiceV1 extends BaseService {
 
         // --- O SIGILO DO AUTOR DE MANIFESTAÇÃO ANÔNIMA VALE ATÉ PARA A EQUIPE ---
         if (!Boolean.TRUE.equals(manifestacao.getAnonima())) {
-            retorno.setAutorNome(manifestacao.getAutor().getNome());
+            if (manifestacao.getAutor() != null) {
+                retorno.setAutorNome(manifestacao.getAutor().getNome());
+            } else {
+                retorno.setAutorNome(manifestacao.getNomeSolicitante());
+            }
         }
 
         if (manifestacao.getResponsavel() != null) {

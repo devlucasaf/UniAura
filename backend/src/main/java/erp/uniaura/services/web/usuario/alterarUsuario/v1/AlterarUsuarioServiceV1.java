@@ -17,10 +17,11 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AlterarUsuarioServiceV1 extends BaseService {
 
-    private final BuscarUsuarioComponent    buscarUsuarioComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final ConsultarUsuarioComponent consultarUsuarioComponent;
-    private final PasswordEncoder           passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
+    // --- ALTERA O USUÁRIO, VALIDANDO E-MAIL ÚNICO E RECODIFICANDO A SENHA SE INFORMADA ---
     @Transactional
     public void alterar(AlterarUsuarioParamsV1 params) {
         Usuario usuario = buscarUsuarioComponent.buscarPorUid(params.getUid());

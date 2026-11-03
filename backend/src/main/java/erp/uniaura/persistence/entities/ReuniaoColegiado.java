@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -38,6 +39,7 @@ public class ReuniaoColegiado extends SqlServerBaseEntity {
 
     @Column(name = "pauta", nullable = false, length = 8000)
     private String pauta;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusReuniao status;
 

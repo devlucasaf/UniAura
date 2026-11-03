@@ -22,7 +22,7 @@ public class CadastrarEventoAcademicoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM EVENTO NO CALENDÁRIO ACADÊMICO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Cadastra um evento no calendário acadêmico",
             description = "Cria o evento e devolve o uid gerado. Sem 'publico', o evento não aparece no calendário do site.")
     public Uid cadastrar(@Valid @RequestBody CadastrarEventoAcademicoParamsV1 params) {

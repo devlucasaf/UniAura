@@ -22,7 +22,7 @@ public class CadastrarAlunoWsV1 extends BaseWs {
 
     // --- A EQUIPE ACADÊMICA CADASTRA ALUNOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Cadastra um aluno",
             description = "Cria o usuário (perfil ALUNO) e o cadastro acadêmico e devolve o uid do aluno. "
                     + "Erro 422 se a matrícula ou o e-mail já estiverem em uso ou se a turma não existir.")

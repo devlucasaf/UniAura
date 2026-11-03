@@ -26,7 +26,7 @@ public class AlterarAlunoServiceV1 extends BaseService {
 
     // --- ATUALIZA OS DADOS ACADÊMICOS E OS DO USUÁRIO VINCULADO ---
     @Transactional
-    public void alterar(AlterarAlunoParamsV1 params) {
+    public void alterarDadosAcademicosUsuario(AlterarAlunoParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getUid());
         Usuario usuario = aluno.getUsuario();
 

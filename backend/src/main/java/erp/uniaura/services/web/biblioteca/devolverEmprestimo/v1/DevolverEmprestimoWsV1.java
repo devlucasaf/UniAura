@@ -21,7 +21,7 @@ public class DevolverEmprestimoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REGISTRA A DEVOLUÇÃO DO EMPRÉSTIMO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Registra a devolução de um empréstimo",
             description = "Marca o empréstimo como DEVOLVIDO, gera multa se houve atraso e deixa o exemplar RESERVADO (se há fila de reservas) ou DISPONIVEL. "
                     + "O resultado, com atraso e multa, é lido em 'detalharEmprestimo'. Erro 422 se o empréstimo não existir ou já tiver sido devolvido.")

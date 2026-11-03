@@ -21,4 +21,10 @@ public class PesquisarEventosAcademicosEventoRetornoV1 {
     private LocalDate   dataFim;
     private TipoEvento  tipo;
     private Boolean     publico;
+
+    @Schema(description = "Limite de inscrições; nulo quando não há limite")
+    private Integer     vagas;
+
+    @Schema(description = "Quantidade de pessoas já inscritas")
+    private Long        inscritos;
 }

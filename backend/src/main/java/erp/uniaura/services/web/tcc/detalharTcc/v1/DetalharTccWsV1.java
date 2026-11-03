@@ -19,8 +19,9 @@ public class DetalharTccWsV1 extends BaseWs {
 
     private final DetalharTccServiceV1 detalharTccServiceV1;
 
+    // --- ENDPOINT QUE DETALHA UM TCC PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um TCC",
             description = "Devolve os dados do TCC identificado pelo uid. Erro 422 se o TCC não existir.")
     public DetalharTccRetornoV1 detalhar(@Valid @ParameterObject DetalharTccParamsV1 params) {

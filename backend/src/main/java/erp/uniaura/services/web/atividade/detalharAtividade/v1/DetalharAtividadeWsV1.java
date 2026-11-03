@@ -21,7 +21,7 @@ public class DetalharAtividadeWsV1 extends BaseWs {
 
     // --- A EQUIPE, OS PROFESSORES E OS ALUNOS CONSULTAM O DETALHE DE UMA ATIVIDADE ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR", "ROLE_ALUNO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'"})
     @Operation(summary = "Detalha uma atividade",
             description = "Devolve os dados da atividade identificada pelo uid. Erro 422 se a atividade não existir.")
     public DetalharAtividadeRetornoV1 detalhar(@Valid @ParameterObject DetalharAtividadeParamsV1 params) {

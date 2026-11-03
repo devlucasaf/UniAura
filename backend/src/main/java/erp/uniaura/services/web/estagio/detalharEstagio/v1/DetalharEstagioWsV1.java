@@ -21,7 +21,7 @@ public class DetalharEstagioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM ESTÁGIO PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um estágio",
             description = "Devolve os dados do estágio identificado pelo uid. Erro 422 se o estágio não existir.")
     public DetalharEstagioRetornoV1 detalhar(@Valid @ParameterObject DetalharEstagioParamsV1 params) {

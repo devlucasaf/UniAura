@@ -20,7 +20,7 @@ import java.math.BigDecimal;
 @Setter
 public class AlterarNotaParamsV1 {
 
-    @Schema(description = "Identificador público da nota a alterar")
+    @Schema(description = "Identificador público da nota a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid da nota é obrigatório.")
     private Long uid;
 

@@ -21,7 +21,7 @@ public class DetalharMaterialWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM MATERIAL DIDÁTICO PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR", "ROLE_ALUNO", "ROLE_RESPONSAVEL"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Detalha um material didático",
             description = "Devolve os dados do material identificado pelo uid. Erro 422 se o material não existir.")
     public DetalharMaterialRetornoV1 detalhar(@Valid @ParameterObject DetalharMaterialParamsV1 params) {

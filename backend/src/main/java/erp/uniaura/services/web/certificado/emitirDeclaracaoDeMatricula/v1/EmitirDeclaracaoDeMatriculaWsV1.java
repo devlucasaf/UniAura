@@ -25,7 +25,7 @@ public class EmitirDeclaracaoDeMatriculaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE EMITE A DECLARAÇÃO DE MATRÍCULA EM PDF ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ALUNO", "ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_ALUNO'", "'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Emite a declaração de matrícula do aluno em PDF",
             description = "Gera o PDF, registra a emissão com um código de verificação e devolve o arquivo como anexo. "
                     + "O aluno só emite o próprio documento; a equipe emite de qualquer aluno. Erro 422 se o aluno não existir ou se o aluno tentar emitir o documento de outra pessoa.")

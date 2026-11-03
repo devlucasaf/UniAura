@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -14,8 +15,11 @@ import java.time.LocalTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "turmaDisciplina", uniqueConstraints = @UniqueConstraint(
-                name = "ukTurmaDisciplina", columnNames = {"turmaId", "disciplinaId"})
+@Table(name = "turmaDisciplina",
+        uniqueConstraints = @UniqueConstraint(
+                name = "ukTurmaDisciplina",
+                columnNames = {"turmaId", "disciplinaId"}
+        )
 )
 public class TurmaDisciplina extends SqlServerBaseEntity {
 
@@ -30,6 +34,7 @@ public class TurmaDisciplina extends SqlServerBaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "professorId", nullable = false, foreignKey = @ForeignKey(name = "fkTurmaDisciplinaProfessor"))
     private Professor professor;
+
     @Column(name = "diaSemana", nullable = false, length = 20)
     private DiaSemana diaSemana;
 

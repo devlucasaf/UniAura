@@ -21,7 +21,7 @@ public class DetalharFuncionarioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM FUNCIONÁRIO PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Detalha um funcionário",
             description = "Devolve os dados completos do funcionário (incluindo os do usuário vinculado) identificado pelo uid. Erro 422 se o funcionário não existir.")
     public DetalharFuncionarioRetornoV1 detalhar(@Valid @ParameterObject DetalharFuncionarioParamsV1 params) {

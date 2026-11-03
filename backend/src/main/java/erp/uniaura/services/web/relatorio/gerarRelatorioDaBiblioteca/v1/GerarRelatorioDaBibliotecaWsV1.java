@@ -18,7 +18,7 @@ public class GerarRelatorioDaBibliotecaWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A BIBLIOTECA VEEM OS INDICADORES DO ACERVO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_BIBLIOTECARIO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_BIBLIOTECARIO'"})
     @Operation(summary = "Gera o relatório da biblioteca",
             description = "Consolida exemplares por situação, a taxa de utilização do acervo e as multas pendentes.")
     public GerarRelatorioDaBibliotecaRetornoV1 gerar() {

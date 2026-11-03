@@ -21,6 +21,6 @@ public class VerificarAutorizacaoDoComunicadoComponent extends BaseComponent {
             return;
         }
 
-        throw new BusinessException("Apenas o autor ou a coordenação podem alterar este comunicado.");
+        throw new BusinessException("Apenas o autor ou a coordenação podem alterarDadosAcademicosUsuario este comunicado.");
     }
 }

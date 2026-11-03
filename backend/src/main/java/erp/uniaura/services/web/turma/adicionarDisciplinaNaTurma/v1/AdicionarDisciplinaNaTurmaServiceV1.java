@@ -27,6 +27,7 @@ public class AdicionarDisciplinaNaTurmaServiceV1 extends BaseService {
     private final BuscarProfessorComponent buscarProfessorComponent;
     private final VerificarProfessorHabilitadoComponent verificarProfessorHabilitadoComponent;
 
+    // --- ADICIONA DISCIPLINA À TURMA COM PROFESSOR HABILITADO ---
     @Transactional
     public Uid adicionar(AdicionarDisciplinaNaTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
@@ -42,6 +43,7 @@ public class AdicionarDisciplinaNaTurmaServiceV1 extends BaseService {
                 .setParameter("turma", turma)
                 .setParameter("disciplina", disciplina)
                 .getSingleResult();
+
         if (jaVinculadas > 0) {
             throw new BusinessException("Esta disciplina já está vinculada à turma.");
         }

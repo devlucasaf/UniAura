@@ -21,7 +21,7 @@ public class AlterarAcompanhamentoEspecialWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A COORDENAÇÃO ALTERAM UM ACOMPANHAMENTO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Altera o acompanhamento de um aluno especial",
             description = "Atualiza os dados e o status do acompanhamento; ao encerrar, a data de encerramento passa a ser a de hoje. "
                     + "Erro 422 se o acompanhamento não existir ou se já estiver encerrado.")

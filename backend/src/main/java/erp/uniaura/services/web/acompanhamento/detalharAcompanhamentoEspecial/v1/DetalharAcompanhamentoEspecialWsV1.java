@@ -21,7 +21,7 @@ public class DetalharAcompanhamentoEspecialWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A COORDENAÇÃO CONSULTAM O DETALHE DE UM ACOMPANHAMENTO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Detalha o acompanhamento de um aluno especial",
             description = "Devolve os dados completos do acompanhamento identificado pelo uid, incluindo a descrição da necessidade (dado sensível). Erro 422 se o acompanhamento não existir.")
     public DetalharAcompanhamentoEspecialRetornoV1 detalhar(@Valid @ParameterObject DetalharAcompanhamentoEspecialParamsV1 params) {

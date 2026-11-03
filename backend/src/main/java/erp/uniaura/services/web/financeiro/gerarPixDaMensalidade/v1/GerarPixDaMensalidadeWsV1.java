@@ -22,7 +22,7 @@ public class GerarPixDaMensalidadeWsV1 extends BaseWs {
 
     // --- O PRÓPRIO ALUNO OU A EQUIPE FINANCEIRA GERAM A COBRANÇA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO", "ROLE_SECRETARIA", "ROLE_ALUNO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'", "'ROLE_SECRETARIA'", "'ROLE_ALUNO'"})
     @Operation(summary = "Gera o Pix de uma mensalidade",
             description = "Devolve um código Pix copia e cola fictício, com o valor já acrescido da multa se estiver atrasada, válido por 30 minutos. "
                     + "Erro 422 se a mensalidade não existir, se for de outro aluno ou se estiver paga ou cancelada.")

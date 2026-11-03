@@ -13,11 +13,12 @@ public enum TipoUsuario {
     RESPONSAVEL,
     ADMIN;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O TIPO DE USUÁRIO A PARTIR DO ID GRAVADO ---
     public static Optional<TipoUsuario> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -25,4 +26,3 @@ public enum TipoUsuario {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

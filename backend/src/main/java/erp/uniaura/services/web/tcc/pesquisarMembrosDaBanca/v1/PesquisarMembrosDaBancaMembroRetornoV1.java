@@ -12,12 +12,11 @@ import java.math.BigDecimal;
 public class PesquisarMembrosDaBancaMembroRetornoV1 {
 
     @Schema(description = "Identificador público do membro da banca")
-    private Long       uid;
+    private Long        uid;
 
     @Schema(description = "Identificador público do professor")
-    private Long       professorUid;
-
-    private String     professorNome;
-    private BigDecimal nota;
-    private String     parecer;
+    private Long        professorUid;
+    private String      professorNome;
+    private BigDecimal  nota;
+    private String      parecer;
 }

@@ -19,9 +19,9 @@ public class DetalharUsuarioWsV1 extends BaseWs {
 
     private final DetalharUsuarioServiceV1 detalharUsuarioServiceV1;
 
-    // --- SÓ O ADMIN, A COORDENAÇÃO E A SECRETARIA CONSULTAM UM USUÁRIO ---
+    // --- ENDPOINT QUE DETALHA UM USUÁRIO PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Detalha um usuário",
             description = "Devolve os dados do usuário, sem a senha. Erro 422 se o usuário não existir.")
     public DetalharUsuarioRetornoV1 detalhar(@Valid @ParameterObject DetalharUsuarioParamsV1 params) {

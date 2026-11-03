@@ -21,7 +21,7 @@ public class DetalharResponsavelWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM RESPONSÁVEL PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Detalha um responsável",
             description = "Devolve os dados completos do responsável (incluindo os do usuário vinculado) identificado pelo uid. Erro 422 se o responsável não existir.")
     public DetalharResponsavelRetornoV1 detalhar(@Valid @ParameterObject DetalharResponsavelParamsV1 params) {

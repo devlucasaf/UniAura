@@ -22,7 +22,7 @@ public class GerarBoletoDaMensalidadeWsV1 extends BaseWs {
 
     // --- O PRÓPRIO ALUNO OU A EQUIPE FINANCEIRA GERAM A COBRANÇA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO", "ROLE_SECRETARIA", "ROLE_ALUNO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'", "'ROLE_SECRETARIA'", "'ROLE_ALUNO'"})
     @Operation(summary = "Gera o boleto de uma mensalidade",
             description = "Devolve a linha digitável e o código de barras fictícios, com o valor já acrescido da multa se estiver atrasada. "
                     + "Erro 422 se a mensalidade não existir, se for de outro aluno ou se estiver paga ou cancelada.")

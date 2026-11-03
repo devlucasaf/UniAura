@@ -21,7 +21,7 @@ public class AlterarResponsavelWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM RESPONSÁVEL ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Altera um responsável",
             description = "Atualiza os dados do responsável e do usuário vinculado, identificado pelo uid. A senha não é alterada aqui. Erro 422 se o responsável não existir.")
     public void alterar(@Valid @RequestBody AlterarResponsavelParamsV1 params) {

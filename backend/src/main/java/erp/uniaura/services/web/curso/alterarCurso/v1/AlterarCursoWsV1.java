@@ -21,7 +21,7 @@ public class AlterarCursoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM CURSO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Altera um curso",
             description = "Atualiza os dados do curso identificado pelo uid. Sem 'ativo', a situação atual é mantida. Erro 422 se o curso não existir.")
     public void alterar(@Valid @RequestBody AlterarCursoParamsV1 params) {

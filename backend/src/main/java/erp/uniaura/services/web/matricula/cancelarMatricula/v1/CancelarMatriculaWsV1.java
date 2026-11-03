@@ -21,7 +21,7 @@ public class CancelarMatriculaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CANCELA UMA MATRÍCULA ATIVA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Cancela uma matrícula ativa",
             description = "Muda o status para CANCELADA, libera a vaga e tira a turma atual do aluno, se for a mesma. Erro 422 se a matrícula não existir ou não estiver ATIVA.")
     public void cancelar(@Valid @RequestBody CancelarMatriculaParamsV1 params) {

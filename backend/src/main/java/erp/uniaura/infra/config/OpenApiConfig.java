@@ -16,6 +16,7 @@ public class OpenApiConfig {
 
     private static final String SECURITY_SCHEME_NAME = "bearerAuth";
 
+    // --- CONFIGURA A DOCUMENTAÇÃO OPENAPI COM SEGURANÇA JWT ---
     @Bean
     public OpenAPI uniAuraOpenAPI() {
         return new OpenAPI()
@@ -40,4 +41,3 @@ public class OpenApiConfig {
                                         .bearerFormat("JWT")));
     }
 }
-

@@ -22,7 +22,7 @@ public class DetalharProcessoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM PROCESSO COM A LINHA DO TEMPO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_ALUNO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_ALUNO'"})
     @Operation(summary = "Detalha um processo com a linha do tempo",
             description = "Busca pelo uid ou pelo número de protocolo. O aluno só enxerga os próprios processos e não vê os despachos internos; "
                     + "a equipe (ADMIN, COORDENADOR e SECRETARIA) vê todos. "

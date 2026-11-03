@@ -21,7 +21,7 @@ public class PesquisarProcessosWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA A FILA DE PROCESSOS DA SECRETARIA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa a fila de processos da secretaria de forma paginada",
             description = "Lista os processos de todos os alunos, filtrando opcionalmente por status e tipo. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo).")

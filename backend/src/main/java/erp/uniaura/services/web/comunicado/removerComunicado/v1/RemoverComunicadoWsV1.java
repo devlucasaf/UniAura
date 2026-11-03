@@ -22,7 +22,7 @@ public class RemoverComunicadoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM COMUNICADO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Remove um comunicado",
             description = "Remove o comunicado identificado pelo uid. Só o autor, a coordenação ou o admin podem remover. "
                     + "Erro 422 se o comunicado não existir ou se o usuário não puder removê-lo.")

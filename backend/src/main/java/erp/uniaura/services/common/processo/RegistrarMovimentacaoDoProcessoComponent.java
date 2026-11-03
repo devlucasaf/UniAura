@@ -14,7 +14,7 @@ public class RegistrarMovimentacaoDoProcessoComponent extends BaseComponent {
 
     // --- GRAVA UM PASSO NA LINHA DO TEMPO DO PROCESSO ---
     public void registrar(Processo processo, Usuario autor, StatusProcesso statusAnterior,
-                          StatusProcesso statusNovo, String comentario, boolean visivelParaAluno) {
+              StatusProcesso statusNovo, String comentario, boolean visivelParaAluno) {
         MovimentacaoProcesso movimentacao = new MovimentacaoProcesso();
 
         movimentacao.setProcesso(processo);

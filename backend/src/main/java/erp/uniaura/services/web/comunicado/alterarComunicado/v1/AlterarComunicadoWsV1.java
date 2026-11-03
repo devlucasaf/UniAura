@@ -22,10 +22,10 @@ public class AlterarComunicadoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM COMUNICADO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Altera um comunicado",
-            description = "Atualiza o comunicado identificado pelo uid. Só o autor, a coordenação ou o admin podem alterar. "
-                    + "Erro 422 se o comunicado ou a turma não existirem, ou se o usuário não puder alterar. Sem 'importante', o comunicado deixa de ser importante.")
+            description = "Atualiza o comunicado identificado pelo uid. Só o autor, a coordenação ou o admin podem alterarDadosAcademicosUsuario. "
+                    + "Erro 422 se o comunicado ou a turma não existirem, ou se o usuário não puder alterarDadosAcademicosUsuario. Sem 'importante', o comunicado deixa de ser importante.")
     public void alterar(@LoggedInUserId String usuarioId, @Valid @RequestBody AlterarComunicadoParamsV1 params) {
         alterarComunicadoServiceV1.alterar(Long.valueOf(usuarioId), params);
     }

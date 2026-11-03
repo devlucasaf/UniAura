@@ -22,7 +22,7 @@ public class AdicionarPrerequisitoDaDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ADICIONA UM PRÉ-REQUISITO A UMA DISCIPLINA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Adiciona um pré-requisito a uma disciplina",
             description = "Vincula 'prerequisitoUid' como pré-requisito de 'disciplinaUid' e devolve o uid do vínculo. "
                     + "Erro 422 se alguma disciplina não existir, se forem a mesma ou se o vínculo já existir.")

@@ -14,12 +14,11 @@ import java.time.LocalDate;
 public class ConsultarMeuTccRetornoV1 {
 
     @Schema(description = "Identificador público do TCC")
-    private Long      uid;
-
-    private String    titulo;
-    private String    professorOrientadorNome;
-    private String    professorCoorientadorNome;
-    private String    periodoLetivo;
-    private StatusTcc status;
-    private LocalDate dataDefesa;
+    private Long        uid;
+    private String      titulo;
+    private String      professorOrientadorNome;
+    private String      professorCoorientadorNome;
+    private String      periodoLetivo;
+    private StatusTcc   status;
+    private LocalDate   dataDefesa;
 }

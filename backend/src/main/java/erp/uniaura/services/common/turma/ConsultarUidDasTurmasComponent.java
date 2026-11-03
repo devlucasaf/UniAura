@@ -13,7 +13,7 @@ import java.util.Map;
 @Component
 public class ConsultarUidDasTurmasComponent extends BaseComponent {
 
-    // --- PARA QUEM GUARDA O id DA TURMA E PRECISA DEVOLVER O uid: UMA CONSULTA PARA TODOS OS IDS ---
+    // --- PARA QUEM GUARDA O id DA TURMA E PRECISA DEVOLVER O uid ---
     public Map<Long, Long> uidsPorId(Collection<Long> ids) {
         Map<Long, Long> uids = new HashMap<>();
 

@@ -21,7 +21,7 @@ public class RemoverProfessorWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM PROFESSOR ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Remove um professor",
             description = "Remove o professor identificado pelo uid. O usuário vinculado não é removido. Erro 422 se o professor não existir.")
     public void remover(@Valid @RequestBody RemoverProfessorParamsV1 params) {

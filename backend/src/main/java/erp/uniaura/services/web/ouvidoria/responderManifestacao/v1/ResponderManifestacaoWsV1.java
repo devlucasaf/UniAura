@@ -22,7 +22,7 @@ public class ResponderManifestacaoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE RESPONDE A MANIFESTAÇÃO E MUDA SEU STATUS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Registra uma resposta e move a manifestação para um novo status",
             description = "Grava a resposta no histórico e muda o status; quem responde passa a ser o responsável pela manifestação. "
                     + "Erro 422 se a manifestação não existir, se já estiver ENCERRADA ou ARQUIVADA, se o status novo for igual ao atual ou se a transição não for permitida.")

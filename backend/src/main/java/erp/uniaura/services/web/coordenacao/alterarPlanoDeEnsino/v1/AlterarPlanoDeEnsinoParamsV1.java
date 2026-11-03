@@ -12,7 +12,7 @@ import lombok.Setter;
 @Setter
 public class AlterarPlanoDeEnsinoParamsV1 {
 
-    @Schema(description = "Identificador público do plano a alterar")
+    @Schema(description = "Identificador público do plano a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do plano é obrigatório.")
     private Long uid;
 

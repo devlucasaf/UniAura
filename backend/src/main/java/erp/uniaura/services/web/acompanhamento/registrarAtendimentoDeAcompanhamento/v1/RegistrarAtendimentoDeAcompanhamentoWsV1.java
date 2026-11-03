@@ -23,7 +23,7 @@ public class RegistrarAtendimentoDeAcompanhamentoWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A COORDENAÇÃO REGISTRAM ATENDIMENTOS, SEMPRE EM NOME DO USUÁRIO AUTENTICADO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Registra um atendimento no acompanhamento",
             description = "Acrescenta ao histórico do acompanhamento um registro (atendimento, adaptação, contato com a família, encaminhamento ou ocorrência) e devolve o uid gerado; "
                     + "o autor é o usuário logado. Erro 422 se o acompanhamento não existir ou estiver encerrado.")

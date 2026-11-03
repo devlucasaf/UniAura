@@ -21,7 +21,7 @@ public class PagarMultaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REGISTRA O PAGAMENTO DE UMA MULTA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN", "ROLE_FINANCEIRO"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'", "'ROLE_FINANCEIRO'"})
     @Operation(summary = "Registra o pagamento de uma multa",
             description = "Marca a multa como PAGA e grava a data do pagamento. Erro 422 se a multa não existir ou não estiver PENDENTE.")
     public void pagar(@Valid @RequestBody PagarMultaParamsV1 params) {

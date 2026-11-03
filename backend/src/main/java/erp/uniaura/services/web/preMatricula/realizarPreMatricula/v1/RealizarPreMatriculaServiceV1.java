@@ -10,16 +10,21 @@ import erp.uniaura.services.common.aluno.GerarMatriculaRAComponent;
 import erp.uniaura.services.common.auditoria.RegistrarAuditoriaComponent;
 import erp.uniaura.services.common.usuario.CriarUsuarioComponent;
 
+import erp.uniaura.services.common.seguranca.LimitarRequisicoesComponent;
+
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
 import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
 public class RealizarPreMatriculaServiceV1 extends BaseService {
+
+    private final LimitarRequisicoesComponent limitarRequisicoesComponent;
 
     private final CriarUsuarioComponent criarUsuarioComponent;
     private final GerarMatriculaRAComponent gerarMatriculaRAComponent;
@@ -28,6 +33,8 @@ public class RealizarPreMatriculaServiceV1 extends BaseService {
     // --- CRIA O USUÁRIO DE ACESSO E O CADASTRO ACADÊMICO A PARTIR DO FORMULÁRIO PÚBLICO ---
     @Transactional
     public RealizarPreMatriculaRetornoV1 realizar(RealizarPreMatriculaParamsV1 params) {
+        limitarRequisicoesComponent.limitarPorIp("realizarPreMatricula", 5, Duration.ofHours(1));
+
         Usuario usuario = criarUsuarioComponent.criar(params.getNome(), params.getEmail(), params.getSenha(), params.getCpf(),
                 params.getTelefone(), params.getDataNascimento(), true, TipoUsuario.ALUNO);
 

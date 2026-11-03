@@ -24,7 +24,7 @@ public class CadastrarLivroWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM LIVRO NO ACERVO COM CAPA OPCIONAL ---
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Cadastra um livro no acervo",
             description = "Os dados vão na parte 'dados' (JSON) e a capa, opcional, na parte 'capa'. Devolve o uid gerado. Erro 422 se já existir livro com o mesmo ISBN.")
     public Uid cadastrar(@Valid @RequestPart("dados") CadastrarLivroParamsV1 params,

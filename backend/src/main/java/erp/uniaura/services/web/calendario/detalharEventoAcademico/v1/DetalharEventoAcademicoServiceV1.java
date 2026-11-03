@@ -30,6 +30,7 @@ public class DetalharEventoAcademicoServiceV1 extends BaseService {
         retorno.setDataFim(evento.getDataFim());
         retorno.setTipo(evento.getTipo());
         retorno.setPublico(evento.getPublico());
+        retorno.setVagas(evento.getVagas());
         retorno.setCriadoEm(evento.getCriadoEm());
         retorno.setAtualizadoEm(evento.getAtualizadoEm());
 

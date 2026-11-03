@@ -21,7 +21,7 @@ public class DetalharAlunoWsV1 extends BaseWs {
 
     // --- A EQUIPE ACADÊMICA E OS PROFESSORES CONSULTAM UM ALUNO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um aluno",
             description = "Devolve os dados acadêmicos e de contato, achando o aluno pelo 'uid' ou pela 'matriculaRA'. "
                     + "Erro 422 se nenhum dos dois for informado ou se o aluno não existir.")

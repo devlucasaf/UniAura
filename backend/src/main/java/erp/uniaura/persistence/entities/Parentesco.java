@@ -9,10 +9,12 @@ public enum Parentesco {
     TUTOR,
     OUTRO;
 
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O PARENTESCO A PARTIR DO ID GRAVADO ---
     public static Optional<Parentesco> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -20,4 +22,3 @@ public enum Parentesco {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

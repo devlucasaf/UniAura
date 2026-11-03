@@ -21,7 +21,7 @@ public class PesquisarDisciplinasWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA AS DISCIPLINAS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa disciplinas de forma paginada",
             description = "Lista as disciplinas, opcionalmente filtrando pelo código exato. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). O retorno traz o total e a página pedida.")

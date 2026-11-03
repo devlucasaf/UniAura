@@ -21,7 +21,7 @@ public class ConsultarPainelDaCoordenacaoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN VEEM OS INDICADORES ACADÊMICOS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Consolida os indicadores acadêmicos da coordenação",
             description = "Devolve matrículas, turmas, ocupação, desempenho, frequência e pendências, opcionalmente filtrados por curso e período letivo. "
                     + "Erro 422 se o curso informado não existir.")

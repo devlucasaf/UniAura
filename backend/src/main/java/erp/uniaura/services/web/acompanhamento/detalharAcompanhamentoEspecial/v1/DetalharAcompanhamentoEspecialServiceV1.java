@@ -19,7 +19,7 @@ public class DetalharAcompanhamentoEspecialServiceV1 extends BaseService {
     // --- DEVOLVE OS DADOS COMPLETOS DE UM ACOMPANHAMENTO, INCLUINDO A DESCRIÇÃO DA NECESSIDADE ---
     @Transactional(readOnly = true)
     public DetalharAcompanhamentoEspecialRetornoV1 detalhar(DetalharAcompanhamentoEspecialParamsV1 params) {
-        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarPorUid(params.getUid());
+        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarAcompanhamentoEspecialPorUid(params.getUid());
 
         DetalharAcompanhamentoEspecialRetornoV1 retorno = new DetalharAcompanhamentoEspecialRetornoV1();
 

@@ -22,7 +22,7 @@ public class PesquisarEntregasDoAlunoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA AS ENTREGAS DE UM ALUNO DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR", "ROLE_ALUNO", "ROLE_RESPONSAVEL"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Pesquisa as entregas de atividades de um aluno de forma paginada",
             description = "Lista as entregas do aluno, filtrando opcionalmente por status. O aluno só consulta as próprias entregas e o responsável só as dos alunos vinculados a ele; "
                     + "a equipe e os professores consultam de qualquer aluno. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "

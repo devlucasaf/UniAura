@@ -22,7 +22,7 @@ public class RemoverNotaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UMA NOTA LANÇADA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Remove uma nota lançada",
             description = "Só o professor responsável pela disciplina, a coordenação ou o admin podem remover. Erro 422 se a nota não existir ou se o usuário não for o professor responsável.")
     public void remover(@LoggedInUserId String usuarioId, @Valid @RequestBody RemoverNotaParamsV1 params) {

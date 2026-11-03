@@ -21,7 +21,7 @@ public class CancelarMultaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CANCELA UMA MULTA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_ADMIN'"})
     @Operation(summary = "Cancela uma multa",
             description = "Só o admin cancela multa. Erro 422 se a multa não existir ou se já tiver sido paga.")
     public void cancelar(@Valid @RequestBody CancelarMultaParamsV1 params) {

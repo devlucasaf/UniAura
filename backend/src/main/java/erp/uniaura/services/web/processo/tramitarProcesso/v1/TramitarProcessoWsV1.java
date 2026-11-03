@@ -22,7 +22,7 @@ public class TramitarProcessoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE TRAMITA O PROCESSO PARA UM NOVO STATUS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Movimenta o processo para um novo status, registrando o despacho",
             description = "Muda o status, registra o passo na linha do tempo e torna quem tramita o responsável pelo processo. "
                     + "Erro 422 se o processo não existir, se já estiver DEFERIDO, INDEFERIDO ou CANCELADO, se o status novo for igual ao atual, "

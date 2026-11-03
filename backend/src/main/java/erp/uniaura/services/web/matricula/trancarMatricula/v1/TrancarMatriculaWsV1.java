@@ -21,7 +21,7 @@ public class TrancarMatriculaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE TRANCA UMA MATRÍCULA ATIVA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Tranca uma matrícula ativa",
             description = "Muda o status para TRANCADA, libera a vaga e tira a turma atual do aluno, se for a mesma. Erro 422 se a matrícula não existir ou não estiver ATIVA.")
     public void trancar(@Valid @RequestBody TrancarMatriculaParamsV1 params) {

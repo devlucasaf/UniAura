@@ -21,7 +21,7 @@ public class PesquisarNotasDoAlunoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA TODAS AS NOTAS DE UM ALUNO DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa todas as notas de um aluno de forma paginada",
             description = "Lista as notas lançadas para o aluno em todas as turmas. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o aluno não existir.")
     public PesquisarNotasDoAlunoRetornoV1 pesquisar(@Valid @ParameterObject PesquisarNotasDoAlunoParamsV1 params) {

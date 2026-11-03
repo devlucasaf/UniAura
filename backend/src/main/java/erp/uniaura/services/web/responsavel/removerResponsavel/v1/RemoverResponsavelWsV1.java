@@ -21,7 +21,7 @@ public class RemoverResponsavelWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM RESPONSÁVEL ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Remove um responsável",
             description = "Remove o responsável identificado pelo uid. O usuário vinculado não é removido. Erro 422 se o responsável não existir.")
     public void remover(@Valid @RequestBody RemoverResponsavelParamsV1 params) {

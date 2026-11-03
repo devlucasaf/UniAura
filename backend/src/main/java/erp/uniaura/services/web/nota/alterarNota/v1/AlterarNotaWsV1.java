@@ -22,9 +22,9 @@ public class AlterarNotaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UMA NOTA LANÇADA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Altera uma nota lançada",
-            description = "Atualiza a nota e registra quem alterou. Só o professor responsável pela disciplina, a coordenação ou o admin podem alterar. "
+            description = "Atualiza a nota e registra quem alterou. Só o professor responsável pela disciplina, a coordenação ou o admin podem alterarDadosAcademicosUsuario. "
                     + "Erro 422 se a nota não existir ou se o usuário não for o professor responsável.")
     public void alterar(@LoggedInUserId String usuarioId, @Valid @RequestBody AlterarNotaParamsV1 params) {
         alterarNotaServiceV1.alterar(Long.valueOf(usuarioId), params);

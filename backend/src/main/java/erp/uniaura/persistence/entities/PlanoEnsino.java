@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -21,12 +22,13 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "planoEnsino", uniqueConstraints = @UniqueConstraint(
-                name = "ukPlanoEnsinoTurmaDisciplina", columnNames = {"turmaDisciplinaId"})
+@Table(name = "planoEnsino",
+        uniqueConstraints = @UniqueConstraint(
+                name = "ukPlanoEnsinoTurmaDisciplina",
+                columnNames = {"turmaDisciplinaId"}
+        )
 )
 public class PlanoEnsino extends SqlServerBaseEntity {
-
-    // Cardinalidade esperada: 1 para 1 (garantida por unique = true no JoinColumn).
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "turmaDisciplinaId", nullable = false, unique = true, foreignKey = @ForeignKey(name = "fkPlanoEnsinoTurmaDisciplina"))
@@ -56,6 +58,7 @@ public class PlanoEnsino extends SqlServerBaseEntity {
 
     @Column(name = "bibliografiaComplementar", length = 4000)
     private String bibliografiaComplementar;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusPlanoEnsino status;
 

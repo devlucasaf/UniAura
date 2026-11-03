@@ -19,7 +19,7 @@ public class RemoverUsuarioWsV1 extends BaseWs {
 
     private final RemoverUsuarioServiceV1 removerUsuarioServiceV1;
 
-    // --- SÓ O ADMIN APAGA USUÁRIOS ---
+    // --- ENDPOINT QUE REMOVE UM USUÁRIO ---
     @PostMapping
     @HasAuthority("ROLE_ADMIN")
     @Operation(summary = "Remove um usuário",

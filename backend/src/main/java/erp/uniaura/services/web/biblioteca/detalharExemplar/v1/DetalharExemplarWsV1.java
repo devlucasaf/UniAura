@@ -21,7 +21,7 @@ public class DetalharExemplarWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM EXEMPLAR PELO UID OU CÓDIGO DE BARRAS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Detalha um exemplar",
             description = "Busca pelo uid ou pelo código de barras. Erro 422 se o exemplar não existir ou se nenhum dos dois identificadores for informado.")
     public DetalharExemplarRetornoV1 detalhar(@Valid @ParameterObject DetalharExemplarParamsV1 params) {

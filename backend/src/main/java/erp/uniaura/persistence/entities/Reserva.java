@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -27,6 +28,7 @@ public class Reserva extends SqlServerBaseEntity {
     @CreationTimestamp
     @Column(name = "dataReserva", nullable = false, updatable = false)
     private LocalDateTime dataReserva;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusReserva status;
 

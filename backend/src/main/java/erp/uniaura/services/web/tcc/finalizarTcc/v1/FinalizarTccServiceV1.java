@@ -26,6 +26,7 @@ public class FinalizarTccServiceV1 extends BaseService {
 
     private final BuscarTccComponent buscarTccComponent;
 
+    // --- CALCULA A MÉDIA DA BANCA E DEFINE APROVADO OU REPROVADO ---
     @Transactional
     public void finalizar(FinalizarTccParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getUid());

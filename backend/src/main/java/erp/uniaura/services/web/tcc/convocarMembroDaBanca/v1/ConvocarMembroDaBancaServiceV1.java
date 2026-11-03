@@ -19,9 +19,10 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class ConvocarMembroDaBancaServiceV1 extends BaseService {
 
-    private final BuscarTccComponent       buscarTccComponent;
+    private final BuscarTccComponent buscarTccComponent;
     private final BuscarProfessorComponent buscarProfessorComponent;
 
+    // --- CONVOCA O PROFESSOR PARA A BANCA DO TCC, VALIDANDO DUPLICIDADE ---
     @Transactional
     public Uid convocar(ConvocarMembroDaBancaParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getTccUid());

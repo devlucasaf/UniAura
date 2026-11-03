@@ -16,19 +16,18 @@ import java.time.LocalDateTime;
 public class DetalharTccRetornoV1 {
 
     @Schema(description = "Identificador público do TCC")
-    private Long          uid;
+    private Long            uid;
 
     @Schema(description = "Identificador público do aluno")
-    private Long          alunoUid;
-
-    private String        alunoNome;
-    private String        titulo;
-    private String        professorOrientadorNome;
-    private String        professorCoorientadorNome;
-    private String        periodoLetivo;
-    private StatusTcc     status;
-    private BigDecimal    notaFinal;
-    private LocalDate     dataDefesa;
-    private LocalDateTime criadoEm;
-    private LocalDateTime atualizadoEm;
+    private Long            alunoUid;
+    private String          alunoNome;
+    private String          titulo;
+    private String          professorOrientadorNome;
+    private String          professorCoorientadorNome;
+    private String          periodoLetivo;
+    private StatusTcc       status;
+    private BigDecimal      notaFinal;
+    private LocalDate       dataDefesa;
+    private LocalDateTime   criadoEm;
+    private LocalDateTime   atualizadoEm;
 }

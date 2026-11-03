@@ -22,7 +22,7 @@ public class RemoverAlunoWsV1 extends BaseWs {
 
     // --- A EQUIPE ACADÊMICA REMOVE ALUNOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Remove um aluno",
             description = "Apaga o cadastro acadêmico e registra a exclusão na auditoria. Erro 422 se o aluno não existir; o banco recusa se ele ainda tiver notas, matrículas ou outros vínculos.")
     public void remover(@LoggedInUserId String usuarioId, @Valid @RequestBody RemoverAlunoParamsV1 params) {

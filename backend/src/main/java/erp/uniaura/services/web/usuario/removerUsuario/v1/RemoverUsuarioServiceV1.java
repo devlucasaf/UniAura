@@ -15,6 +15,7 @@ public class RemoverUsuarioServiceV1 extends BaseService {
 
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
+    // --- REMOVE O USUÁRIO PELO UID ---
     @Transactional
     public void remover(RemoverUsuarioParamsV1 params) {
         buscarUsuarioComponent.buscarPorUid(params.getUid()).remove();

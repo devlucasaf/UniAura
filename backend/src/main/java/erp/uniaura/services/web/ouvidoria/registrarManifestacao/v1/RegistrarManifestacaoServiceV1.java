@@ -50,7 +50,7 @@ public class RegistrarManifestacaoServiceV1 extends BaseService {
     // --- SORTEIA UM PROTOCOLO ATÉ ENCONTRAR UM QUE AINDA NÃO ESTEJA EM USO ---
     private String gerarProtocoloUnico() {
         for (int tentativa = 0; tentativa < MAXIMO_DE_TENTATIVAS_DO_PROTOCOLO; tentativa++) {
-            String protocolo = geradorProtocolo.gerar(PREFIXO_PROTOCOLO);
+            String protocolo = geradorProtocolo.gerarProtocolo(PREFIXO_PROTOCOLO);
 
             Long emUso = em()
                     .createQuery("select count(m) from Manifestacao m where m.protocolo = :protocolo", Long.class)
@@ -62,6 +62,6 @@ public class RegistrarManifestacaoServiceV1 extends BaseService {
             }
         }
 
-        throw new BusinessException("Não foi possível gerar um número de protocolo. Tente novamente.");
+        throw new BusinessException("Não foi possível gerarProtocolo um número de protocolo. Tente novamente.");
     }
 }

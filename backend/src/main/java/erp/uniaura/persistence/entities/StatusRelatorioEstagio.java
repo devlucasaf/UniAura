@@ -8,11 +8,12 @@ public enum StatusRelatorioEstagio {
     APROVADO,
     REJEITADO;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O STATUS DO RELATÓRIO DE ESTÁGIO A PARTIR DO ID GRAVADO ---
     public static Optional<StatusRelatorioEstagio> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

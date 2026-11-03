@@ -19,6 +19,7 @@ public class RemoverTurmaWsV1 extends BaseWs {
 
     private final RemoverTurmaServiceV1 removerTurmaServiceV1;
 
+    // --- ENDPOINT QUE REMOVE UMA TURMA ---
     @PostMapping
     @HasAuthority("ROLE_ADMIN")
     @Operation(summary = "Remove uma turma",

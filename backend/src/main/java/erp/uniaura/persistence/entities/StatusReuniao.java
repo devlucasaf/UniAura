@@ -12,15 +12,17 @@ public enum StatusReuniao {
 
     private static final Set<StatusReuniao> FINAIS = Set.of(REALIZADA, CANCELADA);
 
+    // --- INDICA SE O STATUS É FINAL ---
     public boolean isFinal() {
         return FINAIS.contains(this);
     }
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O STATUS DA REUNIÃO A PARTIR DO ID GRAVADO ---
     public static Optional<StatusReuniao> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

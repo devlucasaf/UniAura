@@ -21,7 +21,7 @@ public class DetalharMatriculaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UMA MATRÍCULA PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Detalha uma matrícula",
             description = "Devolve os dados da matrícula identificada pelo uid. Erro 422 se a matrícula não existir.")
     public DetalharMatriculaRetornoV1 detalhar(@Valid @ParameterObject DetalharMatriculaParamsV1 params) {

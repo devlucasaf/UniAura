@@ -10,6 +10,7 @@ public enum CargoFuncionario {
     FINANCEIRO,
     ADMIN;
 
+    // --- CONVERTE O CARGO NO PERFIL DE USUÁRIO CORRESPONDENTE ---
     public TipoUsuario toRoleUsuario() {
         return TipoUsuario.valueOf(this.name());
     }
@@ -19,6 +20,7 @@ public enum CargoFuncionario {
         return name();
     }
 
+    // --- RECUPERA O CARGO A PARTIR DO ID GRAVADO ---
     public static Optional<CargoFuncionario> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -26,4 +28,3 @@ public enum CargoFuncionario {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

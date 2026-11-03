@@ -8,10 +8,12 @@ public enum StatusAcompanhamento {
     SUSPENSO,
     ENCERRADO;
 
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O STATUS DO ACOMPANHAMENTO A PARTIR DO ID GRAVADO ---
     public static Optional<StatusAcompanhamento> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

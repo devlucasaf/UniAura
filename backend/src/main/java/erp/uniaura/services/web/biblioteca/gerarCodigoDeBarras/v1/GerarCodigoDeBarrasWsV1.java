@@ -18,7 +18,7 @@ public class GerarCodigoDeBarrasWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE GERA UM CÓDIGO DE BARRAS ÚNICO PARA EXEMPLAR ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Gera um código de barras único para um novo exemplar",
             description = "Devolve uma sugestão de código de barras que ainda não está em uso. Nada é gravado.")
     public GerarCodigoDeBarrasRetornoV1 gerar() {

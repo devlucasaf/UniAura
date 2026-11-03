@@ -21,7 +21,7 @@ public class RegistrarAtaDaReuniaoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN REGISTRAM A ATA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Registra a ata de uma reunião do colegiado",
             description = "Grava as deliberações, marca as presenças (quem não for listado fica ausente) e passa a reunião para REALIZADA. "
                     + "Erro 422 se a reunião não existir, se já foi realizada ou cancelada ou se não há participantes convocados.")

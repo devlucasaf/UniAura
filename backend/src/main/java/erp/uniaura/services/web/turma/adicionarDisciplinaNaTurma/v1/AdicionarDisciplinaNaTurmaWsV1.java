@@ -20,8 +20,9 @@ public class AdicionarDisciplinaNaTurmaWsV1 extends BaseWs {
 
     private final AdicionarDisciplinaNaTurmaServiceV1 adicionarDisciplinaNaTurmaServiceV1;
 
+    // --- ENDPOINT QUE ADICIONA UMA DISCIPLINA A UMA TURMA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Adiciona uma disciplina a uma turma",
             description = "Vincula a disciplina à turma com professor responsável, dia da semana e horário, e devolve o uid do vínculo. "
                     + "Erro 422 se o horário de término não for depois do início, se a disciplina já estiver na turma, "

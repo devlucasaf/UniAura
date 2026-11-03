@@ -21,7 +21,7 @@ public class AlterarDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UMA DISCIPLINA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Altera uma disciplina",
             description = "Atualiza os dados da disciplina identificada pelo uid, podendo trocá-la de curso. "
                     + "Erro 422 se a disciplina ou o curso não existirem, ou se o novo código já pertencer a outra disciplina. "

@@ -21,7 +21,7 @@ public class AlterarEventoAcademicoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA UM EVENTO DO CALENDÁRIO ACADÊMICO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Altera um evento do calendário acadêmico",
             description = "Atualiza os dados do evento identificado pelo uid. Sem 'publico', o evento deixa de ser público. Erro 422 se o evento não existir.")
     public void alterar(@Valid @RequestBody AlterarEventoAcademicoParamsV1 params) {

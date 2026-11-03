@@ -21,7 +21,7 @@ public class PesquisarReunioesDoColegiadoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN LISTAM AS REUNIÕES ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa reuniões do colegiado por curso e status de forma paginada",
             description = "Lista as reuniões sem pauta, deliberações e participantes. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o curso informado não existir.")

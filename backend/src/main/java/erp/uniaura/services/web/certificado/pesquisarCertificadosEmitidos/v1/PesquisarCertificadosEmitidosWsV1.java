@@ -21,7 +21,7 @@ public class PesquisarCertificadosEmitidosWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS CERTIFICADOS EMITIDOS DE UM ALUNO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa os certificados já emitidos para um aluno de forma paginada",
             description = "Lista o histórico de emissões do aluno. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o aluno não existir.")
     public PesquisarCertificadosEmitidosRetornoV1 pesquisar(@Valid @ParameterObject PesquisarCertificadosEmitidosParamsV1 params) {

@@ -22,7 +22,7 @@ public class PesquisarEntregasDaAtividadeWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA AS ENTREGAS DA ATIVIDADE DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa as entregas dos alunos de uma atividade de forma paginada",
             description = "Lista as entregas da atividade, filtrando opcionalmente por status. Só o professor dono da atividade, a coordenação ou o admin podem consultar. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se a atividade não existir ou se o usuário não for o professor responsável.")

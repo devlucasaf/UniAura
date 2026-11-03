@@ -25,7 +25,7 @@ public class CadastrarMaterialWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM MATERIAL DIDÁTICO COM ARQUIVO OU LINK ---
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Cadastra um material didático",
             description = "Cria o material na turma e disciplina do vínculo informado e devolve o uid gerado. Os dados vão na parte 'dados' (JSON) e o arquivo, quando houver, na parte 'arquivo'. "
                     + "Tipo LINK exige 'linkUrl'; os demais tipos exigem arquivo. Só o professor responsável pela disciplina, a coordenação ou o admin podem cadastrar.")

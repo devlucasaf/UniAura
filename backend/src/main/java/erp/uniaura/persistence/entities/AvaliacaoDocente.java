@@ -21,7 +21,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "avaliacaoDocente", uniqueConstraints = @UniqueConstraint(
+@Table(name = "avaliacaoDocente",
+        uniqueConstraints = @UniqueConstraint(
                 name = "ukAvaliacaoDocenteAlunoTurmaDisciplina", columnNames = {"alunoId", "turmaDisciplinaId"})
 )
 public class AvaliacaoDocente extends SqlServerBaseEntity {

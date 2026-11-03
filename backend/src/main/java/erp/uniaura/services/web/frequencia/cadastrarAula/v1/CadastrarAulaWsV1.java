@@ -22,7 +22,7 @@ public class CadastrarAulaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UMA AULA E GERA A FREQUÊNCIA DOS ALUNOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Cadastra uma aula e gera a frequência dos alunos",
             description = "Cria a aula e um registro de presença (presente) para cada aluno com matrícula ATIVA na turma; devolve o uid da aula e a quantidade de alunos. "
                     + "Só o professor responsável pela disciplina, a coordenação ou o admin podem cadastrar. "

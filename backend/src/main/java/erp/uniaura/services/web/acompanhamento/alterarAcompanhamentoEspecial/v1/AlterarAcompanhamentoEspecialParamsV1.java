@@ -15,7 +15,7 @@ import lombok.Setter;
 @Setter
 public class AlterarAcompanhamentoEspecialParamsV1 {
 
-    @Schema(description = "Identificador público do acompanhamento a alterar")
+    @Schema(description = "Identificador público do acompanhamento a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do acompanhamento é obrigatório.")
     private Long uid;
 

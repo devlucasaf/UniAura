@@ -21,7 +21,7 @@ public class DetalharEventoAcademicoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM EVENTO DO CALENDÁRIO ACADÊMICO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um evento do calendário acadêmico",
             description = "Devolve os dados completos do evento identificado pelo uid. Erro 422 se o evento não existir.")
     public DetalharEventoAcademicoRetornoV1 detalhar(@Valid @ParameterObject DetalharEventoAcademicoParamsV1 params) {

@@ -22,7 +22,7 @@ public class CadastrarExemplarWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM EXEMPLAR FÍSICO DE UM LIVRO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Cadastra um exemplar físico de um livro",
             description = "Cria o exemplar DISPONIVEL e devolve o uid gerado; sem código de barras informado, gera um automaticamente. Erro 422 se o livro não existir ou se o código de barras já estiver em uso.")
     public Uid cadastrar(@Valid @RequestBody CadastrarExemplarParamsV1 params) {

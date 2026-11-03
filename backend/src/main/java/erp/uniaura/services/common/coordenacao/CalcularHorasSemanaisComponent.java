@@ -14,8 +14,8 @@ import java.util.List;
 @Component
 public class CalcularHorasSemanaisComponent extends BaseComponent {
 
-    private static final int        ESCALA              = 2;
-    private static final BigDecimal MINUTOS_POR_HORA    = new BigDecimal("60");
+    private static final int ESCALA = 2;
+    private static final BigDecimal MINUTOS_POR_HORA = new BigDecimal("60");
 
     // --- DURAÇÃO SEMANAL DE UMA AULA, EM HORAS ---
     public BigDecimal horasDaAula(TurmaDisciplina aula) {

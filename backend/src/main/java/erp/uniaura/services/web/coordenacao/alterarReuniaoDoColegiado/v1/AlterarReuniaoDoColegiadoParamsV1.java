@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @Setter
 public class AlterarReuniaoDoColegiadoParamsV1 {
 
-    @Schema(description = "Identificador público da reunião a alterar")
+    @Schema(description = "Identificador público da reunião a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid da reunião é obrigatório.")
     private Long uid;
 

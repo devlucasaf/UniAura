@@ -26,7 +26,7 @@ public class PesquisarRegistrosDeAcompanhamentoServiceV1 extends BaseService {
     // --- LISTA O HISTÓRICO DE UM ACOMPANHAMENTO DE FORMA PAGINADA, COM FILTRO OPCIONAL DE TIPO DE REGISTRO ---
     @Transactional(readOnly = true)
     public PesquisarRegistrosDeAcompanhamentoRetornoV1 pesquisar(PesquisarRegistrosDeAcompanhamentoParamsV1 params) {
-        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarPorUid(params.getAcompanhamentoUid());
+        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarAcompanhamentoEspecialPorUid(params.getAcompanhamentoUid());
 
         PageableQuery.Result<PesquisarRegistrosDeAcompanhamentoRegistroRetornoV1> resultado =
                 PageableQuery.<RegistroDeAcompanhamento, PesquisarRegistrosDeAcompanhamentoRegistroRetornoV1>builder()

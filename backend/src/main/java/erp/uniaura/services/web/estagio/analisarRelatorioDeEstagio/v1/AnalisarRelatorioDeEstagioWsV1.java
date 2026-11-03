@@ -22,7 +22,7 @@ public class AnalisarRelatorioDeEstagioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ANALISA UM RELATÓRIO DE ESTÁGIO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_PROFESSOR", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Aprova ou rejeita um relatório de estágio",
             description = "Grava o resultado, as observações, quem analisou e quando; ao aprovar, soma as horas do relatório à carga horária cumprida do estágio. "
                     + "Erro 422 se o relatório não existir, se já tiver sido analisado ou se o resultado informado for PENDENTE.")

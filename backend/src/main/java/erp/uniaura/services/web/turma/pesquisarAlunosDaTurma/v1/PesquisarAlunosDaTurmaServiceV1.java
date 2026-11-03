@@ -18,6 +18,7 @@ public class PesquisarAlunosDaTurmaServiceV1 extends BaseService {
 
     private final BuscarTurmaComponent buscarTurmaComponent;
 
+    // --- PESQUISA OS ALUNOS DA TURMA COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
     public PesquisarAlunosDaTurmaRetornoV1 pesquisar(PesquisarAlunosDaTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
@@ -42,6 +43,7 @@ public class PesquisarAlunosDaTurmaServiceV1 extends BaseService {
         return retorno;
     }
 
+    // --- CONVERTE O ALUNO NO ITEM DE RETORNO DA PESQUISA ---
     private PesquisarAlunosDaTurmaAlunoRetornoV1 paraRetorno(Aluno aluno) {
         PesquisarAlunosDaTurmaAlunoRetornoV1 item = new PesquisarAlunosDaTurmaAlunoRetornoV1();
 

@@ -21,7 +21,7 @@ public class VincularAlunoAoResponsavelWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE VINCULA O ALUNO AO RESPONSÁVEL ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Vincula um aluno a um responsável",
             description = "Cria o vínculo entre o responsável e o aluno. Erro 422 se o responsável ou o aluno não existirem, "
                     + "ou se o aluno já estiver vinculado a esse responsável.")

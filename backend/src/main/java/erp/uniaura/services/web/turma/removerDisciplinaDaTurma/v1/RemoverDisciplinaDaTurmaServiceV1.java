@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class RemoverDisciplinaDaTurmaServiceV1 extends BaseService {
 
+    // --- DESVINCULA A DISCIPLINA DA TURMA ---
     @Transactional
     public void remover(RemoverDisciplinaDaTurmaParamsV1 params) {
         TurmaDisciplina vinculo = em()

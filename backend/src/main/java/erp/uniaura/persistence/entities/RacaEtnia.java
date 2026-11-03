@@ -11,11 +11,12 @@ public enum RacaEtnia {
     INDIGENA,
     NAO_DECLARADA;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA A RAÇA/ETNIA A PARTIR DO ID GRAVADO ---
     public static Optional<RacaEtnia> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

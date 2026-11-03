@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PesquisarUsuariosServiceV1 extends BaseService {
 
+    // --- PESQUISA USUÁRIOS COM PAGINAÇÃO E FILTRO POR PERFIL ---
     @Transactional(readOnly = true)
     public PesquisarUsuariosRetornoV1 pesquisar(PesquisarUsuariosParamsV1 params) {
         PageableQuery.Result<PesquisarUsuariosUsuarioRetornoV1> resultado =
@@ -37,6 +38,7 @@ public class PesquisarUsuariosServiceV1 extends BaseService {
         return retorno;
     }
 
+    // --- CONVERTE O USUÁRIO NO ITEM DE RETORNO DA PESQUISA ---
     private PesquisarUsuariosUsuarioRetornoV1 paraRetorno(Usuario usuario) {
         PesquisarUsuariosUsuarioRetornoV1 item = new PesquisarUsuariosUsuarioRetornoV1();
 

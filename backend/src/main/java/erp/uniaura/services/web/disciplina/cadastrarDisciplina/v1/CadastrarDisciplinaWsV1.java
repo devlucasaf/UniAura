@@ -22,7 +22,7 @@ public class CadastrarDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UMA DISCIPLINA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Cadastra uma disciplina",
             description = "Cria a disciplina no curso indicado por 'cursoUid' e devolve o uid gerado. "
                     + "Erro 422 se o código já existir ou se o curso não existir. Sem 'ativo', a disciplina é cadastrada como ativa.")

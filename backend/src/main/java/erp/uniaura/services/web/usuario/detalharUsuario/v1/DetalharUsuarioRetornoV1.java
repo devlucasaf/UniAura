@@ -15,14 +15,14 @@ import java.time.LocalDateTime;
 public class DetalharUsuarioRetornoV1 {
 
     @Schema(description = "Identificador público do usuário")
-    private Long          uid;
-    private String        nome;
-    private String        email;
-    private String        cpf;
-    private String        telefone;
-    private LocalDate     dataNascimento;
-    private Boolean       ativo;
-    private TipoUsuario   role;
-    private LocalDateTime criadoEm;
-    private LocalDateTime atualizadoEm;
+    private Long            uid;
+    private String          nome;
+    private String          email;
+    private String          cpf;
+    private String          telefone;
+    private LocalDate       dataNascimento;
+    private Boolean         ativo;
+    private TipoUsuario     role;
+    private LocalDateTime   criadoEm;
+    private LocalDateTime   atualizadoEm;
 }

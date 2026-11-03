@@ -25,7 +25,7 @@ public class EmitirHistoricoEscolarWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE EMITE O HISTÓRICO ESCOLAR EM PDF ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ALUNO", "ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_ALUNO'", "'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Emite o histórico escolar do aluno em PDF",
             description = "Gera o PDF com todas as notas lançadas, registra a emissão com um código de verificação e devolve o arquivo como anexo. "
                     + "O aluno só emite o próprio documento; a equipe emite de qualquer aluno. Erro 422 se o aluno não existir ou se o aluno tentar emitir o documento de outra pessoa.")

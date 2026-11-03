@@ -21,7 +21,7 @@ public class RemoverExemplarWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM EXEMPLAR ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Remove um exemplar",
             description = "Erro 422 se o exemplar não existir ou se estiver EMPRESTADO ou RESERVADO.")
     public void remover(@Valid @RequestBody RemoverExemplarParamsV1 params) {

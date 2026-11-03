@@ -24,6 +24,7 @@ public class PesquisarTurmasServiceV1 extends BaseService {
 
     private final BuscarCursoComponent buscarCursoComponent;
 
+    // --- PESQUISA TURMAS COM PAGINAÇÃO E FILTROS POR CÓDIGO, CURSO E PERÍODO ---
     @Transactional(readOnly = true)
     public PesquisarTurmasRetornoV1 pesquisar(PesquisarTurmasParamsV1 params) {
         Curso curso = null;
@@ -69,6 +70,7 @@ public class PesquisarTurmasServiceV1 extends BaseService {
         return retorno;
     }
 
+    // --- CONVERTE A TURMA NO ITEM DE RETORNO DA PESQUISA ---
     private PesquisarTurmasTurmaRetornoV1 paraRetorno(Turma turma) {
         Professor regente = turma.getProfessorRegente();
         PesquisarTurmasTurmaRetornoV1 item = new PesquisarTurmasTurmaRetornoV1();

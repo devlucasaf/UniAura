@@ -22,7 +22,7 @@ public class RemoverAtividadeWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UMA ATIVIDADE E SEUS ARQUIVOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Remove uma atividade",
             description = "Apaga a atividade, as entregas dos alunos e os arquivos entregues. Só o professor dono da atividade, a coordenação ou o admin podem remover. "
                     + "Erro 422 se a atividade não existir ou se o usuário não for o professor responsável.")

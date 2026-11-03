@@ -25,7 +25,7 @@ public class RegistrarManifestacaoWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Registra uma manifestação em nome do usuário autenticado",
             description = "Qualquer usuário autenticado pode se manifestar. Cria a manifestação com status ABERTA e devolve o uid e o número de protocolo. "
-                    + "Erro 422 se não for possível gerar um protocolo único.")
+                    + "Erro 422 se não for possível gerarProtocolo um protocolo único.")
     public RegistrarManifestacaoRetornoV1 registrar(@LoggedInUserId String usuarioId, @Valid @RequestBody RegistrarManifestacaoParamsV1 params) {
         return registrarManifestacaoServiceV1.registrar(Long.valueOf(usuarioId), params);
     }

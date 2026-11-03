@@ -19,8 +19,9 @@ public class RemoverDisciplinaDaTurmaWsV1 extends BaseWs {
 
     private final RemoverDisciplinaDaTurmaServiceV1 removerDisciplinaDaTurmaServiceV1;
 
+    // --- ENDPOINT QUE REMOVE UMA DISCIPLINA DA TURMA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Remove uma disciplina de uma turma",
             description = "Desfaz o vínculo entre a turma e a disciplina. Erro 422 se a disciplina não estiver vinculada à turma.")
     public void remover(@Valid @RequestBody RemoverDisciplinaDaTurmaParamsV1 params) {

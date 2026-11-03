@@ -22,9 +22,9 @@ public class AlterarAtividadeWsV1 extends BaseWs {
 
     // --- O PROFESSOR, A COORDENAÇÃO E O ADMIN ALTERAM UMA ATIVIDADE ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Altera uma atividade",
-            description = "Atualiza os metadados da atividade. Só o professor dono da atividade, a coordenação ou o admin podem alterar. "
+            description = "Atualiza os metadados da atividade. Só o professor dono da atividade, a coordenação ou o admin podem alterarDadosAcademicosUsuario. "
                     + "Erro 422 se a atividade ou o vínculo não existirem, se o usuário não for o professor responsável ou se a data de entrega for anterior à data de postagem.")
     public void alterar(@LoggedInUserId String usuarioId, @Valid @RequestBody AlterarAtividadeParamsV1 params) {
         alterarAtividadeServiceV1.alterar(Long.valueOf(usuarioId), params);

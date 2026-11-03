@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -20,7 +21,12 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "professorDisciplina", uniqueConstraints = @UniqueConstraint(name = "ukProfessorDisciplina", columnNames = {"professorId", "disciplinaId"}))
+@Table(name = "professorDisciplina",
+        uniqueConstraints = @UniqueConstraint(
+                name = "ukProfessorDisciplina",
+                columnNames = {"professorId", "disciplinaId"}
+        )
+)
 public class ProfessorDisciplina extends SqlServerBaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

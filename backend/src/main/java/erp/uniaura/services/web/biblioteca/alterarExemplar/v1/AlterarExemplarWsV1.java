@@ -21,7 +21,7 @@ public class AlterarExemplarWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ALTERA LOCALIZAÇÃO E STATUS DO EXEMPLAR ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Altera a localização e o status de um exemplar",
             description = "Atualiza a localização e, se informado, o status administrativo. Erro 422 se o exemplar não existir ou se o status pedido for EMPRESTADO ou RESERVADO.")
     public void alterar(@Valid @RequestBody AlterarExemplarParamsV1 params) {

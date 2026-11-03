@@ -23,7 +23,7 @@ public class CadastrarAtividadeWsV1 extends BaseWs {
 
     // --- O PROFESSOR, A COORDENAÇÃO E O ADMIN POSTAM UMA ATIVIDADE ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Posta uma nova atividade",
             description = "Cria a atividade na turma e disciplina do vínculo informado e devolve o uid gerado. Só o professor responsável pela disciplina, a coordenação ou o admin podem postar. "
                     + "Erro 422 se o vínculo não existir, se não tiver professor responsável, se o usuário não for o professor responsável ou se a data de entrega for anterior ao momento do cadastro.")

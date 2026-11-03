@@ -21,7 +21,7 @@ public class PesquisarDisciplinasDoProfessorWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA AS DISCIPLINAS QUE O PROFESSOR PODE LECIONAR ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa as disciplinas que um professor pode lecionar",
             description = "Lista as disciplinas vinculadas ao professor identificado por 'professorUid'. Erro 422 se o professor não existir.")
     public PesquisarDisciplinasDoProfessorRetornoV1 pesquisar(@Valid @ParameterObject PesquisarDisciplinasDoProfessorParamsV1 params) {

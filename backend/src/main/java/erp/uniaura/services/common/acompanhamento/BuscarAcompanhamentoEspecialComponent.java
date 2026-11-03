@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 public class BuscarAcompanhamentoEspecialComponent extends BaseComponent {
 
     // --- BUSCA ACOMPANHAMENTO ESPECIAL POR UID OU LANÇA EXCEÇÃO ---
-    public AcompanhamentoEspecial buscarPorUid(Long uid) {
+    public AcompanhamentoEspecial buscarAcompanhamentoEspecialPorUid(Long uid) {
         return findByUid(AcompanhamentoEspecial.class, uid)
                 .orElseThrow(() -> new BusinessException("Acompanhamento não encontrado."));
     }

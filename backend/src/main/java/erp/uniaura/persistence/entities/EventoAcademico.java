@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -36,6 +37,10 @@ public class EventoAcademico extends SqlServerBaseEntity {
 
     @Column(name = "publico", nullable = false)
     private Boolean publico;
+
+    // --- NULO QUANDO O EVENTO NÃO TEM LIMITE DE INSCRIÇÕES ---
+    @Column(name = "vagas")
+    private Integer vagas;
 
     @CreationTimestamp
     @Column(name = "criadoEm", nullable = false, updatable = false)

@@ -21,7 +21,7 @@ public class DetalharProfessorWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UM PROFESSOR PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um professor",
             description = "Devolve os dados completos do professor (incluindo os do usuário vinculado) identificado pelo uid. Erro 422 se o professor não existir.")
     public DetalharProfessorRetornoV1 detalhar(@Valid @ParameterObject DetalharProfessorParamsV1 params) {

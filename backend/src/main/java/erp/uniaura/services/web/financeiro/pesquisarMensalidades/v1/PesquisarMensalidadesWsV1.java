@@ -21,7 +21,7 @@ public class PesquisarMensalidadesWsV1 extends BaseWs {
 
     // --- SÓ A EQUIPE FINANCEIRA LISTA AS MENSALIDADES DE TODOS OS ALUNOS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa mensalidades por aluno e status de forma paginada",
             description = "Lista as mensalidades, filtrando opcionalmente pelo aluno e pelo status. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o aluno informado não existir.")

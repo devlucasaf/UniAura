@@ -16,6 +16,7 @@ public class RemoverTurmaServiceV1 extends BaseService {
 
     private final BuscarTurmaComponent buscarTurmaComponent;
 
+    // --- REMOVE A TURMA PELO UID ---
     @Transactional
     public void remover(RemoverTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getUid());

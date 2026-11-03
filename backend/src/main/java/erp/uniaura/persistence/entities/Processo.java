@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -30,6 +31,7 @@ public class Processo extends SqlServerBaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "alunoId", nullable = false, foreignKey = @ForeignKey(name = "fkProcessoAluno"))
     private Aluno aluno;
+
     @Column(name = "tipo", nullable = false, length = 40)
     private TipoProcesso tipo;
 
@@ -38,10 +40,10 @@ public class Processo extends SqlServerBaseEntity {
 
     @Column(name = "descricao", nullable = false, length = 4000)
     private String descricao;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusProcesso status;
 
-    // --- SERVIDOR DA SECRETARIA/COORDENAÇÃO QUE ASSUMIU A ANÁLISE ---
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "responsavelId", foreignKey = @ForeignKey(name = "fkProcessoResponsavel"))
     private Usuario responsavel;
@@ -49,7 +51,6 @@ public class Processo extends SqlServerBaseEntity {
     @Column(name = "prazoResposta")
     private LocalDate prazoResposta;
 
-    // --- PARECER REGISTRADO NO ENCERRAMENTO ---
     @Column(name = "parecerFinal", length = 4000)
     private String parecerFinal;
 

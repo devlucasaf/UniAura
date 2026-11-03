@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.*;
 
 import lombok.Getter;
@@ -14,8 +15,11 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Entity
-@Table(name = "frequencia", uniqueConstraints = @UniqueConstraint(
-                name = "ukFrequenciaAulaAluno", columnNames = {"aulaId", "alunoId"})
+@Table(name = "frequencia",
+        uniqueConstraints = @UniqueConstraint(
+                name = "ukFrequenciaAulaAluno",
+                columnNames = {"aulaId", "alunoId"}
+        )
 )
 public class Frequencia extends SqlServerBaseEntity {
 

@@ -21,7 +21,7 @@ public class ConsultarCargaHorariaDoProfessorWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN CONSULTAM A CARGA HORÁRIA DOS PROFESSORES ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Consulta a carga horária semanal de um professor",
             description = "Soma as horas semanais das aulas do professor, no período letivo informado ou em todos, e compara com a carga contratada. "
                     + "Erro 422 se o professor não existir.")

@@ -21,7 +21,7 @@ public class DesvincularAlunoDoResponsavelWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DESVINCULA O ALUNO DO RESPONSÁVEL ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Desvincula um aluno de um responsável",
             description = "Remove o vínculo entre o responsável e o aluno. Erro 422 se o responsável ou o aluno não existirem, "
                     + "ou se não houver vínculo entre eles.")

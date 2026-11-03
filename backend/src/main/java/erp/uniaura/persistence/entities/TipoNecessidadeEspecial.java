@@ -13,10 +13,12 @@ public enum TipoNecessidadeEspecial {
     TRANSTORNO_DE_APRENDIZAGEM,
     OUTRA;
 
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O TIPO DE NECESSIDADE ESPECIAL A PARTIR DO ID GRAVADO ---
     public static Optional<TipoNecessidadeEspecial> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

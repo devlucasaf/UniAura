@@ -21,7 +21,7 @@ public class AlterarMensalidadeWsV1 extends BaseWs {
 
     // --- SÓ A EQUIPE FINANCEIRA E O ADMIN ALTERAM MENSALIDADES ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'"})
     @Operation(summary = "Altera uma mensalidade",
             description = "Atualiza aluno, competência, valor, vencimento, descrição e, se informado, o status. "
                     + "Erro 422 se a mensalidade ou o aluno não existirem ou se a mensalidade já estiver paga.")

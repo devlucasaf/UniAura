@@ -27,6 +27,7 @@ public class Multa extends SqlServerBaseEntity {
 
     @Column(name = "diasAtraso", nullable = false)
     private Integer diasAtraso;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusMulta status;
 

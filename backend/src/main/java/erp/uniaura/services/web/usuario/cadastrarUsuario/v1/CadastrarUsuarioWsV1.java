@@ -20,7 +20,7 @@ public class CadastrarUsuarioWsV1 extends BaseWs {
 
     private final CadastrarUsuarioServiceV1 cadastrarUsuarioServiceV1;
 
-    // --- SÓ O ADMIN CRIA USUÁRIOS; SUBSTITUI TAMBÉM O ANTIGO /auth/register ---
+    // --- ENDPOINT QUE CADASTRA UM USUÁRIO ---
     @PostMapping
     @HasAuthority("ROLE_ADMIN")
     @Operation(summary = "Cadastra um usuário",

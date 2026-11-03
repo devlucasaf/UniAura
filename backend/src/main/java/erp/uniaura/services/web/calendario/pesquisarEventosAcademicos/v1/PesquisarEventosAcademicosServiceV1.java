@@ -4,12 +4,18 @@ import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
 
 import erp.uniaura.persistence.entities.EventoAcademico;
+import erp.uniaura.services.common.calendario.ContarInscritosDoEventoComponent;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class PesquisarEventosAcademicosServiceV1 extends BaseService {
+
+    private final ContarInscritosDoEventoComponent contarInscritosDoEventoComponent;
 
     // --- PESQUISA EVENTOS ACADÊMICOS COM PAGINAÇÃO E FILTRO POR TIPO ---
     @Transactional(readOnly = true)
@@ -49,6 +55,8 @@ public class PesquisarEventosAcademicosServiceV1 extends BaseService {
         item.setDataFim(evento.getDataFim());
         item.setTipo(evento.getTipo());
         item.setPublico(evento.getPublico());
+        item.setVagas(evento.getVagas());
+        item.setInscritos(contarInscritosDoEventoComponent.contar(evento));
 
         return item;
     }

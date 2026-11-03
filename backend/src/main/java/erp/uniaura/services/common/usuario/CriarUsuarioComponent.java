@@ -28,7 +28,7 @@ public class CriarUsuarioComponent extends BaseComponent {
     // --- SEM SENHA INFORMADA, GERA UMA TEMPORÁRIA E ENVIA POR E-MAIL ---
     @Transactional
     public Usuario criar(String nome, String email, String senha, String cpf, String telefone,
-                         LocalDate dataNascimento, Boolean ativo, TipoUsuario role) {
+             LocalDate dataNascimento, Boolean ativo, TipoUsuario role) {
         if (consultarUsuarioComponent.porEmail(email).isPresent()) {
             throw new BusinessException("Já existe um usuário cadastrado com o e-mail: " + email);
         }
@@ -37,7 +37,7 @@ public class CriarUsuarioComponent extends BaseComponent {
         String senhaFinal = senha;
 
         if (senhaGerada) {
-            senhaFinal = geradorSenhaTemporaria.gerar();
+            senhaFinal = geradorSenhaTemporaria.gerarSenhaAleatoria();
         }
 
         Usuario usuario = new Usuario();

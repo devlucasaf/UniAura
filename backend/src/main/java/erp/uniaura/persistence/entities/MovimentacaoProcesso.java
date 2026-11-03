@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -29,8 +30,10 @@ public class MovimentacaoProcesso extends SqlServerBaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "autorId", nullable = false, foreignKey = @ForeignKey(name = "fkMovimentacaoProcessoAutor"))
     private Usuario autor;
+
     @Column(name = "statusAnterior", length = 20)
     private StatusProcesso statusAnterior;
+
     @Column(name = "statusNovo", nullable = false, length = 20)
     private StatusProcesso statusNovo;
 

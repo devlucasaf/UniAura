@@ -21,6 +21,7 @@ public class AlterarTurmaServiceV1 extends BaseService {
     private final BuscarCursoComponent buscarCursoComponent;
     private final BuscarProfessorComponent buscarProfessorComponent;
 
+    // --- ALTERA A TURMA, VALIDANDO CÓDIGO ÚNICO E REGENTE ---
     @Transactional
     public void alterar(AlterarTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getUid());

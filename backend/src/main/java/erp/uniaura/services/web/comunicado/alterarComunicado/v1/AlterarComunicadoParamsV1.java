@@ -15,7 +15,7 @@ import lombok.Setter;
 @Setter
 public class AlterarComunicadoParamsV1 {
 
-    @Schema(description = "Identificador público do comunicado a alterar")
+    @Schema(description = "Identificador público do comunicado a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do comunicado é obrigatório.")
     private Long uid;
 

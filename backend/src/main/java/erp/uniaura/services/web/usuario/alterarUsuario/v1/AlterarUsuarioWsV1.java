@@ -19,7 +19,7 @@ public class AlterarUsuarioWsV1 extends BaseWs {
 
     private final AlterarUsuarioServiceV1 alterarUsuarioServiceV1;
 
-    // --- SÓ O ADMIN ALTERA USUÁRIOS ---
+    // --- ENDPOINT QUE ALTERA UM USUÁRIO ---
     @PostMapping
     @HasAuthority("ROLE_ADMIN")
     @Operation(summary = "Altera um usuário",

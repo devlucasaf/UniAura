@@ -21,7 +21,7 @@ public class PesquisarEstagiosWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS ESTÁGIOS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa estágios de forma paginada",
             description = "Lista os estágios, filtrando opcionalmente por aluno e status. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o aluno do filtro não existir.")

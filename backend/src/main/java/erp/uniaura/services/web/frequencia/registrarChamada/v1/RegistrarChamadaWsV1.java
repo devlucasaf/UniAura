@@ -22,7 +22,7 @@ public class RegistrarChamadaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REGISTRA AS PRESENÇAS E FALTAS DA AULA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Registra as presenças e faltas de uma aula em lote",
             description = "Atualiza a presença e a justificativa de cada aluno informado; a justificativa só vale para faltas. "
                     + "Só o professor responsável pela disciplina, a coordenação ou o admin podem registrar. "

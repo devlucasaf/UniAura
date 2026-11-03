@@ -5,7 +5,9 @@ import cloudsupport.services.BaseComponent;
 import erp.uniaura.infra.email.EmailService;
 import erp.uniaura.persistence.entities.Emprestimo;
 import erp.uniaura.persistence.entities.StatusEmprestimo;
+import erp.uniaura.persistence.entities.TipoNotificacao;
 import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.notificacao.CriarNotificacaoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,6 +23,7 @@ public class MarcarEmprestimosVencidosComponent extends BaseComponent {
 
     private final CalcularDiasDeAtrasoComponent calcularDiasDeAtrasoComponent;
     private final EmailService emailService;
+    private final CriarNotificacaoComponent criarNotificacaoComponent;
 
     // --- EMPRÉSTIMOS ATIVOS COM O PRAZO VENCIDO PASSAM A ATRASADOS E O USUÁRIO É AVISADO POR E-MAIL ---
     @Transactional
@@ -42,6 +45,9 @@ public class MarcarEmprestimosVencidosComponent extends BaseComponent {
             emailService.notificarEmprestimoAtrasado(usuario.getEmail(), usuario.getNome(),
                     emprestimo.getExemplar().getLivro().getTitulo(),
                     calcularDiasDeAtrasoComponent.calcular(emprestimo.getDataDevolucaoPrevista(), agora));
+            criarNotificacaoComponent.criar(usuario, TipoNotificacao.BIBLIOTECA, "Empréstimo atrasado",
+                    "O livro \"" + emprestimo.getExemplar().getLivro().getTitulo() + "\" está atrasado. Devolva-o para evitar multa.",
+                    "/portal-do-aluno/biblioteca/meus-emprestimos");
         }
 
         return vencidos.size();

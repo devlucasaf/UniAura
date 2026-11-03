@@ -14,14 +14,13 @@ import java.time.LocalDate;
 public class PesquisarAlunosDaTurmaAlunoRetornoV1 {
 
     @Schema(description = "Identificador público do aluno")
-    private Long        uid;
+    private Long            uid;
 
     @Schema(description = "TRANSITÓRIO: id sequencial, ainda exigido pelo módulo de Aluno; sai quando ele migrar")
-    private Long        id;
-
-    private String      nome;
-    private String      email;
-    private String      matriculaRA;
-    private LocalDate   dataIngresso;
-    private StatusAluno status;
+    private Long            id;
+    private String          nome;
+    private String          email;
+    private String          matriculaRA;
+    private LocalDate       dataIngresso;
+    private StatusAluno     status;
 }

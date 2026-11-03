@@ -9,11 +9,12 @@ public enum StatusEstagio {
     TRANCADO,
     CANCELADO;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O STATUS DO ESTÁGIO A PARTIR DO ID GRAVADO ---
     public static Optional<StatusEstagio> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

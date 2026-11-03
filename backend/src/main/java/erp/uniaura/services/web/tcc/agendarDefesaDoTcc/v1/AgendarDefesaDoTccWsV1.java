@@ -19,8 +19,9 @@ public class AgendarDefesaDoTccWsV1 extends BaseWs {
 
     private final AgendarDefesaDoTccServiceV1 agendarDefesaDoTccServiceV1;
 
+    // --- ENDPOINT QUE AGENDA A DEFESA DO TCC ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Agenda a defesa de um TCC",
             description = "Grava a data da defesa e muda o status para AGUARDANDO_BANCA. Erro 422 se o TCC não existir ou não estiver EM_ANDAMENTO.")
     public void agendar(@Valid @RequestBody AgendarDefesaDoTccParamsV1 params) {

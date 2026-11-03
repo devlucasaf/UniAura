@@ -12,7 +12,7 @@ import java.util.List;
 public class PesquisarUsuariosRetornoV1 {
 
     @Schema(description = "Total de usuários que atendem ao filtro, sem considerar a paginação")
-    private Long                                  total;
+    private Long total;
 
     @Schema(description = "Usuários da página pedida")
     private List<PesquisarUsuariosUsuarioRetornoV1> lista;

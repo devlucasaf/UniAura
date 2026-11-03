@@ -19,7 +19,7 @@ public class AdminSeeder implements CommandLineRunner {
     private static final String ADMIN_SENHA = "admin123";
 
     private final ConsultarUsuarioComponent consultarUsuarioComponent;
-    private final CriarUsuarioComponent     criarUsuarioComponent;
+    private final CriarUsuarioComponent criarUsuarioComponent;
 
     // --- CRIA O USUÁRIO ADMINISTRADOR INICIAL CASO ELE AINDA NÃO ESTEJA CADASTRADO ---
     @Override

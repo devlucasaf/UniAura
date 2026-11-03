@@ -15,7 +15,7 @@ public class GeradorProtocolo {
     private final SecureRandom random = new SecureRandom();
 
     // --- GERA UM PROTOCOLO NO FORMATO PREFIXO-ANO-SUFIXO ---
-    public String gerar(String prefixo) {
+    public String gerarProtocolo(String prefixo) {
         StringBuilder sufixo = new StringBuilder(TAMANHO_SUFIXO);
         for (int i = 0; i < TAMANHO_SUFIXO; i++) {
             sufixo.append(ALFABETO.charAt(random.nextInt(ALFABETO.length())));

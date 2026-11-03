@@ -18,6 +18,7 @@ public class AgendarDefesaDoTccServiceV1 extends BaseService {
 
     private final BuscarTccComponent buscarTccComponent;
 
+    // --- AGENDA A DEFESA DO TCC E MUDA O STATUS PARA AGUARDANDO BANCA ---
     @Transactional
     public void agendar(AgendarDefesaDoTccParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getUid());

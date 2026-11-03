@@ -15,7 +15,7 @@ public class AlterarStatusDaMatriculaComponent extends BaseComponent {
     // --- SÓ MATRÍCULA ATIVA MUDA DE STATUS, E A TURMA ATUAL DO ALUNO É LIBERADA ---
     public void alterar(Matricula matricula, StatusMatricula novoStatus, String observacoes) {
         if (matricula.getStatus() != StatusMatricula.ATIVA) {
-            throw new BusinessException("Só é possível alterar o status de uma matrícula que esteja ATIVA. Status atual: " + matricula.getStatus() + ".");
+            throw new BusinessException("Só é possível alterarDadosAcademicosUsuario o status de uma matrícula que esteja ATIVA. Status atual: " + matricula.getStatus() + ".");
         }
 
         matricula.setStatus(novoStatus);

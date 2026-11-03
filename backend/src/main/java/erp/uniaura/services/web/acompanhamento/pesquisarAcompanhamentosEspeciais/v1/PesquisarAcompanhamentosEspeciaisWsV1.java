@@ -21,7 +21,7 @@ public class PesquisarAcompanhamentosEspeciaisWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A COORDENAÇÃO CONSULTAM A LISTA DE ACOMPANHAMENTOS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'"})
     @Operation(summary = "Pesquisa acompanhamentos de alunos especiais de forma paginada",
             description = "Lista os acompanhamentos, filtrando opcionalmente por status, tipo de necessidade e aluno. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o aluno do filtro não existir.")

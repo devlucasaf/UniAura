@@ -18,6 +18,7 @@ public class PesquisarMembrosDaBancaServiceV1 extends BaseService {
 
     private final BuscarTccComponent buscarTccComponent;
 
+    // --- PESQUISA OS MEMBROS DA BANCA DE UM TCC COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
     public PesquisarMembrosDaBancaRetornoV1 pesquisar(PesquisarMembrosDaBancaParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getTccUid());
@@ -42,6 +43,7 @@ public class PesquisarMembrosDaBancaServiceV1 extends BaseService {
         return retorno;
     }
 
+    // --- CONVERTE O MEMBRO DA BANCA NO ITEM DE RETORNO DA PESQUISA ---
     private PesquisarMembrosDaBancaMembroRetornoV1 paraRetorno(BancaTccMembro membro) {
         PesquisarMembrosDaBancaMembroRetornoV1 item = new PesquisarMembrosDaBancaMembroRetornoV1();
 

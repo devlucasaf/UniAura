@@ -10,10 +10,12 @@ public enum TipoRegistroAcompanhamento {
     ENCAMINHAMENTO,
     OCORRENCIA;
 
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O TIPO DE REGISTRO DE ACOMPANHAMENTO A PARTIR DO ID GRAVADO ---
     public static Optional<TipoRegistroAcompanhamento> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

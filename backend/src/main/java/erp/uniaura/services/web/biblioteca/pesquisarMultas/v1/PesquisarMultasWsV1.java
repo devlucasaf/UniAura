@@ -21,7 +21,7 @@ public class PesquisarMultasWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA AS MULTAS POR STATUS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN", "ROLE_FINANCEIRO"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'", "'ROLE_FINANCEIRO'"})
     @Operation(summary = "Pesquisa multas da biblioteca por status de forma paginada",
             description = "Lista as multas no status pedido (PENDENTE por padrão). A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
     public PesquisarMultasRetornoV1 pesquisar(@Valid @ParameterObject PesquisarMultasParamsV1 params) {

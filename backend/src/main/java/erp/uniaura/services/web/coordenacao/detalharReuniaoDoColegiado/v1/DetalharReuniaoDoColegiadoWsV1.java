@@ -21,7 +21,7 @@ public class DetalharReuniaoDoColegiadoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN CONSULTAM O DETALHE DE UMA REUNIÃO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Detalha uma reunião do colegiado",
             description = "Devolve pauta, deliberações e participantes convocados. Erro 422 se a reunião não existir.")
     public DetalharReuniaoDoColegiadoRetornoV1 detalhar(@Valid @ParameterObject DetalharReuniaoDoColegiadoParamsV1 params) {

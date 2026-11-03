@@ -9,10 +9,12 @@ public enum NivelCurso {
     TECNICO,
     SUPERIOR;
 
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O NÍVEL DO CURSO A PARTIR DO ID GRAVADO ---
     public static Optional<NivelCurso> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -20,4 +22,3 @@ public enum NivelCurso {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

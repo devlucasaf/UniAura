@@ -19,9 +19,9 @@ public class PesquisarUsuariosWsV1 extends BaseWs {
 
     private final PesquisarUsuariosServiceV1 pesquisarUsuariosServiceV1;
 
-    // --- SÓ O ADMIN, A COORDENAÇÃO E A SECRETARIA LISTAM USUÁRIOS ---
+    // --- ENDPOINT QUE LISTA OS USUÁRIOS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Pesquisa usuários por perfil de forma paginada",
             description = "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
     public PesquisarUsuariosRetornoV1 pesquisar(@Valid @ParameterObject PesquisarUsuariosParamsV1 params) {

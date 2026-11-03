@@ -23,7 +23,7 @@ public class LancarNotaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LANÇA UMA NOTA PARA UM ALUNO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Lança uma nota para um aluno",
             description = "Grava a nota, registra quem lançou, avisa o aluno por e-mail e devolve o uid gerado. Só o professor responsável pela disciplina, a coordenação ou o admin podem lançar. "
                     + "Erro 422 se o aluno ou o vínculo não existirem ou se o usuário não for o professor responsável.")

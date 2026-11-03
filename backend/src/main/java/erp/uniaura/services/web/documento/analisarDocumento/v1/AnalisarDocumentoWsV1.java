@@ -22,7 +22,7 @@ public class AnalisarDocumentoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE ANALISA UM DOCUMENTO DO ALUNO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_SECRETARIA", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Aprova ou rejeita um documento enviado pelo aluno",
             description = "Grava o resultado, as observações, quem analisou e quando. Erro 422 se o documento não existir.")
     public void analisar(@LoggedInUserId String usuarioId, @Valid @RequestBody AnalisarDocumentoParamsV1 params) {

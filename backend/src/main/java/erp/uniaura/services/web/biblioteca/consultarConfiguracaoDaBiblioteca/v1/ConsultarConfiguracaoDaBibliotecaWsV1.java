@@ -18,7 +18,7 @@ public class ConsultarConfiguracaoDaBibliotecaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE RETORNA OS PARÂMETROS DA BIBLIOTECA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Consulta os parâmetros da biblioteca",
             description = "Devolve os prazos de empréstimo, o limite de empréstimos simultâneos, o limite de renovações e o valor da multa por dia. Erro 422 se a configuração não tiver sido inicializada.")
     public ConsultarConfiguracaoDaBibliotecaRetornoV1 consultar() {

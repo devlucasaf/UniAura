@@ -22,7 +22,7 @@ public class AvaliarPlanoDeEnsinoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN AVALIAM OS PLANOS ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Avalia um plano de ensino submetido",
             description = "Aprova, devolve para ajuste ou reprova o plano e registra o passo no histórico. "
                     + "Erro 422 se o plano não existir, se não estiver SUBMETIDO, se o desfecho for inválido ou se faltar o parecer ao devolver ou reprovar.")

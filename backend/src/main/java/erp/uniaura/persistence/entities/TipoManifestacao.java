@@ -10,11 +10,12 @@ public enum TipoManifestacao {
     ELOGIO,
     SOLICITACAO;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O TIPO DE MANIFESTAÇÃO A PARTIR DO ID GRAVADO ---
     public static Optional<TipoManifestacao> getEnum(String id) {
         if (id == null) {
             return Optional.empty();

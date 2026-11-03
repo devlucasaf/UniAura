@@ -14,7 +14,7 @@ import lombok.Setter;
 @Setter
 public class AlterarExemplarParamsV1 {
 
-    @Schema(description = "Identificador público do exemplar a alterar")
+    @Schema(description = "Identificador público do exemplar a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do exemplar é obrigatório.")
     private Long uid;
 

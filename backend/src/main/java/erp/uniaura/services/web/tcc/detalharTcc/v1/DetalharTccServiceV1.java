@@ -16,6 +16,7 @@ public class DetalharTccServiceV1 extends BaseService {
 
     private final BuscarTccComponent buscarTccComponent;
 
+    // --- DETALHA O TCC PELO UID COM ALUNO, ORIENTADORES E STATUS ---
     @Transactional(readOnly = true)
     public DetalharTccRetornoV1 detalhar(DetalharTccParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getUid());

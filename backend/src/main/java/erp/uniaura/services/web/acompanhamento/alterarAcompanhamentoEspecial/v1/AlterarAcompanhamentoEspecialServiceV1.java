@@ -23,7 +23,7 @@ public class AlterarAcompanhamentoEspecialServiceV1 extends BaseService {
     // --- ATUALIZA OS DADOS E O STATUS DE UM ACOMPANHAMENTO AINDA EM ANDAMENTO ---
     @Transactional
     public void alterar(AlterarAcompanhamentoEspecialParamsV1 params) {
-        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarPorUid(params.getUid());
+        AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarAcompanhamentoEspecialPorUid(params.getUid());
 
         if (acompanhamento.getStatus() == StatusAcompanhamento.ENCERRADO) {
             throw new BusinessException("Acompanhamento encerrado não pode ser alterado.");

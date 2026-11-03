@@ -6,9 +6,11 @@ import cloudsupport.services.Uid;
 import erp.uniaura.infra.email.EmailService;
 import erp.uniaura.persistence.entities.Aluno;
 import erp.uniaura.persistence.entities.Nota;
+import erp.uniaura.persistence.entities.TipoNotificacao;
 import erp.uniaura.persistence.entities.TurmaDisciplina;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
+import erp.uniaura.services.common.notificacao.CriarNotificacaoComponent;
 import erp.uniaura.services.common.nota.VerificarPermissaoDeLancamentoDeNotaComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaDisciplinaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
@@ -29,6 +31,7 @@ public class LancarNotaServiceV1 extends BaseService {
     private final BuscarTurmaDisciplinaComponent buscarTurmaDisciplinaComponent;
     private final VerificarPermissaoDeLancamentoDeNotaComponent verificarPermissaoDeLancamentoDeNotaComponent;
     private final EmailService emailService;
+    private final CriarNotificacaoComponent criarNotificacaoComponent;
 
     // --- LANÇA A NOTA, VALIDA A PERMISSÃO E NOTIFICA O ALUNO POR E-MAIL ---
     @Transactional
@@ -60,6 +63,9 @@ public class LancarNotaServiceV1 extends BaseService {
         // --- AVISA O ALUNO POR E-MAIL ---
         emailService.notificarNotaLancada(aluno.getUsuario().getEmail(), aluno.getUsuario().getNome(),
                 turmaDisciplina.getDisciplina().getNome(), nota.getValor());
+        criarNotificacaoComponent.criar(aluno.getUsuario(), TipoNotificacao.ACADEMICO, "Nova nota lançada",
+                "Uma nova nota foi lançada em " + turmaDisciplina.getDisciplina().getNome() + ".",
+                "/portal-do-aluno/dashboard/academico/historico-escolar");
 
         return new Uid(nota.getUid());
     }

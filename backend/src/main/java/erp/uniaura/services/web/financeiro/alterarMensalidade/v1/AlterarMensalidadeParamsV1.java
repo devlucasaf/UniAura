@@ -19,7 +19,7 @@ import java.time.LocalDate;
 @Setter
 public class AlterarMensalidadeParamsV1 {
 
-    @Schema(description = "Identificador público da mensalidade a alterar")
+    @Schema(description = "Identificador público da mensalidade a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid da mensalidade é obrigatório.")
     private Long uid;
 

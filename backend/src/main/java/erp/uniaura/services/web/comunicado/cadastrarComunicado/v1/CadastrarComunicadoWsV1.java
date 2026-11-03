@@ -23,7 +23,7 @@ public class CadastrarComunicadoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM COMUNICADO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Cadastra um comunicado",
             description = "Cria o comunicado em nome do usuário do token e devolve o uid gerado. "
                     + "Quando o público-alvo é TURMA, 'turmaUid' é obrigatório. Erro 422 se a turma não existir.")

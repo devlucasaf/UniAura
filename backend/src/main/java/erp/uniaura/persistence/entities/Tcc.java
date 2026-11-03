@@ -1,6 +1,7 @@
 package erp.uniaura.persistence.entities;
 
 import erp.uniaura.infra.persistence.SqlServerBaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -42,6 +43,7 @@ public class Tcc extends SqlServerBaseEntity {
 
     @Column(name = "periodoLetivo", nullable = false, length = 10)
     private String periodoLetivo;
+
     @Column(name = "status", nullable = false, length = 20)
     private StatusTcc status;
 

@@ -22,6 +22,7 @@ public class CadastrarTurmaServiceV1 extends BaseService {
     private final BuscarCursoComponent buscarCursoComponent;
     private final BuscarProfessorComponent buscarProfessorComponent;
 
+    // --- CADASTRA A TURMA, VALIDANDO CÓDIGO ÚNICO E REGENTE OPCIONAL ---
     @Transactional
     public Uid cadastrar(CadastrarTurmaParamsV1 params) {
         if (findByAttr(Turma.class, "codigo", params.getCodigo()).isPresent()) {

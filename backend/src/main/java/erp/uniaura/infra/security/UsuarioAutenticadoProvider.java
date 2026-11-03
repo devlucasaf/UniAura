@@ -18,7 +18,8 @@ public class UsuarioAutenticadoProvider {
 
     private final ConsultarUsuarioComponent consultarUsuarioComponent;
 
-    public Optional<Usuario> obter() {
+    // --- OBTÉM O USUÁRIO AUTENTICADO A PARTIR DO JWT ---
+    public Optional<Usuario> obterUsuarioAutenticado() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (!(auth instanceof JwtAuthenticationToken jwtAuth)) {
             return Optional.empty();

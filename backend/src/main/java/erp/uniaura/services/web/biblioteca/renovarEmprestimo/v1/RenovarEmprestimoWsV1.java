@@ -22,7 +22,7 @@ public class RenovarEmprestimoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE RENOVA O EMPRÉSTIMO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN", "ROLE_ALUNO", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'", "'ROLE_ALUNO'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Renova um empréstimo",
             description = "Estende o prazo de devolução. A equipe renova qualquer empréstimo; aluno e professor só renovam os próprios. "
                     + "Erro 422 se o empréstimo não existir, se for de outro usuário, se já estiver devolvido, se o limite de renovações foi atingido, se o usuário tiver multa pendente ou se houver reservas para o livro.")

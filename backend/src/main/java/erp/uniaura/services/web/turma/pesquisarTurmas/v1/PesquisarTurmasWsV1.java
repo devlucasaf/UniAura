@@ -19,8 +19,9 @@ public class PesquisarTurmasWsV1 extends BaseWs {
 
     private final PesquisarTurmasServiceV1 pesquisarTurmasServiceV1;
 
+    // --- ENDPOINT QUE LISTA AS TURMAS DE FORMA PAGINADA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa turmas de forma paginada",
             description = "Lista as turmas, com filtros opcionais por código exato, curso ('cursoUid') e período letivo; os filtros informados se combinam. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o curso informado não existir.")

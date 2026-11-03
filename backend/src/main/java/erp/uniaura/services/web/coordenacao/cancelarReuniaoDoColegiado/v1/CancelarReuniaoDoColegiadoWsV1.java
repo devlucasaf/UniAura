@@ -21,7 +21,7 @@ public class CancelarReuniaoDoColegiadoWsV1 extends BaseWs {
 
     // --- SÓ A COORDENAÇÃO E O ADMIN CANCELAM REUNIÕES ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Cancela uma reunião do colegiado",
             description = "Passa a reunião AGENDADA para CANCELADA e guarda o motivo. "
                     + "Erro 422 se a reunião não existir ou se já foi realizada ou cancelada.")

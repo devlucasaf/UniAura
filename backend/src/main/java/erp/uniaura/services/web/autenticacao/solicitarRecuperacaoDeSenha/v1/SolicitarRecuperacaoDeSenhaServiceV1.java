@@ -40,12 +40,12 @@ public class SolicitarRecuperacaoDeSenhaServiceV1 extends BaseService {
         String email = params.getEmail().trim().toLowerCase();
         String chaveLimite = "recuperar:" + email;
 
-        loginRateLimiter.verificarBloqueio(chaveLimite);
+        loginRateLimiter.verificarBloqueioLoginEmail(chaveLimite);
 
         Optional<Usuario> usuario = consultarUsuarioComponent.porEmail(email);
 
         if (usuario.isEmpty() || !dadosConferem(usuario.get(), params)) {
-            loginRateLimiter.registrarFalha(chaveLimite);
+            loginRateLimiter.registrarFalhaLogin(chaveLimite);
 
             throw new BusinessException(MENSAGEM_DADOS_INVALIDOS);
         }

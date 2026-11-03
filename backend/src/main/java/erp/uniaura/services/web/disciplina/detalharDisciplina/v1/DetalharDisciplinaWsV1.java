@@ -21,7 +21,7 @@ public class DetalharDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE DETALHA UMA DISCIPLINA PELO UID ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha uma disciplina",
             description = "Devolve os dados completos da disciplina identificada pelo uid. Erro 422 se a disciplina não existir.")
     public DetalharDisciplinaRetornoV1 detalhar(@Valid @ParameterObject DetalharDisciplinaParamsV1 params) {

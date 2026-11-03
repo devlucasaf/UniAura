@@ -22,7 +22,7 @@ public class CadastrarFuncionarioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM FUNCIONÁRIO E SEU USUÁRIO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Cadastra um funcionário",
             description = "Cria o funcionário e o usuário vinculado (com o perfil do cargo) e devolve o uid do funcionário. "
                     + "Erro 422 se já existir usuário com o mesmo e-mail.")

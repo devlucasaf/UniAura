@@ -26,7 +26,7 @@ public class AlterarMensalidadeServiceV1 extends BaseService {
         Mensalidade mensalidade = buscarMensalidadeComponent.buscarPorUid(params.getUid());
 
         if (mensalidade.getStatus() == StatusMensalidade.PAGA) {
-            throw new BusinessException("Não é possível alterar uma mensalidade já paga.");
+            throw new BusinessException("Não é possível alterarDadosAcademicosUsuario uma mensalidade já paga.");
         }
 
         if (!mensalidade.getAluno().getUid().equals(params.getAlunoUid())) {

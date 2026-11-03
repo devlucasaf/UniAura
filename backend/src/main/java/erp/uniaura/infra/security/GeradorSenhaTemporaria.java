@@ -18,27 +18,27 @@ public class GeradorSenhaTemporaria {
     private final SecureRandom random = new SecureRandom();
 
     // --- GERA UMA SENHA ALEATÓRIA COM AO MENOS UM CARACTERE DE CADA TIPO ---
-    public String gerar() {
+    public String gerarSenhaAleatoria() {
         StringBuilder senha = new StringBuilder(TAMANHO);
-        senha.append(sortear(MAIUSCULAS));
-        senha.append(sortear(MINUSCULAS));
-        senha.append(sortear(NUMEROS));
-        senha.append(sortear(ESPECIAIS));
+        senha.append(sortearCaractereConjunto(MAIUSCULAS));
+        senha.append(sortearCaractereConjunto(MINUSCULAS));
+        senha.append(sortearCaractereConjunto(NUMEROS));
+        senha.append(sortearCaractereConjunto(ESPECIAIS));
 
         for (int i = senha.length(); i < TAMANHO; i++) {
-            senha.append(sortear(TODOS));
+            senha.append(sortearCaractereConjunto(TODOS));
         }
 
-        return embaralhar(senha.toString());
+        return embaralharCaracteres(senha.toString());
     }
 
     // --- SORTEIA UM CARACTERE DE UM CONJUNTO ---
-    private char sortear(String conjunto) {
+    private char sortearCaractereConjunto(String conjunto) {
         return conjunto.charAt(random.nextInt(conjunto.length()));
     }
 
     // --- EMBARALHA OS CARACTERES PARA NÃO FIXAR A ORDEM DOS TIPOS ---
-    private String embaralhar(String texto) {
+    private String embaralharCaracteres(String texto) {
         char[] caracteres = texto.toCharArray();
         for (int i = caracteres.length - 1; i > 0; i--) {
             int j = random.nextInt(i + 1);

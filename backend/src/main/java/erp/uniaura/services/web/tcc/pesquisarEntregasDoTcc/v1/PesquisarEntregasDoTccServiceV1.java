@@ -19,10 +19,11 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarEntregasDoTccServiceV1 extends BaseService {
 
-    private final BuscarTccComponent          buscarTccComponent;
-    private final BuscarUsuarioComponent      buscarUsuarioComponent;
+    private final BuscarTccComponent buscarTccComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final VerificarAcessoAoTccComponent verificarAcessoAoTccComponent;
 
+    // --- PESQUISA AS ENTREGAS DO TCC COM PAGINAÇÃO APÓS VALIDAR O ACESSO ---
     @Transactional(readOnly = true)
     public PesquisarEntregasDoTccRetornoV1 pesquisar(Long usuarioId, PesquisarEntregasDoTccParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getTccUid());
@@ -50,6 +51,7 @@ public class PesquisarEntregasDoTccServiceV1 extends BaseService {
         return retorno;
     }
 
+    // --- CONVERTE A ENTREGA NO ITEM DE RETORNO DA PESQUISA ---
     private PesquisarEntregasDoTccEntregaRetornoV1 paraRetorno(EntregaTcc entrega) {
         PesquisarEntregasDoTccEntregaRetornoV1 item = new PesquisarEntregasDoTccEntregaRetornoV1();
 

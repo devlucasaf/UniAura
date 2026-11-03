@@ -21,7 +21,7 @@ public class RemoverFuncionarioWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM FUNCIONÁRIO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Remove um funcionário",
             description = "Remove o funcionário identificado pelo uid. O usuário vinculado não é removido. Erro 422 se o funcionário não existir.")
     public void remover(@Valid @RequestBody RemoverFuncionarioParamsV1 params) {

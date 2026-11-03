@@ -10,11 +10,12 @@ public enum PeriodoAvaliacao {
     BIMESTRE_4,
     RECUPERACAO_FINAL;
 
-    // --- TEXTO GRAVADO NO BANCO (O MESMO NOME DA CONSTANTE; O CONVERSOR USA ESTE VALOR) ---
+    // --- TEXTO GRAVADO NO BANCO ---
     public String getId() {
         return name();
     }
 
+    // --- RECUPERA O PERÍODO DE AVALIAÇÃO A PARTIR DO ID GRAVADO ---
     public static Optional<PeriodoAvaliacao> getEnum(String id) {
         if (id == null) {
             return Optional.empty();
@@ -22,4 +23,3 @@ public enum PeriodoAvaliacao {
         return Stream.of(values()).filter(valor -> valor.getId().equals(id)).findFirst();
     }
 }
-

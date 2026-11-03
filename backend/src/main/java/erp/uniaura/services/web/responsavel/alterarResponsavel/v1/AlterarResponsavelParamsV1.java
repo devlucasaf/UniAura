@@ -18,7 +18,7 @@ import java.time.LocalDate;
 @Setter
 public class AlterarResponsavelParamsV1 {
 
-    @Schema(description = "Identificador público do responsável a alterar")
+    @Schema(description = "Identificador público do responsável a alterarDadosAcademicosUsuario")
     @NotNull(message = "O uid do responsável é obrigatório.")
     private Long uid;
 

@@ -19,8 +19,9 @@ public class PesquisarDisciplinasDaTurmaWsV1 extends BaseWs {
 
     private final PesquisarDisciplinasDaTurmaServiceV1 pesquisarDisciplinasDaTurmaServiceV1;
 
+    // --- ENDPOINT QUE LISTA AS DISCIPLINAS VINCULADAS À TURMA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa as disciplinas vinculadas a uma turma",
             description = "Lista as disciplinas da turma identificada por 'turmaUid', com professor, dia e horário, ordenadas por dia da semana e horário de início. "
                     + "Erro 422 se a turma não existir.")

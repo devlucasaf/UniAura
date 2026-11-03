@@ -22,7 +22,7 @@ public class CadastrarProfessorWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE CADASTRA UM PROFESSOR E SEU USUÁRIO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Cadastra um professor",
             description = "Cria o professor e o usuário vinculado (com perfil PROFESSOR) e devolve o uid do professor. "
                     + "Erro 422 se já existir usuário com o mesmo e-mail. Sem 'ativo', o professor é cadastrado como ativo.")

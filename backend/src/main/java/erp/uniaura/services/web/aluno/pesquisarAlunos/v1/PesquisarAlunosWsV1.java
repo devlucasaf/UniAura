@@ -21,7 +21,7 @@ public class PesquisarAlunosWsV1 extends BaseWs {
 
     // --- A EQUIPE ACADÊMICA E OS PROFESSORES LISTAM OS ALUNOS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA", "ROLE_PROFESSOR"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa alunos por situação de forma paginada",
             description = "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
     public PesquisarAlunosRetornoV1 pesquisar(@Valid @ParameterObject PesquisarAlunosParamsV1 params) {

@@ -21,7 +21,7 @@ public class RemoverEventoAcademicoWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM EVENTO DO CALENDÁRIO ACADÊMICO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_COORDENADOR", "ROLE_SECRETARIA"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Remove um evento do calendário acadêmico",
             description = "Remove o evento identificado pelo uid. Erro 422 se o evento não existir.")
     public void remover(@Valid @RequestBody RemoverEventoAcademicoParamsV1 params) {

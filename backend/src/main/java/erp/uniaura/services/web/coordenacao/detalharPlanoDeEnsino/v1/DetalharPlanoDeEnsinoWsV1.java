@@ -22,7 +22,7 @@ public class DetalharPlanoDeEnsinoWsV1 extends BaseWs {
 
     // --- O PROFESSOR RESPONSÁVEL, A COORDENAÇÃO E O ADMIN CONSULTAM O PLANO COM O HISTÓRICO ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_PROFESSOR", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Detalha um plano de ensino",
             description = "Devolve o conteúdo e o histórico do plano, achado pelo 'uid' ou pelo 'turmaDisciplinaUid'. "
                     + "Erro 422 se nenhum dos dois for informado, se o plano não existir ou se o professor logado não for o responsável.")

@@ -19,6 +19,7 @@ public class PesquisarDisciplinasDaTurmaServiceV1 extends BaseService {
 
     private final BuscarTurmaComponent buscarTurmaComponent;
 
+    // --- LISTA AS DISCIPLINAS DA TURMA ORDENADAS POR DIA E HORÁRIO ---
     @Transactional(readOnly = true)
     public PesquisarDisciplinasDaTurmaRetornoV1 pesquisar(PesquisarDisciplinasDaTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
@@ -34,6 +35,7 @@ public class PesquisarDisciplinasDaTurmaServiceV1 extends BaseService {
         return retorno;
     }
 
+    // --- CONVERTE O VÍNCULO NO ITEM DE RETORNO DA DISCIPLINA ---
     private PesquisarDisciplinasDaTurmaDisciplinaRetornoV1 paraRetorno(TurmaDisciplina vinculo) {
         PesquisarDisciplinasDaTurmaDisciplinaRetornoV1 item = new PesquisarDisciplinasDaTurmaDisciplinaRetornoV1();
 

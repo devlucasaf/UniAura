@@ -18,7 +18,7 @@ public class GerarRelatorioFinanceiroWsV1 extends BaseWs {
 
     // --- SÓ O ADMIN E A EQUIPE FINANCEIRA VEEM OS INDICADORES FINANCEIROS ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_ADMIN", "ROLE_FINANCEIRO"})
+    @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_FINANCEIRO'"})
     @Operation(summary = "Gera o relatório financeiro",
             description = "Consolida quantidades e valores das mensalidades por status e a taxa de inadimplência.")
     public GerarRelatorioFinanceiroRetornoV1 gerar() {

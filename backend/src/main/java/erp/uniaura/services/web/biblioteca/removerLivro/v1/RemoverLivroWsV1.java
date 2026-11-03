@@ -21,7 +21,7 @@ public class RemoverLivroWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE REMOVE UM LIVRO DO ACERVO ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_BIBLIOTECARIO", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_BIBLIOTECARIO'", "'ROLE_ADMIN'"})
     @Operation(summary = "Remove um livro do acervo",
             description = "Apaga o livro e a capa. Erro 422 se o livro não existir ou se ainda tiver exemplares cadastrados.")
     public void remover(@Valid @RequestBody RemoverLivroParamsV1 params) {

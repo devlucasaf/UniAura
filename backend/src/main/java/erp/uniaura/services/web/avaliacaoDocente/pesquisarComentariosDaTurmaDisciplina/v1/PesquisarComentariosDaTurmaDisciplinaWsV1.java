@@ -21,7 +21,7 @@ public class PesquisarComentariosDaTurmaDisciplinaWsV1 extends BaseWs {
 
     // --- ENDPOINT QUE LISTA OS COMENTÁRIOS ANÔNIMOS DA TURMA/DISCIPLINA ---
     @GetMapping
-    @HasAnyAuthority({"ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa os comentários anônimos de uma turma e disciplina de forma paginada",
             description = "Lista só as avaliações que têm comentário; o aluno autor não é identificado. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+criadoEm ou -criadoEm). "
                     + "Erro 422 se o vínculo não existir.")

@@ -20,8 +20,9 @@ public class LancarNotaDaBancaWsV1 extends BaseWs {
 
     private final LancarNotaDaBancaServiceV1 lancarNotaDaBancaServiceV1;
 
+    // --- ENDPOINT QUE LANÇA A NOTA E O PARECER DE UM MEMBRO DA BANCA ---
     @PostMapping
-    @HasAnyAuthority({"ROLE_PROFESSOR", "ROLE_COORDENADOR", "ROLE_ADMIN"})
+    @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Lança a nota e o parecer de um membro da banca",
             description = "Grava a nota e o parecer do membro. O professor só lança a própria nota; coordenação e admin lançam a de qualquer membro. "
                     + "Erro 422 se o membro não existir ou se o professor tentar lançar a nota de outro membro.")
