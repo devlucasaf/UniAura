@@ -10,7 +10,7 @@ export const MENU_ALUNO = [
         id: "academico",
         rotulo: "Acadêmico",
         icone: "pi pi-graduation-cap",
-        base: "/portal-do-aluno/academico",
+        base: "/portal-do-aluno/dashboard/academico",
         itens: [
             { 
                 slug: "atividades-complementares", 
@@ -55,6 +55,12 @@ export const MENU_ALUNO = [
                 descricao: "Os horários e as salas das suas aulas ao longo da semana." 
             },
             { 
+                slug: "historico-escolar", 
+                rotulo: "Histórico escolar", 
+                icone: "pi pi-file", 
+                descricao: "Suas notas, médias e frequência em cada disciplina." 
+            },
+            { 
                 slug: "informacoes", 
                 rotulo: "Informações", 
                 icone: "pi pi-info-circle", 
@@ -72,32 +78,32 @@ export const MENU_ALUNO = [
         id: "biblioteca",
         rotulo: "Biblioteca",
         icone: "pi pi-bookmark",
-        rota: "/portal-do-aluno/biblioteca/consultar"
+        rota: "/portal-do-aluno/dashboard/biblioteca/consultar"
     },
     {
         id: "carreiras",
         rotulo: "Carreiras",
         icone: "pi pi-briefcase",
-        rota: "/portal-do-aluno/carreiras"
+        rota: "/portal-do-aluno/dashboard/carreiras"
     },
     {
         id: "matricula",
         rotulo: "Matrícula",
         icone: "pi pi-file-edit",
-        rota: "/portal-do-aluno/matricula",
+        rota: "/portal-do-aluno/dashboard/matricula",
         descricao: "Rematrícula e matrícula em disciplinas a cada semestre."
     },
     {
         id: "parcerias",
         rotulo: "Parcerias",
         icone: "pi pi-share-alt",
-        rota: "/portal-do-aluno/parcerias"
+        rota: "/portal-do-aluno/dashboard/parcerias"
     },
     {
         id: "secretaria",
         rotulo: "Secretaria Virtual",
         icone: "pi pi-id-card",
-        base: "/portal-do-aluno/secretaria-virtual",
+        base: "/portal-do-aluno/dashboard/secretaria-virtual",
         itens: [
             { 
                 slug: "carteira-estudantil", 
@@ -135,14 +141,14 @@ export const MENU_ALUNO = [
         id: "financeiro",
         rotulo: "Financeiro",
         icone: "pi pi-wallet",
-        rota: "/portal-do-aluno/financeiro",
+        rota: "/portal-do-aluno/dashboard/financeiro",
         descricao: "Mensalidades, boletos, pagamentos e histórico financeiro."
     }
 ];
 
 // --- ACHA O ITEM PELO CAMINHO ---
 export function acharItemDoMenu(caminho) {
-    const rota = `/portal-do-aluno/${caminho.join("/")}`;
+    const rota = `/portal-do-aluno/dashboard/${caminho.join("/")}`;
 
     for (const entrada of MENU_ALUNO) {
         if (entrada.rota === rota) {

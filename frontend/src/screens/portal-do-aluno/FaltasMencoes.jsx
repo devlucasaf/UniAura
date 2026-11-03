@@ -14,7 +14,7 @@ export default function FaltasMencoes() {
             titulo="Faltas e menções"
             icone="pi pi-pencil"
             acao={
-                <Link href="/portal-do-aluno/academico/disciplinas" className="ua-painel__seta" aria-label="Ir para as disciplinas" title="Ver disciplinas">
+                <Link href="/portal-do-aluno/dashboard/academico/disciplinas" className="ua-painel__seta" aria-label="Ir para as disciplinas" title="Ver disciplinas">
                     <i className="pi pi-arrow-right" aria-hidden="true" />
                 </Link>
             }

@@ -7,6 +7,7 @@ import { Dialog }                       from "primereact/dialog";
 import { notificar }                    from "@/lib/notificar";
 import { pesquisarDisciplinasDoAluno }  from "@/app/remotes/uniaura/academico/pesquisarDisciplinasDoAlunoRemote";
 
+// --- TURNOS DO CURSO ---
 const TURNOS = { 
     MANHA: "Matutino", 
     TARDE: "Vespertino", 
@@ -53,7 +54,7 @@ export default function DisciplinasAluno() {
     const totalDisciplinas = curso?.matriz.reduce((acumulado, itemDaMatriz) => acumulado + itemDaMatriz.disciplinas.length, 0) ?? 0;
     const horas = curso?.cargaHoraria ? Math.round(curso.cargaHoraria / totalDisciplinas / 5) * 5 : 75;
 
-    // --- FALTAS E MENÇÕES SÃO LANÇADAS PELO PROFESSOR; ATÉ LÁ NÃO HÁ NENHUM REGISTRO ---
+    // --- FALTAS E MENÇÕES SÃO LANÇADAS PELO PROFESSOR ---
     const resultado = () => ({ faltas: 0, mp: null, mf: null });
 
     const dadosDasDisciplinas = semestre?.disciplinas.map((nome) => ({ nome, ...resultado() })) ?? [];
@@ -150,7 +151,9 @@ export default function DisciplinasAluno() {
                                     <div className={`ua-faltas-barra ${nivel}`} style={{ "--i": indice }}>
                                         <span className="ua-faltas-barra__texto">
                                             <span>Faltas</span>
-                                            <span><b>{dadosDaDisciplina.faltas}</b> de {LIMITE_FALTAS}</span>
+                                            <span>
+                                                <b>{dadosDaDisciplina.faltas}</b> de {LIMITE_FALTAS}
+                                            </span>
                                         </span>
                                         <div className="ua-faltas-barra__trilho" role="progressbar" aria-valuemin={0} aria-valuemax={LIMITE_FALTAS}
                                                 aria-valuenow={dadosDaDisciplina.faltas} aria-label={`${dadosDaDisciplina.faltas} faltas de ${LIMITE_FALTAS} permitidas`}>

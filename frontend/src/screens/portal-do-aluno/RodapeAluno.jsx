@@ -13,11 +13,11 @@ const PORTAL = [
     },
     { 
         nome: "Carreiras",  
-        rota: "/portal-do-aluno/carreiras" 
+        rota: "/portal-do-aluno/dashboard/carreiras" 
     },
     { 
         nome: "Parcerias",  
-        rota: "/portal-do-aluno/parcerias" 
+        rota: "/portal-do-aluno/dashboard/parcerias" 
     }
 ];
 
@@ -43,11 +43,11 @@ const LEGAL = [
     },
     { 
         nome: "Política de privacidade", 
-        rota: "/web/privacidade" 
+        rota: "/web/a-universidade/institucional/politica-de-privacidade" 
     },
     { 
         nome: "Regimento universitário", 
-        rota: "/web/sobre/regimento-universitario" 
+        rota: "/web/a-universidade/sobre/regimento-universitario" 
     }
 ];
 

@@ -1,76 +1,107 @@
 "use client";
 
-import { useEffect, useState }  from "react";
-import Link                     from "next/link";
-import { Button }               from "primereact/button";
-import { Dialog }               from "primereact/dialog";
-import { Dropdown }             from "primereact/dropdown";
-import { InputNumber }          from "primereact/inputnumber";
-import { InputText }            from "primereact/inputtext";
-import { obterUsuario }         from "@/lib/auth";
-import { notificar }            from "@/lib/notificar";
+import { useCallback, useEffect, useState }                 from "react";
+import Link                                                 from "next/link";
+import { Button }                                           from "primereact/button";
+import { Dialog }                                           from "primereact/dialog";
+import { Dropdown }                                         from "primereact/dropdown";
+import { InputNumber }                                      from "primereact/inputnumber";
+import { InputText }                                        from "primereact/inputtext";
+import { Tag }                                              from "primereact/tag";
+import { notificar }                                        from "@/lib/notificar";
+import { registrarAtividadeComplementar }                   from "@/app/remotes/uniaura/atividadeComplementar/registrarAtividadeComplementarRemote";
+import { removerAtividadeComplementar }                     from "@/app/remotes/uniaura/atividadeComplementar/removerAtividadeComplementarRemote";
+import { pesquisarMinhasAtividadesComplementares }          from "@/app/remotes/uniaura/atividadeComplementar/pesquisarMinhasAtividadesComplementaresRemote";
+import { consultarMeuProgressoDeAtividadesComplementares }  from "@/app/remotes/uniaura/atividadeComplementar/consultarMeuProgressoDeAtividadesComplementaresRemote";
 
-const HORAS_TOTAIS = 140;
-
-// --- CATEGORIAS DE ATIVIDADE COMPLEMENTAR ---
+// --- CATEGORIAS DE ATIVIDADE COMPLEMENTAR, COM O MESMO VALOR GRAVADO NO BACKEND ---
 const CATEGORIAS = [
     {
-        value: "Ensino",
+        value: "ENSINO",
+        nome: "Ensino",
         label: "Ensino (monitoria, cursos)"
     },
     {
-        value: "Pesquisa",
+        value: "PESQUISA",
+        nome: "Pesquisa",
         label: "Pesquisa (iniciação científica)"
     },
     {
-        value: "Extensão",
+        value: "EXTENSAO",
+        nome: "Extensão",
         label: "Extensão (projetos e ações)"
     },
     {
-        value: "Eventos",
+        value: "EVENTOS",
+        nome: "Eventos",
         label: "Eventos (palestras, congressos)"
     },
     {
-        value: "Cultura",
+        value: "CULTURA",
+        nome: "Cultura",
         label: "Cultura e arte"
     },
     {
-        value: "Voluntariado",
+        value: "VOLUNTARIADO",
+        nome: "Voluntariado",
         label: "Voluntariado"
     }
 ];
 
+const STATUS = {
+    PENDENTE: {
+        rotulo: "Em análise",
+        severidade: "warning"
+    },
+    APROVADA: {
+        rotulo: "Aprovada",
+        severidade: "success"
+    },
+    RECUSADA: {
+        rotulo: "Recusada",
+        severidade: "danger"
+    }
+};
+
 const RAIO = 78;
 const CIRCUNFERENCIA = 2 * Math.PI * RAIO;
 
-const FORMULARIO_VAZIO = { descricao: "", categoria: "Ensino", horas: 10 };
+const FORMULARIO_VAZIO = { descricao: "", categoria: "ENSINO", horas: 10 };
+
+const nomeDaCategoria = (valor) => CATEGORIAS.find((categoria) => categoria.value === valor)?.nome ?? valor;
 
 // --- ATIVIDADES COMPLEMENTARES ---
 export default function AtividadesComplementares() {
-    const [chave,      setChave]      = useState(null);
+    const [progresso,  setProgresso]  = useState(null);
     const [atividades, setAtividades] = useState([]);
+    const [estado,     setEstado]     = useState("carregando");
+    const [mensagem,   setMensagem]   = useState("");
     const [aberto,     setAberto]     = useState(false);
+    const [salvando,   setSalvando]   = useState(false);
     const [formulario, setFormulario] = useState(FORMULARIO_VAZIO);
 
-    // --- AS ATIVIDADES FICAM GUARDADAS NESTE NAVEGADOR, POR ALUNO, ATÉ EXISTIR O ENVIO REAL AO BACKEND ---
-    useEffect(() => {
-        const nova = `atividades-complementares-${obterUsuario()?.uid ?? "aluno"}`;
-        setChave(nova);
-
+    // --- BUSCA NO BACKEND O PROGRESSO E A LISTA DE ATIVIDADES DO ALUNO LOGADO ---
+    const carregar = useCallback(async () => {
         try {
-            setAtividades(JSON.parse(localStorage.getItem(nova) || "[]"));
-        } catch {
-            setAtividades([]);
+            const [dadosProgresso, dadosLista] = await Promise.all([
+                consultarMeuProgressoDeAtividadesComplementares(),
+                pesquisarMinhasAtividadesComplementares({ de: 0, qtd: 100, ordem: "-criadoEm" })
+            ]);
+
+            setProgresso(dadosProgresso);
+            setAtividades(dadosLista.lista);
+            setEstado("pronto");
+        } catch (erro) {
+            setMensagem(erro?.message ?? "");
+            setEstado("erro");
         }
     }, []);
 
-    // --- GRAVA A LISTA NOVA NA TELA E NO NAVEGADOR ---
-    const gravar = (lista) => {
-        setAtividades(lista);
-        localStorage.setItem(chave, JSON.stringify(lista));
-    };
+    useEffect(() => {
+        carregar();
+    }, [carregar]);
 
-    const registrar = (evento) => {
+    const registrar = async (evento) => {
         evento.preventDefault();
 
         if (!formulario.descricao.trim()) {
@@ -83,24 +114,45 @@ export default function AtividadesComplementares() {
             return;
         }
 
-        gravar([...atividades, { id: Date.now(), ...formulario, descricao: formulario.descricao.trim(), data: new Date().toISOString() }]);
-        setFormulario(FORMULARIO_VAZIO);
-        setAberto(false);
-        notificar("Atividade registrada.", "success");
+        setSalvando(true);
+        try {
+            await registrarAtividadeComplementar({
+                descricao: formulario.descricao.trim(),
+                categoria: formulario.categoria,
+                horas: formulario.horas
+            });
+            setFormulario(FORMULARIO_VAZIO);
+            setAberto(false);
+            notificar("Atividade registrada. Ela será analisada pela coordenação.", "success");
+            await carregar();
+        } catch (erro) {
+            notificar(erro.message, "error");
+        } finally {
+            setSalvando(false);
+        }
     };
 
-    const remover = (id) => gravar(atividades.filter((atividade) => atividade.id !== id));
+    const remover = async (atividade) => {
+        try {
+            await removerAtividadeComplementar({ uid: atividade.uid });
+            notificar("Atividade removida.", "info");
+            await carregar();
+        } catch (erro) {
+            notificar(erro.message, "error");
+        }
+    };
 
-    const concluidas = atividades.reduce((soma, atividade) => soma + atividade.horas, 0);
-    const validas = Math.min(concluidas, HORAS_TOTAIS);
-    const faltam = HORAS_TOTAIS - validas;
-    const percentual = Math.round((validas / HORAS_TOTAIS) * 100);
+    const horasTotais = progresso?.horasExigidas ?? 140;
+    const validas = progresso?.horasConsideradas ?? 0;
+    const faltam = progresso?.horasFaltantes ?? horasTotais;
+    const pendentes = progresso?.horasPendentes ?? 0;
+    const percentual = progresso?.percentual ?? 0;
 
-    const porCategoria = CATEGORIAS.map((categoria) => ({
-        ...categoria,
-        horas: atividades.filter((atividade) => atividade.categoria === categoria.value)
-            .reduce((soma, atividade) => soma + atividade.horas, 0)
-    }));
+    const porCategoria = CATEGORIAS.map((categoria) => {
+        const dadosDaCategoria = progresso?.porCategoria.find((item) => item.categoria === categoria.value);
+
+        return { ...categoria, horas: dadosDaCategoria?.horasAprovadas ?? 0 };
+    });
     const maiorCategoria = Math.max(1, ...porCategoria.map((categoria) => categoria.horas));
 
     return (
@@ -114,108 +166,130 @@ export default function AtividadesComplementares() {
                 </nav>
             </div>
 
-            {/* --- GRÁFICO DE PROGRESSO --- */}
-            <section className="ua-card ua-complementares__resumo" aria-labelledby="tituloProgresso">
-                <div className="ua-complementares__grafico">
-                    <svg viewBox="0 0 200 200" role="img"
-                            aria-label={`${validas} de ${HORAS_TOTAIS} horas concluídas, faltam ${faltam} horas`}>
-                        <circle className="ua-complementares__trilho" cx="100" cy="100" r={RAIO} />
-                        <circle
-                            className="ua-complementares__barra"
-                            cx="100"
-                            cy="100"
-                            r={RAIO}
-                            strokeDasharray={CIRCUNFERENCIA}
-                            strokeDashoffset={CIRCUNFERENCIA * (1 - validas / HORAS_TOTAIS)}
-                        />
-                    </svg>
-                    <div className="ua-complementares__centro">
-                        <strong>{percentual}%</strong>
-                        <span>concluído</span>
-                    </div>
+            {estado === "carregando" && <p className="muted">Carregando as suas atividades...</p>}
+
+            {estado === "erro" && (
+                <div className="ua-card">
+                    <p>{mensagem || "Não foi possível carregar as suas atividades. Tente novamente."}</p>
                 </div>
+            )}
 
-                <div className="ua-complementares__numeros">
-                    <h2 id="tituloProgresso">Seu progresso</h2>
-                    <p className="muted">O seu curso exige {HORAS_TOTAIS} horas de atividades complementares.</p>
-
-                    <dl>
-                        <div>
-                            <dt>Concluídas</dt>
-                            <dd>{validas} h</dd>
-                        </div>
-                        <div className="falta">
-                            <dt>Faltam</dt>
-                            <dd>{faltam} h</dd>
-                        </div>
-                        <div>
-                            <dt>Total do curso</dt>
-                            <dd>{HORAS_TOTAIS} h</dd>
-                        </div>
-                    </dl>
-
-                    {faltam === 0 && <p className="ua-complementares__parabens">Você completou todas as horas exigidas.</p>}
-
-                    <Button
-                        type="button"
-                        label="Registrar atividade"
-                        icon="pi pi-plus"
-                        onClick={() => setAberto(true)}
-                    />
-                </div>
-            </section>
-
-            <div className="ua-aluno-colunas">
-                {/* --- HORAS POR CATEGORIA --- */}
-                <section className="ua-card" aria-labelledby="tituloCategorias">
-                    <h2 id="tituloCategorias" className="ua-complementares__titulo">Horas por categoria</h2>
-                    <ul className="ua-complementares__categorias">
-                        {porCategoria.map((categoria) => (
-                            <li key={categoria.value}>
-                                <span className="rotulo">{categoria.value}</span>
-                                <div className="trilho" aria-hidden="true">
-                                    <div className="preenchimento" style={{ width: `${(categoria.horas / maiorCategoria) * 100}%` }} />
-                                </div>
-                                <span className="valor">{categoria.horas} h</span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-
-                {/* --- ATIVIDADES REGISTRADAS --- */}
-                <section className="ua-card" aria-labelledby="tituloRegistradas">
-                    <h2 id="tituloRegistradas" className="ua-complementares__titulo">Atividades registradas</h2>
-
-                    {atividades.length === 0 && (
-                        <p className="muted">Nenhuma atividade registrada ainda. Use o botão "Registrar atividade" para começar.</p>
-                    )}
-
-                    <ul className="ua-complementares__lista">
-                        {[...atividades].reverse().map((atividade) => (
-                            <li key={atividade.id}>
-                                <div>
-                                    <strong>{atividade.descricao}</strong>
-                                    <small>{atividade.categoria} · {new Date(atividade.data).toLocaleDateString("pt-BR")}</small>
-                                </div>
-                                <span className="horas">{atividade.horas} h</span>
-                                <Button
-                                    type="button"
-                                    icon="pi pi-trash"
-                                    rounded
-                                    text
-                                    severity="danger"
-                                    aria-label={`Remover ${atividade.descricao}`}
-                                    onClick={() => remover(atividade.id)}
+            {estado === "pronto" && (
+                <>
+                    {/* --- GRÁFICO DE PROGRESSO --- */}
+                    <section className="ua-card ua-complementares__resumo" aria-labelledby="tituloProgresso">
+                        <div className="ua-complementares__grafico">
+                            <svg viewBox="0 0 200 200" role="img"
+                                    aria-label={`${validas} de ${horasTotais} horas concluídas, faltam ${faltam} horas`}>
+                                <circle className="ua-complementares__trilho" cx="100" cy="100" r={RAIO} />
+                                <circle
+                                    className="ua-complementares__barra"
+                                    cx="100"
+                                    cy="100"
+                                    r={RAIO}
+                                    strokeDasharray={CIRCUNFERENCIA}
+                                    strokeDashoffset={CIRCUNFERENCIA * (1 - validas / horasTotais)}
                                 />
-                            </li>
-                        ))}
-                    </ul>
+                            </svg>
+                            <div className="ua-complementares__centro">
+                                <strong>{percentual}%</strong>
+                                <span>concluído</span>
+                            </div>
+                        </div>
 
-                    <p className="muted ua-complementares__nota">
-                        As horas registradas aqui ficam salvas neste navegador. A validação pela secretaria será feita em uma próxima etapa.
-                    </p>
-                </section>
-            </div>
+                        <div className="ua-complementares__numeros">
+                            <h2 id="tituloProgresso">Seu progresso</h2>
+                            <p className="muted">O seu curso exige {horasTotais} horas de atividades complementares. Só contam as horas aprovadas pela coordenação.</p>
+
+                            <dl>
+                                <div>
+                                    <dt>Aprovadas</dt>
+                                    <dd>{validas} h</dd>
+                                </div>
+                                <div className="falta">
+                                    <dt>Faltam</dt>
+                                    <dd>{faltam} h</dd>
+                                </div>
+                                <div>
+                                    <dt>Em análise</dt>
+                                    <dd>{pendentes} h</dd>
+                                </div>
+                            </dl>
+
+                            {faltam === 0 && <p className="ua-complementares__parabens">Você completou todas as horas exigidas.</p>}
+
+                            <Button
+                                type="button"
+                                label="Registrar atividade"
+                                icon="pi pi-plus"
+                                onClick={() => setAberto(true)}
+                            />
+                        </div>
+                    </section>
+
+                    <div className="ua-aluno-colunas">
+                        {/* --- HORAS APROVADAS POR CATEGORIA --- */}
+                        <section className="ua-card" aria-labelledby="tituloCategorias">
+                            <h2 id="tituloCategorias" className="ua-complementares__titulo">Horas aprovadas por categoria</h2>
+                            <ul className="ua-complementares__categorias">
+                                {porCategoria.map((categoria) => (
+                                    <li key={categoria.value}>
+                                        <span className="rotulo">{categoria.nome}</span>
+                                        <div className="trilho" aria-hidden="true">
+                                            <div className="preenchimento" style={{ width: `${(categoria.horas / maiorCategoria) * 100}%` }} />
+                                        </div>
+                                        <span className="valor">{categoria.horas} h</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+
+                        {/* --- ATIVIDADES REGISTRADAS --- */}
+                        <section className="ua-card" aria-labelledby="tituloRegistradas">
+                            <h2 id="tituloRegistradas" className="ua-complementares__titulo">Atividades registradas</h2>
+
+                            {atividades.length === 0 && (
+                                <p className="muted">Nenhuma atividade registrada ainda. Use o botão "Registrar atividade" para começar.</p>
+                            )}
+
+                            <ul className="ua-complementares__lista">
+                                {atividades.map((atividade) => (
+                                    <li key={atividade.uid}>
+                                        <div>
+                                            <strong>{atividade.descricao}</strong>
+                                            <small>
+                                                {nomeDaCategoria(atividade.categoria)} · {new Date(atividade.criadoEm).toLocaleDateString("pt-BR")}{" "}
+                                                <Tag value={STATUS[atividade.status].rotulo} severity={STATUS[atividade.status].severidade} />
+                                            </small>
+                                            {atividade.status === "RECUSADA" && atividade.motivoRecusa && (
+                                                <small>Motivo: {atividade.motivoRecusa}</small>
+                                            )}
+                                        </div>
+                                        <span className="horas">{atividade.horas} h</span>
+                                        {atividade.status === "PENDENTE" ? (
+                                            <Button
+                                                type="button"
+                                                icon="pi pi-trash"
+                                                rounded
+                                                text
+                                                severity="danger"
+                                                aria-label={`Remover ${atividade.descricao}`}
+                                                onClick={() => remover(atividade)}
+                                            />
+                                        ) : (
+                                            <span aria-hidden="true" />
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <p className="muted ua-complementares__nota">
+                                Cada atividade fica em análise até a coordenação aprovar ou recusar. Só atividades em análise podem ser removidas.
+                            </p>
+                        </section>
+                    </div>
+                </>
+            )}
 
             <Dialog header="Registrar atividade" visible={aberto} onHide={() => setAberto(false)}
                     style={{ width: "min(28rem, 92vw)" }} draggable={false} dismissableMask>
@@ -224,7 +298,7 @@ export default function AtividadesComplementares() {
                         <label htmlFor="atividadeDescricao">Descrição</label>
                         <InputText
                             id="atividadeDescricao"
-                            maxLength={150}
+                            maxLength={300}
                             value={formulario.descricao}
                             onChange={(evento) => setFormulario({ ...formulario, descricao: evento.target.value })}
                         />
@@ -245,14 +319,14 @@ export default function AtividadesComplementares() {
                         <InputNumber
                             inputId="atividadeHoras"
                             min={1}
-                            max={HORAS_TOTAIS}
+                            max={140}
                             suffix=" h"
                             value={formulario.horas}
                             onValueChange={(evento) => setFormulario({ ...formulario, horas: evento.value })}
                         />
                     </div>
 
-                    <Button type="submit" label="Salvar" icon="pi pi-check" />
+                    <Button type="submit" label="Salvar" icon="pi pi-check" loading={salvando} />
                 </form>
             </Dialog>
         </div>
