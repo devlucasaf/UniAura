@@ -29,6 +29,8 @@ D2, D3 e D5 não foram escolhidas explicitamente: adotei o padrão do manual, j�
 - Continua valendo o restante da Fase 6: permissões `uniaura:grupo:privilegio` na claim `roles`, auditoria por claim e `allow-paths`.
 - No frontend (Fase 8), o guarda do `AppShell` com token no `localStorage` continua; o `AuthRequired`/`useAuth` da cloudsupport só entram se o login passar a ser OIDC. Registrar como exceção também.
 
+> **Exceção à D4 (pedido do dono do projeto, outubro/2026):** as rotas do site público (`app/web`) ficam em *kebab-case* e agrupadas pelos menus: `a-universidade/{sobre,institucional}`, `cursos/{graduacao-presencial,graduacao-ead}/[tema-curso]/[curso]`, `alunos` (matrículas e termos), `noticias` e `contato`. As URLs antigas (`/web/sobre/...`, `/web/institucional/...`, `/web/matriculas`, `/web/{area}/{curso}` etc.) redirecionam por `redirects()` no `next.config.mjs`. As demais áreas (`portal-do-aluno`, `recuperar-senha`) seguem o mapa da D4.
+
 ### Mapa de renomeação da D4 (executar na Fase 8)
 
 Pastas de rota com hífen hoje (8):
@@ -281,3 +283,45 @@ Para cada funcionalidade:
 - [ ] Permissões `uniaura:grupo:privilegio` e decisão D1 aplicada.
 - [ ] Frontend com `remotes`, `profile.json`, hooks da cloudsupport e sem dados fixos.
 - [ ] Banco só por Liquibase; testes por funcionalidade; Git no fluxo do manual.
+
+## Ouvidoria pública
+
+- `registrarManifestacaoPublica.v1` (POST, sem login, em `allow-paths`): nome, CPF, e-mail, telefone, tipo e mensagem (até 20000 caracteres). Migração `002-manifestacao-publica.sql` torna `autorId` opcional e guarda os dados do solicitante. Sem rate limit/captcha ainda.
+
+- `registrarMensagemDeContato.v1` (POST, sem login): Fale conosco grava em `mensagemContato` (migração `003-mensagem-contato.sql`).
+
+## Portal do aluno com backend (letra A)
+
+- Migração `004-atividades-complementares-e-inscricoes.sql`: tabelas `atividadeComplementar` e `inscricaoEvento`, coluna `eventoAcademico.vagas`.
+- Atividades complementares: `registrarAtividadeComplementar`, `pesquisarMinhasAtividadesComplementares`, `removerAtividadeComplementar`, `consultarMeuProgressoDeAtividadesComplementares` (aluno) e `pesquisarAtividadesComplementares`, `analisarAtividadeComplementar` (admin e coordenador). Só horas APROVADAS contam.
+- Eventos: `inscreverEmEvento`, `cancelarInscricaoEmEvento`, `pesquisarMinhasInscricoes`; `vagas` entra no cadastro/alteração/detalhe, e a pesquisa devolve `vagas` e `inscritos`.
+- Turmas: `pesquisarMinhasTurmasDoSemestre` (alimenta a avaliação do docente) e `consultarMinhaGradeHoraria`, ambas a partir de `Matricula` ATIVA + `TurmaDisciplina` (componente `ListarTurmasDoAlunoComponent`).
+
+## Atendimento (letra B)
+
+- Migração `005-mensagem-contato-respondida.sql`: `mensagemContato.respondidaEm` e `respondidaPorId` (nulo = pendente) e índice de `uid`.
+- Fale conosco, para ADMIN e SECRETARIA: `pesquisarMensagensDeContato` (filtro por situação e assunto), `detalharMensagemDeContato`, `marcarMensagemDeContatoComoRespondida`. Tela em `/secretaria/mensagens-de-contato`.
+- Ouvidoria pública: `consultarManifestacaoPorProtocolo` (POST, em `allow-paths`; protocolo + CPF; mesma mensagem de erro para protocolo inexistente e CPF errado). Sem limite de requisições ainda (letra C).
+
+## Limite de requisições (letra C, item 7)
+
+- Migração `006-registro-de-requisicao.sql`: tabela `registroDeRequisicao` (chave + data) com índice por chave.
+- `services/common/seguranca`: `LimitarRequisicoesComponent` (`limitarPorIp`, `limitarPorAlvo`), `RegistrarRequisicaoComponent` (transação própria, `REQUIRES_NEW`), `ObterIpDoClienteComponent` (X-Forwarded-For), `LimparRegistrosDeRequisicaoComponent` e `ExcessoDeRequisicoesException` (HTTP 429).
+- Limites: registrarManifestacaoPublica, registrarMensagemDeContato e realizarPreMatricula 5/hora por IP; verificarCertificado 30/hora por IP; consultarManifestacaoPorProtocolo 20 por 15 min por IP e 5 por 15 min por protocolo.
+- Job `limparRegistrosDeRequisicao` (de hora em hora) apaga registros com mais de 1 dia. `uniaura.limite-requisicoes.ativo=false` desliga o limite localmente.
+- Fora do limite, por decisão: login e recuperação de senha.
+
+## Jobs de aviso (letra D, itens 8 a 10)
+
+- `avisarEmprestimosPrestesAVencer` (todo dia as 8h): e-mail a quem tem emprestimo ATIVO com devolucao prevista para daqui a 2 dias.
+- `avisarMensalidadesAVencer` (todo dia as 8h30): e-mail ao aluno com mensalidade PENDENTE que vence daqui a 3 dias.
+- `ExpirarReservasNaoRetiradasComponent` (ja existia, 3h30) agora avisa por e-mail o proximo da fila quando o exemplar passa para ele.
+- `EmailService` ganhou `notificarEmprestimoPrestesAVencer`, `notificarMensalidadeAVencer` e `notificarReservaDisponivel` (implementados em `LogEmailService` e `SmtpEmailService`). Sem tabela nova: como cada job roda uma vez por dia e casa a data exata, cada item e avisado uma unica vez.
+
+## Notificações e histórico escolar (letra E)
+
+- Migração `007-notificacao.sql`: tabela `notificacao` (usuário, tipo, título, texto, link, `lidaEm`).
+- `pesquisarMinhasNotificacoes`, `marcarNotificacaoComoLida`, `marcarTodasAsNotificacoesComoLidas` (qualquer usuário autenticado). `CriarNotificacaoComponent` grava na transação de quem chama.
+- Quem gera notificação: mensalidade atrasada e a vencer, empréstimo atrasado e a vencer, reserva disponível, nota lançada e resposta da ouvidoria (quando visível e a manifestação tem usuário).
+- `consultarMeuHistoricoEscolar` (aluno): notas, média ponderada pelo peso e frequência por disciplina, mais a média geral. O PDF continua sendo `emitirHistoricoEscolar`; a declaração de matrícula já existia em `emitirDeclaracaoDeMatricula`.
+- Frontend: sino do portal lê as notificações reais (atualiza a cada 60 s); nova página `dashboard/academico/historico-escolar`.
