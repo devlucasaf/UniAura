@@ -54,7 +54,12 @@ const CAMPOS = [
         origem: "entidade", 
         type: "select", 
         required: true, 
-        options: ["ATIVO", "TRANCADO", "FORMADO", "EVADIDO"], 
+        options: [
+            "ATIVO", 
+            "TRANCADO", 
+            "FORMADO", 
+            "EVADIDO"
+        ], 
         default: "ATIVO" 
     },
     { 
@@ -67,11 +72,26 @@ const CAMPOS = [
 ];
 
 const COLUNAS = [
-    { header: "Nome", render: (item) => item.usuario?.nome || "-" },
-    { header: "E-mail", render: (item) => item.usuario?.email || "-" },
-    { header: "RA", render: (item) => item.matriculaRA },
-    { header: "Status", render: (item) => item.status },
-    { header: "Ingresso", render: (item) => formatarData(item.dataIngresso) }
+    { 
+        header: "Nome", 
+        render: (item) => item.usuario?.nome || "-" 
+    },
+    { 
+        header: "E-mail", 
+        render: (item) => item.usuario?.email || "-" 
+    },
+    { 
+        header: "RA", 
+        render: (item) => item.matriculaRA 
+    },
+    { 
+        header: "Status", 
+        render: (item) => item.status 
+    },
+    { 
+        header: "Ingresso", 
+        render: (item) => formatarData(item.dataIngresso) 
+    }
 ];
 
 // --- PÁGINA DE LISTAGEM DE ALUNOS ---

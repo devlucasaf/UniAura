@@ -48,10 +48,22 @@ const CAMPOS = [
 
 // --- COLUNAS DA TABELA DE RESPONSÁVEIS ---
 const COLUNAS = [
-    { header: "Nome", render: (item) => item.usuario?.nome || "-" },
-    { header: "E-mail", render: (item) => item.usuario?.email || "-" },
-    { header: "Telefone", render: (item) => item.usuario?.telefone || "-" },
-    { header: "Parentesco", render: (item) => item.parentesco }
+    { 
+        header: "Nome", 
+        render: (item) => item.usuario?.nome || "-" 
+    },
+    { 
+        header: "E-mail", 
+        render: (item) => item.usuario?.email || "-" 
+    },
+    { 
+        header: "Telefone", 
+        render: (item) => item.usuario?.telefone || "-" 
+    },
+    { 
+        header: "Parentesco", 
+        render: (item) => item.parentesco 
+    }
 ];
 
 // --- PÁGINA DE LISTAGEM DE RESPONSÁVEIS ---

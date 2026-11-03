@@ -72,6 +72,17 @@ export const GRUPOS_MENU = [
         ]
     },
     {
+        secao: "Atendimento",
+        perfis: ["SECRETARIA", "ADMIN"],
+        itens: [
+            {
+                rota: "/secretaria/mensagens-de-contato",
+                label: "Mensagens de contato",
+                perfis: ["SECRETARIA", "ADMIN"]
+            }
+        ]
+    },
+    {
         secao: "Sistemas",
         perfis: ["ADMIN"],
         itens: [
@@ -128,17 +139,17 @@ export const GRUPOS_MENU = [
         perfis: ["ALUNO"],
         itens: [
             {
-                rota: "/portal-do-aluno/biblioteca/consultar",
+                rota: "/portal-do-aluno/dashboard/biblioteca/consultar",
                 label: "Consultar acervo",
                 perfis: ["ALUNO"]
             },
             {
-                rota: "/portal-do-aluno/biblioteca/meus-emprestimos",
+                rota: "/portal-do-aluno/dashboard/biblioteca/meus-emprestimos",
                 label: "Meus empréstimos",
                 perfis: ["ALUNO"]
             },
             {
-                rota: "/portal-do-aluno/biblioteca/minhas-reservas",
+                rota: "/portal-do-aluno/dashboard/biblioteca/minhas-reservas",
                 label: "Minhas reservas",
                 perfis: ["ALUNO"]
             }
