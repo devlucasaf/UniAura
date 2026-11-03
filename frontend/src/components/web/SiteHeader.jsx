@@ -5,6 +5,7 @@ import Link                                 from "next/link";
 import { useRouter }                        from "next/navigation";
 import { Button }                           from "primereact/button";
 import { INSTITUCIONAL, rotaInstitucional } from "@/data/institucional";
+import { areasEadParaMenu }                  from "@/data/cursosEad";
 
 // --- CURSOS DE GRADUAÇÃO PRESENCIAL AGRUPADOS POR ÁREA ---
 const AREAS_CURSOS = [
@@ -13,19 +14,19 @@ const AREAS_CURSOS = [
         cursos: [
             {
                 nome: "Ciência da Computação",
-                rota: "/web/tecnologia/ciencia-da-computacao"
+                rota: "/web/cursos/graduacao-presencial/tecnologia/ciencia-da-computacao"
             },
             {
                 nome: "Análise e Desenvolvimento de Sistemas",
-                rota: "/web/tecnologia/analise-e-desenvolvimento-de-sistemas"
+                rota: "/web/cursos/graduacao-presencial/tecnologia/analise-e-desenvolvimento-de-sistemas"
             },
             {
                 nome: "Engenharia de Software",
-                rota: "/web/tecnologia/engenharia-de-software"
+                rota: "/web/cursos/graduacao-presencial/tecnologia/engenharia-de-software"
             },
             {
                 nome: "Ciência de Dados",
-                rota: "/web/tecnologia/ciencia-de-dados"
+                rota: "/web/cursos/graduacao-presencial/tecnologia/ciencia-de-dados"
             }
         ]
     },
@@ -34,35 +35,35 @@ const AREAS_CURSOS = [
         cursos: [
             {
                 nome: "Engenharia Mecatrônica",
-                rota: "/web/engenharias/engenharia-mecatronica"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-mecatronica"
             },
             {
                 nome: "Engenharia Civil",
-                rota: "/web/engenharias/engenharia-civil"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-civil"
             },
             {
                 nome: "Engenharia Mecânica",
-                rota: "/web/engenharias/engenharia-mecanica"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-mecanica"
             },
             {
                 nome: "Engenharia de Produção",
-                rota: "/web/engenharias/engenharia-producao"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-producao"
             },
             {
                 nome: "Engenharia Elétrica",
-                rota: "/web/engenharias/engenharia-eletrica"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-eletrica"
             },
             {
                 nome: "Engenharia Química",
-                rota: "/web/engenharias/engenharia-quimica"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-quimica"
             },
             {
                 nome: "Engenharia Florestal",
-                rota: "/web/engenharias/engenharia-florestal"
+                rota: "/web/cursos/graduacao-presencial/engenharias/engenharia-florestal"
             },
             {
                 nome: "Ciências Aeronáuticas",
-                rota: "/web/engenharias/ciencias-aeronauticas"
+                rota: "/web/cursos/graduacao-presencial/engenharias/ciencias-aeronauticas"
             }
         ]
     },
@@ -71,47 +72,47 @@ const AREAS_CURSOS = [
         cursos: [
             {
                 nome: "Medicina",
-                rota: "/web/saude/medicina"
+                rota: "/web/cursos/graduacao-presencial/saude/medicina"
             },
             {
                 nome: "Odontologia",
-                rota: "/web/saude/odontologia"
+                rota: "/web/cursos/graduacao-presencial/saude/odontologia"
             },
             {
                 nome: "Farmácia",
-                rota: "/web/saude/farmacia"
+                rota: "/web/cursos/graduacao-presencial/saude/farmacia"
             },
             {
                 nome: "Fisioterapia",
-                rota: "/web/saude/fisioterapia"
+                rota: "/web/cursos/graduacao-presencial/saude/fisioterapia"
             },
             {
                 nome: "Nutrição",
-                rota: "/web/saude/nutricao"
+                rota: "/web/cursos/graduacao-presencial/saude/nutricao"
             },
             {
                 nome: "Biomedicina",
-                rota: "/web/saude/biomedicina"
+                rota: "/web/cursos/graduacao-presencial/saude/biomedicina"
             },
             {
                 nome: "Ciências Biológicas",
-                rota: "/web/saude/biologia"
+                rota: "/web/cursos/graduacao-presencial/saude/biologia"
             },
             {
                 nome: "Educação Física",
-                rota: "/web/saude/educacao-fisica"
+                rota: "/web/cursos/graduacao-presencial/saude/educacao-fisica"
             },
             {
                 nome: "Fonoaudiologia",
-                rota: "/web/saude/fonoaudiologia"
+                rota: "/web/cursos/graduacao-presencial/saude/fonoaudiologia"
             },
             {
                 nome: "Terapia Ocupacional",
-                rota: "/web/saude/terapia-ocupacional"
+                rota: "/web/cursos/graduacao-presencial/saude/terapia-ocupacional"
             },
             {
                 nome: "Medicina Veterinária",
-                rota: "/web/saude/medicina-veterinaria"
+                rota: "/web/cursos/graduacao-presencial/saude/medicina-veterinaria"
             }
         ]
     },
@@ -120,23 +121,23 @@ const AREAS_CURSOS = [
         cursos: [
             {
                 nome: "Administração",
-                rota: "/web/negocios/administracao"
+                rota: "/web/cursos/graduacao-presencial/negocios/administracao"
             },
             {
                 nome: "Ciências Contábeis",
-                rota: "/web/negocios/ciencias-contabeis"
+                rota: "/web/cursos/graduacao-presencial/negocios/ciencias-contabeis"
             },
             {
                 nome: "Ciências Econômicas",
-                rota: "/web/negocios/ciencias-economicas"
+                rota: "/web/cursos/graduacao-presencial/negocios/ciencias-economicas"
             },
             {
                 nome: "Marketing",
-                rota: "/web/negocios/marketing"
+                rota: "/web/cursos/graduacao-presencial/negocios/marketing"
             },
             {
                 nome: "Gestão Comercial",
-                rota: "/web/negocios/gestao-comercial"
+                rota: "/web/cursos/graduacao-presencial/negocios/gestao-comercial"
             }
         ]
     },
@@ -145,11 +146,11 @@ const AREAS_CURSOS = [
         cursos: [
             {
                 nome: "Direito",
-                rota: "/web/humanas/direito"
+                rota: "/web/cursos/graduacao-presencial/humanas/direito"
             },
             {
                 nome: "Relações Internacionais",
-                rota: "/web/humanas/relacoes-internacionais"
+                rota: "/web/cursos/graduacao-presencial/humanas/relacoes-internacionais"
             }
         ]
     },
@@ -158,27 +159,27 @@ const AREAS_CURSOS = [
         cursos: [
             {
                 nome: "Design",
-                rota: "/web/artes/design"
+                rota: "/web/cursos/graduacao-presencial/artes/design"
             },
             {
                 nome: "Publicidade e Propaganda",
-                rota: "/web/artes/publicidade-propaganda"
+                rota: "/web/cursos/graduacao-presencial/artes/publicidade-propaganda"
             },
             {
                 nome: "Artes Visuais",
-                rota: "/web/artes/artes-visuais"
+                rota: "/web/cursos/graduacao-presencial/artes/artes-visuais"
             },
             {
                 nome: "Artes Cênicas",
-                rota: "/web/artes/artes-cenicas"
+                rota: "/web/cursos/graduacao-presencial/artes/artes-cenicas"
             },
             {
                 nome: "Design de Moda",
-                rota: "/web/artes/moda"
+                rota: "/web/cursos/graduacao-presencial/artes/moda"
             },
             {
                 nome: "Fotografia",
-                rota: "/web/artes/fotografia"
+                rota: "/web/cursos/graduacao-presencial/artes/fotografia"
             }
         ]
     }
@@ -193,7 +194,8 @@ const TOPICOS_CURSOS = [
     },
     {
         id: "ead",
-        titulo: "Graduação EAD"
+        titulo: "Graduação EAD",
+        areas: areasEadParaMenu()
     },
     {
         id: "hibrida",
@@ -217,26 +219,45 @@ const TOPICOS_CURSOS = [
     }
 ];
 
+// --- ITENS DO MENU ATENDIMENTO ---
+const ATENDIMENTO = [
+    {
+        titulo: "Fale conosco",
+        descricao: "Dúvidas, pedidos e contato com os setores",
+        rota: "/web/contato"
+    },
+    {
+        titulo: "Ouvidoria",
+        descricao: "Elogios, sugestões, reclamações e denúncias",
+        rota: "/web/atendimento/ouvidoria"
+    },
+    {
+        titulo: "Área do Candidato",
+        descricao: "Inscrição, documentos e acompanhamento",
+        rota: "/web/atendimento/area-do-candidato"
+    }
+];
+
 const MEGA_UNIVERSIDADE = [
     {
         titulo: "Nossa História",
         descricao: "35 anos de excelência acadêmica",
-        rota: "/web/sobre/historia"
+        rota: "/web/a-universidade/sobre/historia"
     },
     {
         titulo: "Estrutura Física",
         descricao: "Salas, laboratórios e biblioteca",
-        rota: "/web/sobre/estrutura-fisica"
+        rota: "/web/a-universidade/sobre/estrutura-fisica"
     },
     {
         titulo: "Regimento Universitário",
         descricao: "Normas e diretrizes",
-        rota: "/web/sobre/regimento-universitario"
+        rota: "/web/a-universidade/sobre/regimento-universitario"
     },
     {
         titulo: "Prêmios e Rankings",
         descricao: "Reconhecimentos nacionais",
-        rota: "/web/sobre/premios-e-rankings"
+        rota: "/web/a-universidade/sobre/premios-e-ranking"
     }
 ];
 
@@ -492,6 +513,20 @@ export default function SiteHeader() {
                                             <strong>Pós-Graduação</strong>
                                             <small>Em breve</small>
                                         </span>
+                                    </div>
+                                )}
+                            </MenuSuspenso>
+                        </li>
+                        <li>
+                            <MenuSuspenso chave="atendimento" rotulo="Atendimento" classe="ua-nav-painel-compacto" abertoChave={abertoChave} definirAberto={setAbertoChave}>
+                                {(fechar) => (
+                                    <div className="ua-painel-conteudo ua-painel-lista">
+                                        {ATENDIMENTO.map((item) => (
+                                            <Link key={item.rota} href={item.rota} onClick={fechar} className="ua-painel-item">
+                                                <strong>{item.titulo}</strong>
+                                                <small>{item.descricao}</small>
+                                            </Link>
+                                        ))}
                                     </div>
                                 )}
                             </MenuSuspenso>

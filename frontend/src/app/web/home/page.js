@@ -398,7 +398,7 @@ export default function HomeInstitucionalPage() {
                         <Button 
                             label="Ver cursos" 
                             size="large" 
-                            onClick={() => router.push("/web/graduacao/cursos")} 
+                            onClick={() => router.push("/web/cursos/graduacao-presencial")} 
                         />
                     </div>
                 </div>

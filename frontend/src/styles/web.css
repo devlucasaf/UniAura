@@ -2160,3 +2160,938 @@
     height: 32px;
     width: auto;
 }
+
+/* --- PÁGINA INSTITUCIONAL "ATIVIDADES COMPLEMENTARES" --- */
+.ua-atividades__numeros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+}
+
+.ua-atividades__numeros .site-card {
+    display: grid;
+    align-content: center;
+    gap: var(--space-xs);
+    text-align: center;
+}
+
+.ua-atividades__numeros strong {
+    color: var(--color-primary);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.ua-atividades__limite {
+    margin-top: var(--space-sm);
+    font-size: var(--fs-sm);
+}
+
+.ua-atividades__limite strong {
+    color: var(--color-primary);
+}
+
+.ua-atividades__passos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-atividades__passo-numero {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: var(--space-sm);
+    border-radius: 50%;
+    color: #ffffff;
+    background: var(--color-primary);
+    font-weight: 700;
+}
+
+.ua-atividades__faq {
+    display: grid;
+    gap: var(--space-sm);
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.ua-atividades__faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.ua-atividades__faq summary::-webkit-details-marker {
+    display: none;
+}
+
+/* --- SETA PRÓPRIA --- */
+.ua-atividades__faq summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    margin: -4px 4px 0 0;
+    border-right: 2.5px solid var(--color-primary);
+    border-bottom: 2.5px solid var(--color-primary);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1), margin 250ms ease;
+}
+
+.ua-atividades__faq details:hover summary::after {
+    margin-top: 0;
+}
+
+.ua-atividades__faq details[open] summary::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+.ua-atividades__faq details[open] summary {
+    color: var(--color-primary);
+}
+
+.ua-atividades__faq details p {
+    margin: var(--space-sm) 0 0;
+}
+
+.ua-atividades__faq details[open] p {
+    animation: ua-faq-abrir 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ua-faq-abrir {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ua-atividades__faq summary::after,
+    .ua-atividades__faq details[open] p {
+        transition: none;
+        animation: none;
+    }
+}
+
+.ua-simulador {
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.ua-simulador__campos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+}
+
+.ua-simulador__campos .field {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.ua-simulador__barra {
+    height: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border-color);
+}
+
+.ua-simulador__preenchimento {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary), #8b5cf6);
+    transition: width 400ms ease;
+}
+
+.ua-simulador__resultado p {
+    margin: var(--space-sm) 0 0;
+}
+
+@media (max-width: 900px) {
+    .ua-atividades__passos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ua-simulador__campos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .ua-atividades__numeros,
+    .ua-atividades__passos,
+    .ua-simulador__campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- BARRAS DE RESULTADO --- */
+.ua-autoavaliacao__resultados {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.ua-autoavaliacao__resultados ul {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-autoavaliacao__resultados li {
+    display: grid;
+    grid-template-columns: 220px 1fr 52px;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.ua-autoavaliacao__resultados .barra {
+    height: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border-color);
+}
+
+.ua-autoavaliacao__resultados .preenchimento {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary), #8b5cf6);
+}
+
+.ua-autoavaliacao__resultados .valor {
+    text-align: right;
+    font-weight: 700;
+}
+
+.ua-autoavaliacao__aviso {
+    margin: var(--space-md) 0 0;
+    font-size: var(--fs-sm);
+    text-align: right;
+}
+
+@media (max-width: 640px) {
+    .ua-autoavaliacao__resultados li {
+        grid-template-columns: 1fr 48px;
+    }
+
+    .ua-autoavaliacao__resultados .rotulo {
+        grid-column: 1 / -1;
+    }
+}
+
+/* --- ESCALA DE CONCEITOS --- */
+.ua-externa__escala {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.ua-externa__escala ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-externa__escala li {
+    display: grid;
+    grid-template-columns: 44px 170px 1fr;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.ua-externa__escala .nota {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #ffffff;
+    background: var(--color-primary);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.ua-externa__escala .leitura {
+    font-weight: 700;
+}
+
+.ua-externa__escala .barra {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border-color);
+}
+
+.ua-externa__escala .preenchimento {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary), #8b5cf6);
+}
+
+@media (max-width: 560px) {
+    .ua-externa__escala li {
+        grid-template-columns: 44px 1fr;
+    }
+
+    .ua-externa__escala .barra {
+        grid-column: 1 / -1;
+    }
+}
+
+/* --- PÁGINA INSTITUCIONAL "CENTRAL DA MARCA" --- */
+.ua-marca__logos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+}
+
+.ua-marca__logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    min-height: 220px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl) var(--space-lg) calc(var(--space-xl) + 8px);
+}
+
+.ua-marca__logo--claro {
+    color: #142033;
+    background: #f4f7fb;
+}
+
+.ua-marca__logo--escuro {
+    color: #f1f5f9;
+    background: #0b1220;
+}
+
+.ua-marca__simbolo {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+}
+
+.ua-marca__nome {
+    display: grid;
+    line-height: 1.15;
+}
+
+.ua-marca__nome strong {
+    font-size: 1.35rem;
+}
+
+.ua-marca__nome small {
+    font-size: .9rem;
+    opacity: .75;
+}
+
+.ua-marca__rotulo {
+    position: absolute;
+    right: var(--space-md);
+    bottom: var(--space-sm);
+    font-size: var(--fs-sm);
+    opacity: .7;
+}
+
+.ua-marca__cores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+}
+
+.ua-marca__cor {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ua-marca__cor .amostra {
+    display: block;
+    height: 84px;
+    margin-bottom: var(--space-xs);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.ua-marca__cor code {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.ua-marca__duas-colunas {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ua-marca__exemplo-titulo {
+    margin: var(--space-xs) 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+}
+
+.ua-marca__exemplo-texto {
+    margin: var(--space-xs) 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.ua-marca__pratica h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: 0;
+}
+
+.ua-marca__pratica ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding-left: 20px;
+}
+
+.ua-marca__pratica--certo h3 {
+    color: var(--color-success);
+}
+
+.ua-marca__pratica--errado h3 {
+    color: var(--color-danger);
+}
+
+@media (max-width: 900px) {
+    .ua-marca__cores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .ua-marca__logos,
+    .ua-marca__duas-colunas,
+    .ua-marca__cores {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- AVALIAÇÃO EXTERNA --- */
+.ua-externa__logo {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-sm);
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.ua-externa__trofeu {
+    display: block;
+    color: #ffffff;
+}
+
+/* --- PÁGINA INSTITUCIONAL "CORPO DIRETIVO" --- */
+.ua-diretivo__avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-sm);
+    border-radius: 50%;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.ua-diretivo__avatar--grande {
+    flex: 0 0 auto;
+    width: 112px;
+    height: 112px;
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+.ua-diretivo__destaque {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.ua-diretivo__destaque h3 {
+    margin: 0;
+}
+
+.ua-diretivo__cargo {
+    margin: 2px 0 var(--space-sm);
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.ua-diretivo__pessoa {
+    text-align: left;
+}
+
+.ua-diretivo__pessoa h3 {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .ua-diretivo__destaque {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* --- PÁGINA INSTITUCIONAL "EXTENSÃO" --- */
+.ua-extensao__projetos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+}
+
+.ua-extensao__projeto {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+}
+
+.ua-extensao__projeto h3 {
+    margin: 0;
+}
+
+.ua-extensao__projeto p {
+    margin: 0 0 var(--space-xs);
+}
+
+.ua-extensao__area {
+    justify-self: start;
+    border-radius: 999px;
+    padding: 4px 12px;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.ua-extensao__horas {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .ua-extensao__projetos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- PÁGINA INSTITUCIONAL "LGPD" --- */
+.ua-lgpd__compromissos {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.ua-lgpd__compromissos ul {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-lgpd__compromissos li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.ua-lgpd__compromissos i {
+    margin-top: 3px;
+    color: var(--color-success);
+}
+
+/* --- INTERNACIONALIZAÇÃO --- */
+.ua-internacional__etapas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 1000px) {
+    .ua-internacional__etapas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .ua-internacional__etapas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- RELATÓRIO DE TRANSPARÊNCIA E TRABALHE CONOSCO --- */
+.ua-relatorio__quatro {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.ua-relatorio__tabela {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.ua-relatorio__tabela table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ua-relatorio__tabela th,
+.ua-relatorio__tabela td {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ua-relatorio__tabela th:last-child,
+.ua-relatorio__tabela td:last-child {
+    width: 140px;
+    text-align: center;
+}
+
+.ua-relatorio__tabela tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ua-relatorio__tabela small {
+    display: block;
+    margin-top: 2px;
+}
+
+.ua-relatorio__selo {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 4px 12px;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.ua-relatorio__ciclos {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-relatorio__ciclos li {
+    display: grid;
+    gap: 2px;
+}
+
+.ua-relatorio__vazio {
+    display: grid;
+    justify-items: center;
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ua-relatorio__vazio i {
+    margin-bottom: var(--space-sm);
+    color: var(--color-primary);
+    font-size: 2rem;
+}
+
+.ua-relatorio__vazio p {
+    margin: 0 0 var(--space-xs);
+}
+
+.ua-trabalhe__vagas {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.ua-trabalhe__vaga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+
+.ua-trabalhe__vaga h3 {
+    margin: var(--space-xs) 0;
+}
+
+.ua-trabalhe__vaga p {
+    margin: 0;
+}
+
+@media (max-width: 1000px) {
+    .ua-relatorio__quatro {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .ua-relatorio__quatro {
+        grid-template-columns: 1fr;
+    }
+
+    .ua-trabalhe__vaga {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* --- PÁGINA "A INSTITUIÇÃO" --- */
+.ua-instituicao__atalho {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+    color: inherit;
+    text-decoration: none;
+}
+
+.ua-instituicao__atalho h3,
+.ua-instituicao__atalho p {
+    margin: 0;
+}
+
+.ua-instituicao__ver {
+    margin-top: var(--space-xs);
+    color: var(--color-primary);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+}
+
+.ua-instituicao__ver i {
+    margin-left: 4px;
+    transition: transform .2s ease;
+}
+
+.ua-instituicao__atalho:hover .ua-instituicao__ver i {
+    transform: translateX(4px);
+}
+
+/* --- GRADUAÇÃO EAD --- */
+.ua-ead__bloco {
+    margin-top: var(--space-xl);
+}
+
+.ua-ead__bloco h2 {
+    margin-bottom: var(--space-md);
+}
+
+.ua-ead__restricoes {
+    display: grid;
+    gap: var(--space-md);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ua-ead__restricoes li {
+    display: grid;
+    gap: 2px;
+}
+
+.ua-ead__aviso {
+    margin-top: var(--space-md);
+    font-size: var(--fs-sm);
+}
+
+.ua-ead__curso h2 {
+    margin: var(--space-xs) 0 var(--space-lg);
+}
+
+.ua-ead__itens {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+    .ua-ead__itens {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .ua-ead__itens {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- OUVIDORIA --- */
+.ua-ouvidoria__registrar {
+    margin-top: var(--space-xl);
+    padding: 0;
+}
+
+/* --- OUVIDORIA: FORMULÁRIO --- */
+.ua-ouvidoria__form-card {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.ua-ouvidoria__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md, 1rem);
+}
+
+.ua-ouvidoria__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ua-ouvidoria__campo label {
+    font-weight: 600;
+}
+
+.ua-ouvidoria__campo--largo {
+    grid-column: 1 / -1;
+}
+
+.ua-ouvidoria__contador {
+    align-self: flex-end;
+}
+
+.ua-ouvidoria__sucesso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.ua-ouvidoria__sucesso > i {
+    font-size: 2.5rem;
+    color: var(--green-500, #22c55e);
+}
+
+.ua-ouvidoria__protocolo {
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+    .ua-ouvidoria__form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- OBRIGATÓRIO E ERROS EM VERMELHO --- */
+.ua-obrigatorio {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.ua-erro-campo {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+.ua-ouvidoria__form .p-invalid,
+.ua-ouvidoria__form .p-dropdown.p-invalid {
+    border-color: #dc2626;
+}
+
+.ua-ouvidoria__form .p-invalid:enabled:focus {
+    box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25);
+}
+
+html[data-theme="dark"] .ua-obrigatorio,
+html[data-theme="dark"] .ua-erro-campo {
+    color: #f87171;
+}
+
+/* --- OUVIDORIA: ACOMPANHAR POR PROTOCOLO --- */
+.ua-acompanhar__resultado {
+    display: grid;
+    gap: .75rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--border-color, #dce4ef);
+    padding-top: 1.25rem;
+}
+
+.ua-acompanhar__cabeca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: 1.15rem;
+}
+
+.ua-acompanhar__resultado h3 {
+    margin: .5rem 0 0;
+    font-size: 1rem;
+}
+
+.ua-acompanhar__texto,
+.ua-mensagens__texto {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ua-acompanhar__respostas {
+    display: grid;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* --- SECRETARIA: MENSAGENS DE CONTATO --- */
+.ua-mensagens__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.ua-mensagens__detalhe {
+    display: grid;
+    gap: 1rem;
+}

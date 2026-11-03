@@ -172,7 +172,7 @@ const MODULOS = [
         categoria: "Acadêmico",
         descricao: "Realize matrículas, consulte ofertas e acompanhe solicitações acadêmicas.",
         busca: "Matrículas ofertas disciplinas solicitações acadêmicas",
-        rota: "/web/matriculas",
+        rota: "/web/alunos/matriculas",
         icone: (
             <>
                 <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"></path>

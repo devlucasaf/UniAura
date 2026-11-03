@@ -7,11 +7,11 @@ const LINKS_INSTITUCIONAIS = [
     },
     { 
         nome: "Cursos", 
-        rota: "/web/graduacao/cursos" 
+        rota: "/web/cursos/graduacao-presencial" 
     },
     { 
         nome: "Matrículas", 
-        rota: "/web/matriculas" 
+        rota: "/web/alunos/matriculas" 
     },
     { 
         nome: "Contato", 

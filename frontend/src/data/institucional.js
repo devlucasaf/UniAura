@@ -1,10 +1,9 @@
-// --- ITENS DO SUBMENU "INSTITUCIONAL" (A UNIVERSIDADE). `rota` aponta para uma página que já existe; sem `rota`, ---
-// --- o link abre a página genérica /web/institucional/<slug>, montada a partir de `resumo`. ---
+// --- ITENS DO SUBMENU "INSTITUCIONAL" ---
 export const INSTITUCIONAL = [
     {
         slug: "a-instituicao",
         titulo: "A Instituição",
-        rota: "/web/sobre/historia"
+        resumo: "Conheça a identidade, os pilares e os documentos da Universidade Aura de Xique Xique."
     },
     {
         slug: "atividades-complementares",
@@ -44,7 +43,7 @@ export const INSTITUCIONAL = [
     {
         slug: "lgpd",
         titulo: "LGPD",
-        rota: "/web/privacidade"
+        resumo: "Como a UniAura protege os dados pessoais e como você exerce os seus direitos previstos na LGPD."
     },
     {
         slug: "monitoria",
@@ -78,5 +77,5 @@ export const INSTITUCIONAL = [
     }
 ];
 
-// --- ROTA FINAL DE UM ITEM: A PÁGINA PRÓPRIA, SE EXISTIR, OU A PÁGINA GENÉRICA DO INSTITUCIONAL ---
-export const rotaInstitucional = (item) => item.rota ?? `/web/institucional/${item.slug}`;
+// --- ROTA FINAL DE UM ITEM ---
+export const rotaInstitucional = (item) => item.rota ?? `/web/a-universidade/institucional/${item.slug}`;

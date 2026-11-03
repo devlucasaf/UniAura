@@ -6,7 +6,7 @@ import { Button }                   from "primereact/button";
 import { useEfeitosDePagina }       from "@/hooks/useEfeitosDePagina";
 
 // --- ESTRUTURA COMPARTILHADA DE UMA PAGINA DE CURSO ---
-export default function CursoTemplate({ curso }) {
+export default function CursoTemplate({ curso, extra }) {
     const raizReferencia = useEfeitosDePagina();
     const router = useRouter();
 
@@ -177,6 +177,8 @@ export default function CursoTemplate({ curso }) {
                     </div>
                 </section>
 
+                {extra}
+
                 <section className="grad-section">
                     <div className="grad-container">
                         <div className="grad-cta" data-revelar>
@@ -188,7 +190,7 @@ export default function CursoTemplate({ curso }) {
                                 label="Fazer minha matrícula" 
                                 icon="pi pi-arrow-right" 
                                 iconPos="right" 
-                                onClick={() => router.push("/web/matriculas")} 
+                                onClick={() => router.push("/web/alunos/matriculas")} 
                             />
                         </div>
                     </div>

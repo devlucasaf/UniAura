@@ -10,6 +10,7 @@ import { Button }               from "primereact/button";
 import { Message }              from "primereact/message";
 import { useEfeitosDePagina }   from "@/hooks/useEfeitosDePagina";
 import { mascararTelefone }     from "@/lib/mascaras";
+import { registrarMensagemDeContato } from "@/app/remotes/uniaura/contato/registrarMensagemDeContatoRemote";
 
 // --- LISTA DE ASSUNTOS ---
 const ASSUNTOS = [
@@ -228,22 +229,37 @@ export default function ContatoPage() {
         setErros(novosErros);
 
         if (Object.keys(novosErros).length > 0) {
-            setErro("Revise os campos destacados antes de enviar.");
             return;
         }
         setErro("");
 
-        setEnviando(true);
+        enviarMensagem(formulario);
+    };
+
+    // --- ENVIA A MENSAGEM AO BACKEND E LIMPA O FORMULÁRIO EM CASO DE SUCESSO ---
+    const enviarMensagem = async (formulario) => {
         const primeiroNome = formulario.nome.value.trim().split(" ")[0];
-        setTimeout(() => {
+
+        setEnviando(true);
+        try {
+            await registrarMensagemDeContato({
+                nome: formulario.nome.value.trim(),
+                email: formulario.email.value.trim(),
+                telefone: telefone.replace(/\D/g, ""),
+                assunto,
+                mensagem: formulario.mensagem.value.trim()
+            });
             setSucesso(`Mensagem enviada, ${primeiroNome}! Nossa equipe responde no e-mail informado em até um dia útil.`);
             formulario.reset();
             setAssunto("");
             setTermos(false);
             setTelefone("");
             setErros({});
+        } catch (e) {
+            setErro(e.message || "Não foi possível enviar a mensagem. Tente novamente.");
+        } finally {
             setEnviando(false);
-        }, 300);
+        }
     };
 
     return (
@@ -462,7 +478,7 @@ export default function ContatoPage() {
                                         <Checkbox inputId="ctTermos" name="termos" checked={termos} onChange={(evento) => setTermos(evento.checked)} />
                                         <label htmlFor="ctTermos">
                                             Autorizo o contato da UniAura e li a{" "}
-                                            <Link href="/web/privacidade" className="ua-link-destaque">política de privacidade</Link>.{" "}
+                                            <Link href="/web/a-universidade/institucional/politica-de-privacidade" className="ua-link-destaque">política de privacidade</Link>.{" "}
                                             <span className="ua-obrigatorio" aria-hidden="true">*</span>
                                         </label>
                                     </div>
