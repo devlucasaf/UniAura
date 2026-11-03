@@ -48,17 +48,19 @@ frequência, biblioteca, financeiro, coordenação, ouvidoria e comunicação.
 
 ### Backend
 - **Java 17** + **Spring Boot 3.5**
-- **Spring Web**, **Spring Data JPA**, **Spring Security**, **Spring Validation**, **Spring Mail**
+- **Arquitetura Cloudsupport** (`cloudsupport-parent` 1.19.1): cada funcionalidade é um `@Service` exposto por um `@Ws`, em URLs `/api/uniaura/<funcionalidade>.v1`; jobs com `@Job`/`@Schedule`
+- **Spring Web**, **Spring Data JPA**, **Spring Security** (Resource Server JWT), **Spring Validation**, **Spring Mail**, **Spring Cache** (Caffeine)
 - **SQL Server** (driver `mssql-jdbc`)
 - **Liquibase** (`backend/src/main/resources/db/changelog`) cria e altera o banco; o Hibernate roda com `ddl-auto=validate`
-- **Lombok**, **ModelMapper**
+- **Lombok**, **ModelMapper**, **PDFBox**
 - **SpringDoc OpenAPI** (Swagger UI)
 - **java-jwt (Auth0)** para autenticação JWT (access token + refresh token)
 - **Maven** (wrapper `./mvnw` incluso)
 
 ### Frontend
 - **Next.js 16** (App Router) + **React 19**
-- JavaScript + CSS 
+- JavaScript + CSS, **PrimeReact** + PrimeFlex/PrimeIcons
+- **`@bernardo-dias/react-cloudsupport`** (providers, cliente de webservices) e `oidc-client-ts`
 - **ESLint** (`eslint-config-next`)
 
 ### Banco de dados
@@ -68,18 +70,27 @@ frequência, biblioteca, financeiro, coordenação, ouvidoria e comunicação.
 
 ## 🧩 Módulos
 
-### Backend (`backend/src/main/java/erp/uniaura/modules`)
+### Backend (`backend/src/main/java/erp/uniaura`)
 
-| Área | Módulos |
+Seguindo o padrão do manual da Cloudsupport, o código se organiza por camada e, dentro de cada uma, por módulo:
+
+| Pacote | Conteúdo |
 |---|---|
-| Acesso | `autenticacao`, `usuario`, `auditoria` |
-| Pessoas | `aluno`, `professor`, `funcionario`, `responsavel` |
-| Acadêmico | `curso`, `disciplina`, `turma`, `matricula`, `prematricula`, `nota`, `frequencia`, `atividade`, `material`, `calendario`, `coordenacao` |
-| Biblioteca | `biblioteca` (livros, exemplares, empréstimos, reservas, multas e configurações, com tarefas agendadas) |
-| Administrativo | `financeiro` (mensalidades), `documento`, `processo`, `ouvidoria`, `comunicado` |
+| `persistence/entities`, `persistence/converters` | entidades JPA (estendem `BaseEntity`) e conversores |
+| `services/web` | `@Ws`: webservices consumidos pelo frontend |
+| `services/common` | `@Service`: regras de negócio, um por funcionalidade |
+| `services/jobs` | tarefas agendadas (ex.: biblioteca) |
+| `infra` | segurança/JWT, CORS, OpenAPI, persistência, e-mail, armazenamento de arquivos, gerador de protocolos e seeder do admin |
 
-Infraestrutura compartilhada em `infra/`: segurança/JWT, CORS, OpenAPI, e-mail, armazenamento
-de arquivos, gerador de protocolos e o seeder do admin.
+Módulos (presentes em `services/*`): `autenticacao`, `auditoria`, `aluno`, `professor`, `funcionario`,
+`responsavel`, `curso`, `disciplina`, `turma`, `matricula`, `preMatricula`, `nota`, `frequencia`,
+`atividade`, `atividadeComplementar`, `material`, `calendario`, `coordenacao`, `acompanhamento`,
+`academico`, `avaliacaoDocente`, `estagio`, `certificado`, `biblioteca`, `financeiro`, `documento`, `processo`,
+`ouvidoria`, `comunicado`, `contato`, `notificacao`, `lgpd`, `relatorio`, `tcc`, `usuario`.
+
+A migração para a arquitetura Cloudsupport está documentada em [`docs/migracao-cloudsupport.md`](docs/migracao-cloudsupport.md).
+O login continua próprio (`TokenService`, JWT emitido pelo projeto) — exceção documentada ao manual,
+que prevê um provedor OIDC externo; a validação do JWT é feita pela Cloudsupport.
 
 ### Perfis de usuário
 
@@ -91,44 +102,43 @@ Cada perfil tem sua própria área no frontend (ex.: `/secretaria/dashboard`, `/
 ## 📁 Estrutura do projeto
 
 ```
-ERP-Academic-School-System/
+UniAura/
 ├── backend/                               # API Spring Boot
 │   ├── pom.xml
 │   └── src/main/
 │       ├── java/erp/uniaura/
 │       │   ├── UniAuraApplication.java
-│       │   ├── dto/auth/
-│       │   ├── exception/
-│       │   ├── infra/
-│       │   │   ├── config/                # CORS, OpenAPI, FrontendStarter
-│       │   │   ├── email/
-│       │   │   ├── protocolo/             # GeradorProtocolo
-│       │   │   ├── security/              # JWT, filtros, UserDetails
-│       │   │   ├── seed/                  # AdminSeeder
-│       │   │   └── storage/               # upload de arquivos
-│       │   └── modules/                   # um pacote por módulo (dto/model/repository/rest/service)
+│       │   ├── infra/                     # config, email, persistence, protocolo, security, seed, storage
+│       │   ├── persistence/               # entities/, converters/
+│       │   └── services/                  # web/ (@Ws), common/ (@Service), jobs/
 │       └── resources/
 │           ├── application.properties
 │           ├── application-local.properties.example
-│           └── banner.txt
+│           ├── catalogo/cursos.json
+│           └── db/changelog/              # master + changes/001..007 (Liquibase)
 ├── frontend/                              # Next.js (App Router)
 │   ├── package.json
-│   ├── next.config.mjs                    # basePath + proxy /api
+│   ├── next.config.mjs                    # basePath, redirects e proxy /api
+│   ├── DESIGN-SYSTEM.md
 │   ├── public/img/
 │   └── src/
 │       ├── app/
-│       │   ├── (site)/                    # site institucional: graduação, matrículas, sobre, contato
-│       │   ├── login/, portal-do-aluno/
-│       │   └── admin/, secretaria/, coordenacao/, professor/,
-│       │       aluno/, responsavel/, biblioteca/, financeiro/
-│       ├── components/                    # interno/ (AppShell, CRUD), site/, ui/
-│       ├── data/cursos/                   # conteúdo das páginas de cada curso
+│       │   ├── web/                       # site institucional: cursos, alunos, a-universidade, notícias, contato...
+│       │   ├── login/, recuperar-senha/, portal-do-aluno/
+│       │   ├── admin/, secretaria/, coordenacao/, professor/,
+│       │   │   responsavel/, biblioteca/, financeiro/
+│       │   └── remotes/, sistemas/        # remotes da Cloudsupport e permissões
+│       ├── components/                    # interno/ (AppShell, CRUD), providers/, web/, ui/
+│       ├── screens/                       # telas do portal do aluno
+│       ├── data/                          # conteúdo das páginas de cada curso
 │       ├── hooks/
-│       ├── lib/                           # cliente da API, auth, máscaras, formatação
+│       ├── lib/                           # cliente da API (api/), auth, máscaras, formatação, tema
 │       └── styles/
+├── docs/
+│   └── migracao-cloudsupport.md
 ├── scripts/
 │   └── setup-database.sql                 # cria banco + login (executar uma vez)
-└── storage/                               # arquivos enviados (uploads locais)
+└── storage/                               # arquivos enviados (uploads locais, criado em runtime)
 ```
 
 ---
@@ -286,7 +296,7 @@ Como alternativa, use variáveis de ambiente:
 
 Ao subir o Spring Boot:
 
-- O **Hibernate** cria/atualiza as tabelas a partir das entidades JPA.
+- O **Liquibase** cria/atualiza o schema (o Hibernate apenas valida com `ddl-auto=validate`).
 - O **`AdminSeeder`** cria o administrador inicial na primeira execução (idempotente):
   - **email:** `admin@escola.com`
   - **senha:** `admin123` (hash BCrypt)
@@ -305,7 +315,7 @@ cd backend
 
 No IntelliJ, também há a run configuration **Backend** em `.run/`.
 
-- API: **http://localhost:8080/api**
+- API: **http://localhost:8080/api** (webservices em `/api/uniaura/<funcionalidade>.v1`)
 - Swagger UI: **http://localhost:8080/api/swagger-ui.html**
 - Arquivos enviados: servidos em **`/api/files`**
 
