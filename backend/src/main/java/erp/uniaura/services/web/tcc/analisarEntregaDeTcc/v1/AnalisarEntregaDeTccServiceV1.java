@@ -26,11 +26,11 @@ public class AnalisarEntregaDeTccServiceV1 extends BaseService {
 
     // --- ANALISA A ENTREGA DO TCC, VALIDANDO O ORIENTADOR E O STATUS ---
     @Transactional
-    public void analisar(Long usuarioId, AnalisarEntregaDeTccParamsV1 params) {
+    public void analisar(Long usuarioUid, AnalisarEntregaDeTccParamsV1 params) {
         EntregaTcc entrega = findByUid(EntregaTcc.class, params.getEntregaUid())
                 .orElseThrow(() -> new BusinessException("Entrega de TCC não encontrada."));
 
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         validarOrientador(entrega.getTcc(), autenticado);
 

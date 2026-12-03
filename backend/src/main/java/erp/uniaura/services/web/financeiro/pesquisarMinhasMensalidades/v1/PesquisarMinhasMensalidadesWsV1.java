@@ -26,7 +26,7 @@ public class PesquisarMinhasMensalidadesWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa as mensalidades do aluno autenticado de forma paginada",
             description = "Lista as mensalidades do aluno logado, com os dados do pagamento quando já quitadas. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o usuário logado não tiver cadastro de aluno.")
-    public PesquisarMinhasMensalidadesRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMinhasMensalidadesParamsV1 params) {
-        return pesquisarMinhasMensalidadesServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMinhasMensalidadesRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMinhasMensalidadesParamsV1 params) {
+        return pesquisarMinhasMensalidadesServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

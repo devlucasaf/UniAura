@@ -4,6 +4,7 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 
 import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.autenticacao.RevogarRefreshTokensDoUsuarioComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
 import lombok.RequiredArgsConstructor;
@@ -18,11 +19,12 @@ public class AlterarMinhaSenhaServiceV1 extends BaseService {
 
     private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final PasswordEncoder passwordEncoder;
+    private final RevogarRefreshTokensDoUsuarioComponent revogarRefreshTokensDoUsuarioComponent;
 
     // --- ALTERA A SENHA DO USUÁRIO LOGADO APÓS VALIDAR A SENHA ATUAL ---
     @Transactional
-    public void alterar(Long usuarioId, AlterarMinhaSenhaParamsV1 params) {
-        Usuario usuario = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public void alterar(Long usuarioUid, AlterarMinhaSenhaParamsV1 params) {
+        Usuario usuario = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         if (!passwordEncoder.matches(params.getSenhaAtual(), usuario.getSenha())) {
             throw new BusinessException("A senha atual está incorreta.");
@@ -34,5 +36,8 @@ public class AlterarMinhaSenhaServiceV1 extends BaseService {
 
         usuario.setSenha(passwordEncoder.encode(params.getNovaSenha()));
         usuario.merge();
+
+        // --- TROCAR A SENHA ENCERRA AS SESSÕES: AS RENOVAÇÕES DEIXAM DE FUNCIONAR (O ACCESS TOKEN ATUAL VALE ATÉ EXPIRAR) ---
+        revogarRefreshTokensDoUsuarioComponent.revogarTodosRefreshTokensUsuario(usuario);
     }
 }

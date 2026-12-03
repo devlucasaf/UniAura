@@ -25,7 +25,7 @@ public class MarcarMensagemDeContatoComoRespondidaWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_SECRETARIA'"})
     @Operation(summary = "Marca uma mensagem do Fale conosco como respondida",
             description = "Grava quem respondeu e quando. A resposta em si é enviada fora do sistema, pelo e-mail da mensagem. Erro 422 se a mensagem não existir ou já estiver respondida.")
-    public void marcar(@LoggedInUserId String usuarioId, @Valid @RequestBody MarcarMensagemDeContatoComoRespondidaParamsV1 params) {
-        marcarMensagemDeContatoComoRespondidaServiceV1.marcar(Long.valueOf(usuarioId), params);
+    public void marcar(@LoggedInUserId String usuarioUid, @Valid @RequestBody MarcarMensagemDeContatoComoRespondidaParamsV1 params) {
+        marcarMensagemDeContatoComoRespondidaServiceV1.marcar(Long.valueOf(usuarioUid), params);
     }
 }

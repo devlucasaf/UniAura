@@ -19,10 +19,10 @@ public class BuscarResponsavelComponent extends BaseComponent {
     }
 
     // --- PELO USUÁRIO LOGADO, QUANDO O PRÓPRIO RESPONSÁVEL FAZ A OPERAÇÃO ---
-    public Responsavel buscarPorUsuarioId(Long usuarioId) {
+    public Responsavel buscarPorUsuarioUid(Long usuarioUid) {
         List<Responsavel> encontrados = em()
-                .createQuery("select r from Responsavel r where r.usuario.id = :usuarioId", Responsavel.class)
-                .setParameter("usuarioId", usuarioId)
+                .createQuery("select r from Responsavel r where r.usuario.uid = :usuarioUid", Responsavel.class)
+                .setParameter("usuarioUid", usuarioUid)
                 .getResultList();
 
         if (encontrados.isEmpty()) {

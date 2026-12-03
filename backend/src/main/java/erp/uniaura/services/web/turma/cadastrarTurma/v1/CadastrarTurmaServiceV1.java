@@ -9,6 +9,7 @@ import erp.uniaura.persistence.entities.Professor;
 import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.services.common.curso.BuscarCursoComponent;
 import erp.uniaura.services.common.professor.BuscarProfessorComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,12 +20,15 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CadastrarTurmaServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarCursoComponent buscarCursoComponent;
     private final BuscarProfessorComponent buscarProfessorComponent;
 
     // --- CADASTRA A TURMA, VALIDANDO CÓDIGO ÚNICO E REGENTE OPCIONAL ---
     @Transactional
     public Uid cadastrar(CadastrarTurmaParamsV1 params) {
+        obterLockExclusivoComponent.obter("uniaura:turma:codigo:" + params.getCodigo().trim().toUpperCase());
+
         if (findByAttr(Turma.class, "codigo", params.getCodigo()).isPresent()) {
             throw new BusinessException("Já existe uma turma com o código: " + params.getCodigo());
         }

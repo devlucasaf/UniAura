@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverExemplarParamsV1 {
 
-    @Schema(description = "Identificador público do exemplar a remover")
+    @Schema(description = "Identificador público do exemplar a removerAluno")
     @NotNull(message = "O uid do exemplar é obrigatório.")
     private Long uid;
 }

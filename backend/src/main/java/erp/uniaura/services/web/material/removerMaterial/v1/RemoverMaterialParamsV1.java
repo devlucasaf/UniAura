@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverMaterialParamsV1 {
 
-    @Schema(description = "Identificador público do material a remover")
+    @Schema(description = "Identificador público do material a removerAluno")
     @NotNull(message = "O uid do material é obrigatório.")
     private Long uid;
 }

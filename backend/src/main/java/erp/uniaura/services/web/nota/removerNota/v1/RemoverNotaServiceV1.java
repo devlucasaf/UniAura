@@ -23,9 +23,9 @@ public class RemoverNotaServiceV1 extends BaseService {
 
     // --- REMOVE A NOTA APÓS VALIDAR A PERMISSÃO DE LANÇAMENTO ---
     @Transactional
-    public void remover(Long usuarioId, RemoverNotaParamsV1 params) {
+    public void remover(Long usuarioUid, RemoverNotaParamsV1 params) {
         Nota nota = buscarNotaComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarPermissaoDeLancamentoDeNotaComponent.validar(autenticado, nota.getTurmaDisciplina());
 

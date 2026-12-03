@@ -22,7 +22,7 @@ public class ExportarMeusDadosPessoaisWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Exporta os dados pessoais do usuário autenticado",
             description = "Direito de acesso da LGPD: devolve usuário e, para aluno, perfil, mensalidades, notas e documentos. A exportação fica registrada na auditoria.")
-    public ExportarMeusDadosPessoaisRetornoV1 exportar(@LoggedInUserId String usuarioId) {
-        return exportarMeusDadosPessoaisServiceV1.exportar(Long.valueOf(usuarioId));
+    public ExportarMeusDadosPessoaisRetornoV1 exportar(@LoggedInUserId String usuarioUid) {
+        return exportarMeusDadosPessoaisServiceV1.exportar(Long.valueOf(usuarioUid));
     }
 }

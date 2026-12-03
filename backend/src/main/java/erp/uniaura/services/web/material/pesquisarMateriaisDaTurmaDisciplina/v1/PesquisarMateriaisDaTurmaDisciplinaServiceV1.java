@@ -3,19 +3,40 @@ package erp.uniaura.services.web.material.pesquisarMateriaisDaTurmaDisciplina.v1
 import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
 
+import erp.uniaura.persistence.entities.Disciplina;
 import erp.uniaura.persistence.entities.Material;
+import erp.uniaura.persistence.entities.Turma;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.disciplina.BuscarDisciplinaComponent;
+import erp.uniaura.services.common.turma.BuscarTurmaComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
 import jakarta.persistence.criteria.Predicate;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@RequiredArgsConstructor
 public class PesquisarMateriaisDaTurmaDisciplinaServiceV1 extends BaseService {
+
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+    private final BuscarTurmaComponent buscarTurmaComponent;
+    private final BuscarDisciplinaComponent buscarDisciplinaComponent;
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
 
     // --- PESQUISA OS MATERIAIS DA TURMA/DISCIPLINA COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMateriaisDaTurmaDisciplinaRetornoV1 pesquisar(PesquisarMateriaisDaTurmaDisciplinaParamsV1 params) {
+    public PesquisarMateriaisDaTurmaDisciplinaRetornoV1 pesquisar(Long usuarioUid, PesquisarMateriaisDaTurmaDisciplinaParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+        Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
+        Disciplina disciplina = buscarDisciplinaComponent.buscarPorUid(params.getDisciplinaUid());
+
+        verificarAcessoATurmaComponent.validarDisciplinaDaTurma(autenticado, turma, disciplina);
+
         PageableQuery.Result<PesquisarMateriaisDaTurmaDisciplinaMaterialRetornoV1> resultado =
                 PageableQuery.<Material, PesquisarMateriaisDaTurmaDisciplinaMaterialRetornoV1>builder()
                         .clazz(Material.class)

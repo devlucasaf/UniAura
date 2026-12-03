@@ -27,7 +27,7 @@ public class CadastrarPlanoDeEnsinoWsV1 extends BaseWs {
     @Operation(summary = "Cadastra o plano de ensino de uma turma e disciplina",
             description = "Cria o plano em RASCUNHO e devolve o uid gerado. "
                     + "Erro 422 se o vínculo não existir, se já houver plano para ele ou se o usuário não for o professor responsável.")
-    public Uid cadastrar(@LoggedInUserId String usuarioId, @Valid @RequestBody CadastrarPlanoDeEnsinoParamsV1 params) {
-        return cadastrarPlanoDeEnsinoServiceV1.cadastrar(Long.valueOf(usuarioId), params);
+    public Uid cadastrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CadastrarPlanoDeEnsinoParamsV1 params) {
+        return cadastrarPlanoDeEnsinoServiceV1.cadastrar(Long.valueOf(usuarioUid), params);
     }
 }

@@ -20,13 +20,13 @@ public class RegistrarEmissaoDeCertificadoComponent extends BaseComponent {
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
     // --- REGISTRA A EMISSÃO PARA AUDITORIA E VERIFICAÇÃO FUTURA E DEVOLVE O CÓDIGO IMPRESSO NO PDF ---
-    public String registrar(Long usuarioId, Aluno aluno, TipoCertificado tipo) {
+    public String registrarEmissaoCertificadoParaAuditoria(Long usuarioUid, Aluno aluno, TipoCertificado tipo) {
         CertificadoEmitido certificado = new CertificadoEmitido();
 
         certificado.setAluno(aluno);
         certificado.setTipo(tipo);
         certificado.setCodigoVerificacao(UUID.randomUUID().toString());
-        certificado.setEmitidoPor(buscarUsuarioComponent.buscarPorId(usuarioId));
+        certificado.setEmitidoPor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
         certificado.persist();
 
         return certificado.getCodigoVerificacao();

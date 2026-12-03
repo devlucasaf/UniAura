@@ -24,8 +24,8 @@ public class AgendarReuniaoDoColegiadoServiceV1 extends BaseService {
 
     // --- A REUNIÃO NASCE AGENDADA, GUARDANDO QUEM A CRIOU ---
     @Transactional
-    public Uid agendar(Long usuarioId, AgendarReuniaoDoColegiadoParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid agendar(Long usuarioUid, AgendarReuniaoDoColegiadoParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Curso curso = buscarCursoComponent.buscarPorUid(params.getCursoUid());
 
         ReuniaoColegiado reuniao = new ReuniaoColegiado();

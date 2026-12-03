@@ -20,7 +20,7 @@ const mascararCpf = (valor) => {
         .replace(/\.(\d{3})(\d)/, ".$1-$2");
 };
 
-// --- RECUPERAÇÃO DE SENHA SEM E-MAIL ---
+// --- RECUPERAÇÃO DE SENHA: O CÓDIGO CHEGA SÓ POR E-MAIL E NUNCA É EXIBIDO NA TELA ---
 export default function RecuperarSenha() {
     const parametros = useSearchParams();
 
@@ -87,8 +87,8 @@ export default function RecuperarSenha() {
         setErro("");
 
         const novos = {};
-        if (!/^\d{6}$/.test(codigo)) {
-            novos.codigo = "Informe o código de 6 números.";
+        if (!/^[A-Za-z0-9]{8}$/.test(codigo)) {
+            novos.codigo = "Informe o código de 8 letras ou números recebido por e-mail.";
         }
 
         if (novaSenha.length < 6) {
@@ -125,7 +125,7 @@ export default function RecuperarSenha() {
             <div className="ua-recuperacao-sucesso">
                 <i className="pi pi-check-circle" aria-hidden="true" />
                 <p>Pronto! Sua senha foi alterada. Use a nova senha para entrar.</p>
-                <Link href="/portal-do-aluno/login">
+                <Link href="/seguranca/login">
                     <Button
                         type="button"
                         label="Ir para o login"
@@ -141,15 +141,14 @@ export default function RecuperarSenha() {
     if (etapa === 2) {
         return (
             <form className="ua-form-login" noValidate onSubmit={redefinir}>
-                {/* --- CAIXA DE E-MAIL SIMULADA --- */}
-                {pedido?.codigoSimulado && (
+                {/* --- MENSAGEM NEUTRA DO SERVIDOR: É A MESMA EXISTA OU NÃO O CADASTRO --- */}
+                {pedido && (
                     <div className="ua-email-simulado" role="status">
                         <span className="ua-email-simulado__origem">
-                            <i className="pi pi-envelope" aria-hidden="true" /> E-mail simulado · para {email.trim()}
+                            <i className="pi pi-envelope" aria-hidden="true" /> Verifique o seu e-mail
                         </span>
-                        <p>Seu código de autorização para redefinir a senha é:</p>
-                        <strong className="ua-email-simulado__codigo">{pedido.codigoSimulado}</strong>
-                        <small>Válido por {pedido.validadeMinutos} minutos. Como os e-mails da UniAura são fictícios, nada foi enviado.</small>
+                        <p>{pedido.mensagem}</p>
+                        <small>O código vale por {pedido.validadeMinutos} minutos. Confira também a caixa de spam.</small>
                     </div>
                 )}
 
@@ -159,12 +158,11 @@ export default function RecuperarSenha() {
                     </label>
                     <InputText
                         id="recCodigo"
-                        inputMode="numeric"
                         autoComplete="one-time-code"
-                        maxLength={6}
+                        maxLength={8}
                         value={codigo}
                         className={erros.codigo ? "p-invalid" : ""}
-                        onChange={(evento) => { setCodigo(evento.target.value.replace(/\D/g, "")); limpar("codigo"); }}
+                        onChange={(evento) => { setCodigo(evento.target.value.replace(/[^A-Za-z0-9]/g, "").toUpperCase()); limpar("codigo"); }}
                     />
                     {erroDe("codigo")}
                 </div>

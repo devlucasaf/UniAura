@@ -9,6 +9,8 @@ import erp.uniaura.services.common.atividade.BuscarAtividadeComponent;
 import erp.uniaura.services.common.atividade.VerificarAutorizacaoDaAtividadeComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaDisciplinaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.professor.VerificarProfessorDaDisciplinaComponent;
+import erp.uniaura.persistence.entities.TurmaDisciplina;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AlterarAtividadeServiceV1 extends BaseService {
 
+    private final VerificarProfessorDaDisciplinaComponent verificarProfessorDaDisciplinaComponent;
     private final BuscarAtividadeComponent buscarAtividadeComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaDisciplinaComponent buscarTurmaDisciplinaComponent;
@@ -26,9 +29,9 @@ public class AlterarAtividadeServiceV1 extends BaseService {
 
     // --- ATUALIZA OS METADADOS DE UMA ATIVIDADE; SÓ O PROFESSOR DONO, A COORDENAÇÃO OU O ADMIN PODEM ALTERAR ---
     @Transactional
-    public void alterar(Long usuarioId, AlterarAtividadeParamsV1 params) {
+    public void alterarAtividade(Long usuarioUid, AlterarAtividadeParamsV1 params) {
         Atividade atividade = buscarAtividadeComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAutorizacaoDaAtividadeComponent.validarPodeEditar(atividade, autenticado);
 
@@ -37,7 +40,12 @@ public class AlterarAtividadeServiceV1 extends BaseService {
         }
 
         if (!atividade.getTurmaDisciplina().getUid().equals(params.getTurmaDisciplinaUid())) {
-            atividade.setTurmaDisciplina(buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid()));
+            TurmaDisciplina destino = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
+
+            // --- MOVER A ATIVIDADE PARA OUTRA TURMA EXIGE SER O RESPONSÁVEL PELA DISCIPLINA DE DESTINO TAMBÉM ---
+            verificarProfessorDaDisciplinaComponent.validar(destino, autenticado);
+
+            atividade.setTurmaDisciplina(destino);
         }
 
         atividade.setTitulo(params.getTitulo());

@@ -22,12 +22,12 @@ public class AnalisarDocumentoServiceV1 extends BaseService {
 
     // --- REGISTRA A ANÁLISE DO DOCUMENTO COM STATUS, OBSERVAÇÕES E RESPONSÁVEL ---
     @Transactional
-    public void analisar(Long usuarioId, AnalisarDocumentoParamsV1 params) {
+    public void analisar(Long usuarioUid, AnalisarDocumentoParamsV1 params) {
         DocumentoAluno documento = buscarDocumentoDoAlunoComponent.buscarPorUid(params.getUid());
 
         documento.setStatus(params.getStatus());
         documento.setObservacoes(params.getObservacoes());
-        documento.setAnalisadoPor(buscarUsuarioComponent.buscarPorId(usuarioId));
+        documento.setAnalisadoPor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
         documento.setAnalisadoEm(LocalDateTime.now());
         documento.merge();
     }

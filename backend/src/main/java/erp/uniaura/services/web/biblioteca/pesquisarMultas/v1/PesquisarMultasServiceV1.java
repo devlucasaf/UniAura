@@ -21,7 +21,12 @@ public class PesquisarMultasServiceV1 extends BaseService {
                         .first(params.getDe())
                         .limit(params.getQtd())
                         .order(params.getOrdem())
-                        .predicate((criteria, from) -> criteria.where(cb().equal(from.get("status"), params.getStatus())))
+                        .predicate((criteria, from) -> {
+                            // --- SEM STATUS NO PEDIDO, TODAS AS MULTAS; COM STATUS, SÓ AQUELE ---
+                            if (params.getStatus() != null) {
+                                criteria.where(cb().equal(from.get("status"), params.getStatus()));
+                            }
+                        })
                         .converter(this::paraRetorno)
                         .build()
                         .query();

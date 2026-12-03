@@ -25,8 +25,8 @@ public class ConsultarMeuTccServiceV1 extends BaseService {
     private final BuscarAlunoComponent buscarAlunoComponent;
 
     @Transactional(readOnly = true)
-    public ConsultarMeuTccRetornoV1 consultar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public ConsultarMeuTccRetornoV1 consultar(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         List<Tcc> emAndamento = em()
                 .createQuery("select t from Tcc t where t.aluno = :aluno and t.status not in :finalizados", Tcc.class)

@@ -26,9 +26,9 @@ public class RemoverDocumentoServiceV1 extends BaseService {
 
     // --- REMOVE O DOCUMENTO E O ARQUIVO, VALIDANDO PERMISSÃO E STATUS ---
     @Transactional
-    public void remover(Long usuarioId, RemoverDocumentoParamsV1 params) {
+    public void remover(Long usuarioUid, RemoverDocumentoParamsV1 params) {
         DocumentoAluno documento = buscarDocumentoDoAlunoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         boolean equipe = autenticado.getRole() == TipoUsuario.ADMIN
                 || autenticado.getRole() == TipoUsuario.COORDENADOR
@@ -36,11 +36,11 @@ public class RemoverDocumentoServiceV1 extends BaseService {
 
         if (!equipe) {
             if (!documento.getAluno().getUsuario().getId().equals(autenticado.getId())) {
-                throw new BusinessException("Você não pode remover documentos de outro aluno.");
+                throw new BusinessException("Você não pode removerAluno documentos de outro aluno.");
             }
 
             if (documento.getStatus() != StatusDocumento.PENDENTE) {
-                throw new BusinessException("Só é possível remover documentos ainda pendentes de análise.");
+                throw new BusinessException("Só é possível removerAluno documentos ainda pendentes de análise.");
             }
         }
 

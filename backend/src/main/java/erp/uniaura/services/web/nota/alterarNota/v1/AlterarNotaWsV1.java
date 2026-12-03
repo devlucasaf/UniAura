@@ -26,7 +26,7 @@ public class AlterarNotaWsV1 extends BaseWs {
     @Operation(summary = "Altera uma nota lançada",
             description = "Atualiza a nota e registra quem alterou. Só o professor responsável pela disciplina, a coordenação ou o admin podem alterarDadosAcademicosUsuario. "
                     + "Erro 422 se a nota não existir ou se o usuário não for o professor responsável.")
-    public void alterar(@LoggedInUserId String usuarioId, @Valid @RequestBody AlterarNotaParamsV1 params) {
-        alterarNotaServiceV1.alterar(Long.valueOf(usuarioId), params);
+    public void alterar(@LoggedInUserId String usuarioUid, @Valid @RequestBody AlterarNotaParamsV1 params) {
+        alterarNotaServiceV1.alterar(Long.valueOf(usuarioUid), params);
     }
 }

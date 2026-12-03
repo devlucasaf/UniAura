@@ -29,9 +29,9 @@ public class EnviarDocumentoDoAlunoWsV1 extends BaseWs {
     @Operation(summary = "Envia um documento do aluno",
             description = "Os dados vão na parte 'dados' (JSON) e o arquivo na parte 'arquivo'. Cria o documento com status PENDENTE e a próxima versão do tipo, e devolve o uid gerado. "
                     + "O aluno envia para si mesmo; a equipe precisa informar 'alunoUid'. Erro 422 se faltar o arquivo, se o aluno não existir ou se o usuário ALUNO não tiver cadastro de aluno.")
-    public Uid enviar(@LoggedInUserId String usuarioId,
+    public Uid enviar(@LoggedInUserId String usuarioUid,
                       @Valid @RequestPart("dados") EnviarDocumentoDoAlunoParamsV1 params,
                       @RequestPart("arquivo") MultipartFile arquivo) {
-        return enviarDocumentoDoAlunoServiceV1.enviar(Long.valueOf(usuarioId), params, arquivo);
+        return enviarDocumentoDoAlunoServiceV1.enviar(Long.valueOf(usuarioUid), params, arquivo);
     }
 }

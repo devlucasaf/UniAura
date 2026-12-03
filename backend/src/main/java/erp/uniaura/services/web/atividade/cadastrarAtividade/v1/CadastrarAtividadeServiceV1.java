@@ -29,8 +29,8 @@ public class CadastrarAtividadeServiceV1 extends BaseService {
 
     // --- POSTA UMA NOVA ATIVIDADE NA TURMA E DISCIPLINA DO VÍNCULO INFORMADO ---
     @Transactional
-    public Uid cadastrar(Long usuarioId, CadastrarAtividadeParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid cadastrarNovaAtividadeTurmaDisciplina(Long usuarioUid, CadastrarAtividadeParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
         Professor professor = verificarProfessorDaDisciplinaComponent.validar(turmaDisciplina, autenticado);
 

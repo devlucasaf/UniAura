@@ -25,7 +25,7 @@ public class RemoverAtividadeComplementarWsV1 extends BaseWs {
     @HasAuthority("ROLE_ALUNO")
     @Operation(summary = "Remove uma atividade complementar pendente do aluno logado",
             description = "Remove a atividade identificada pelo uid. Erro 422 se a atividade não for do aluno, não existir ou já tiver sido aprovada ou recusada.")
-    public void remover(@LoggedInUserId String usuarioId, @Valid @RequestBody RemoverAtividadeComplementarParamsV1 params) {
-        removerAtividadeComplementarServiceV1.remover(Long.valueOf(usuarioId), params);
+    public void remover(@LoggedInUserId String usuarioUid, @Valid @RequestBody RemoverAtividadeComplementarParamsV1 params) {
+        removerAtividadeComplementarServiceV1.remover(Long.valueOf(usuarioUid), params);
     }
 }

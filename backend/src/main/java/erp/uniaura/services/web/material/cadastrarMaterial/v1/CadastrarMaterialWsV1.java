@@ -28,10 +28,10 @@ public class CadastrarMaterialWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Cadastra um material didático",
             description = "Cria o material na turma e disciplina do vínculo informado e devolve o uid gerado. Os dados vão na parte 'dados' (JSON) e o arquivo, quando houver, na parte 'arquivo'. "
-                    + "Tipo LINK exige 'linkUrl'; os demais tipos exigem arquivo. Só o professor responsável pela disciplina, a coordenação ou o admin podem cadastrar.")
-    public Uid cadastrar(@LoggedInUserId String usuarioId,
+                    + "Tipo LINK exige 'linkUrl'; os demais tipos exigem arquivo. Só o professor responsável pela disciplina, a coordenação ou o admin podem cadastrarAcompanhamentoAlunoEspecial.")
+    public Uid cadastrar(@LoggedInUserId String usuarioUid,
                          @Valid @RequestPart("dados") CadastrarMaterialParamsV1 params,
                          @RequestPart(value = "arquivo", required = false) MultipartFile arquivo) {
-        return cadastrarMaterialServiceV1.cadastrar(Long.valueOf(usuarioId), params, arquivo);
+        return cadastrarMaterialServiceV1.cadastrar(Long.valueOf(usuarioUid), params, arquivo);
     }
 }

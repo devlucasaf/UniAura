@@ -26,7 +26,7 @@ public class PesquisarMeusDocumentosWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa os documentos do aluno autenticado de forma paginada",
             description = "Lista os documentos enviados pelo aluno autenticado. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o usuário não tiver cadastro de aluno.")
-    public PesquisarMeusDocumentosRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMeusDocumentosParamsV1 params) {
-        return pesquisarMeusDocumentosServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMeusDocumentosRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMeusDocumentosParamsV1 params) {
+        return pesquisarMeusDocumentosServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

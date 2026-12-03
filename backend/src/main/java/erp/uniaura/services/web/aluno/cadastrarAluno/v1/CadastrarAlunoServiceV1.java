@@ -26,7 +26,7 @@ public class CadastrarAlunoServiceV1 extends BaseService {
 
     // --- CRIA O USUÁRIO DE ACESSO JUNTO COM O ALUNO ---
     @Transactional
-    public Uid cadastrar(CadastrarAlunoParamsV1 params) {
+    public Uid cadastrarAluno(CadastrarAlunoParamsV1 params) {
         if (buscarAlunoPorMatriculaComponent.buscar(params.getMatriculaRA()).isPresent()) {
             throw new BusinessException("Já existe um aluno cadastrado com a matrícula: " + params.getMatriculaRA());
         }

@@ -22,8 +22,8 @@ public class ConsultarMeuDesempenhoServiceV1 extends BaseService {
 
     // --- RETORNA AS MÉDIAS DAS AVALIAÇÕES DO PROFESSOR LOGADO ---
     @Transactional(readOnly = true)
-    public ConsultarMeuDesempenhoRetornoV1 consultar(Long usuarioId) {
-        Professor professor = buscarProfessorComponent.buscarPorUsuarioId(usuarioId)
+    public ConsultarMeuDesempenhoRetornoV1 consultar(Long usuarioUid) {
+        Professor professor = buscarProfessorComponent.buscarPorUsuarioUid(usuarioUid)
                 .orElseThrow(() -> new BusinessException("O usuário autenticado não possui vínculo de professor."));
 
         ResumoDeAvaliacaoDocente resumo = resumirAvaliacoesDocenteComponent.resumirDoProfessor(professor);

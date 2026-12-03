@@ -25,7 +25,7 @@ public class PesquisarMeusEmprestimosWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Pesquisa os empréstimos do usuário autenticado de forma paginada",
             description = "Lista só os empréstimos do usuário logado. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
-    public PesquisarMeusEmprestimosRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMeusEmprestimosParamsV1 params) {
-        return pesquisarMeusEmprestimosServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMeusEmprestimosRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMeusEmprestimosParamsV1 params) {
+        return pesquisarMeusEmprestimosServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

@@ -501,7 +501,7 @@ export default function SiteHeader() {
                             <MenuSuspenso chave="alunos" rotulo="Alunos" classe="ua-nav-painel-compacto" abertoChave={abertoChave} definirAberto={setAbertoChave}>
                                 {(fechar) => (
                                     <div className="ua-painel-conteudo ua-painel-lista">
-                                        <Link href="/portal-do-aluno/login" onClick={fechar} className="ua-painel-item">
+                                        <Link href="/seguranca/login" onClick={fechar} className="ua-painel-item">
                                             <strong>Portal do Aluno</strong>
                                             <small>Notas, frequência e matrícula</small>
                                         </Link>

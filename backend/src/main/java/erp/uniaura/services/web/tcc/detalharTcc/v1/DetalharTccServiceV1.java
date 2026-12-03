@@ -1,6 +1,8 @@
 package erp.uniaura.services.web.tcc.detalharTcc.v1;
 
 import cloudsupport.services.BaseService;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.tcc.VerificarAcessoAoTccComponent;
 
 import erp.uniaura.persistence.entities.Tcc;
 import erp.uniaura.services.common.tcc.BuscarTccComponent;
@@ -14,12 +16,18 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DetalharTccServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoTccComponent verificarAcessoAoTccComponent;
+
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarTccComponent buscarTccComponent;
 
     // --- DETALHA O TCC PELO UID COM ALUNO, ORIENTADORES E STATUS ---
     @Transactional(readOnly = true)
-    public DetalharTccRetornoV1 detalhar(DetalharTccParamsV1 params) {
+    public DetalharTccRetornoV1 detalhar(Long usuarioUid, DetalharTccParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getUid());
+
+        verificarAcessoAoTccComponent.validarDetalhe(tcc, buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
 
         DetalharTccRetornoV1 retorno = new DetalharTccRetornoV1();
 

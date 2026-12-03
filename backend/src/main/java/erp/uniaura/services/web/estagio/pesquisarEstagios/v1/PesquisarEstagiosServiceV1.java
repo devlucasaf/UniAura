@@ -2,6 +2,9 @@ package erp.uniaura.services.web.estagio.pesquisarEstagios.v1;
 
 import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.persistence.entities.TipoUsuario;
 
 import erp.uniaura.persistence.entities.Aluno;
 import erp.uniaura.persistence.entities.Estagio;
@@ -21,11 +24,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PesquisarEstagiosServiceV1 extends BaseService {
 
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarAlunoComponent buscarAlunoComponent;
 
     // --- PESQUISA ESTÁGIOS COM PAGINAÇÃO E FILTROS POR ALUNO E STATUS ---
     @Transactional(readOnly = true)
-    public PesquisarEstagiosRetornoV1 pesquisar(PesquisarEstagiosParamsV1 params) {
+    public PesquisarEstagiosRetornoV1 pesquisar(Long usuarioUid, PesquisarEstagiosParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
         Aluno aluno = null;
 
         if (params.getAlunoUid() != null) {
@@ -49,6 +56,11 @@ public class PesquisarEstagiosServiceV1 extends BaseService {
 
                             if (params.getStatus() != null) {
                                 condicoes.add(cb().equal(from.get("status"), params.getStatus()));
+                            }
+
+                            // --- O PROFESSOR SÓ ENXERGA OS ESTÁGIOS QUE ORIENTA ---
+                            if (autenticado.getRole() == TipoUsuario.PROFESSOR) {
+                                condicoes.add(cb().equal(from.get("professorOrientador").get("usuario"), autenticado));
                             }
 
                             if (!condicoes.isEmpty()) {

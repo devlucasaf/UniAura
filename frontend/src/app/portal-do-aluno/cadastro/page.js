@@ -766,10 +766,9 @@ function CadastroConteudo() {
         try {
             const resposta = await realizarPreMatricula(payload);
 
-            const texto = `Matrícula concluída! Seu número de matrícula (RA) é ${resposta.matriculaRA}. ` +
-                `Entre no Portal do Aluno com o e-mail institucional ${resposta.email} e a senha cadastrada.`;
-            setMensagem(texto);
-            notificar("Matrícula realizada com sucesso!", "success");
+            // --- O ACESSO SÓ ATIVA DEPOIS DE CONFIRMAR O LINK ENVIADO AO E-MAIL PESSOAL; O RA APARECE NA CONFIRMAÇÃO ---
+            setMensagem(resposta.mensagem + ` O link vale por ${resposta.validadeHoras} horas.`);
+            notificar("Cadastro recebido. Confirme pelo link enviado ao seu e-mail.", "success");
 
             // --- LIMPA TODO O FORMULÁRIO ---
             setCampos(CAMPOS_CONTROLADOS_PADRAO);
@@ -780,7 +779,6 @@ function CadastroConteudo() {
             setChaveFormulario((atual) => atual + 1);
             setEtapaAtual(1);
 
-            setTimeout(() => router.push("/portal-do-aluno/login"), 3500);
         } catch (erroRequisicao) {
             setErro(erroRequisicao.message);
             notificar(erroRequisicao.message, "error");

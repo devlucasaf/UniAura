@@ -27,8 +27,8 @@ public class CadastrarAcompanhamentoEspecialServiceV1 extends BaseService {
 
     // --- ABRE O ACOMPANHAMENTO DE UM ALUNO ESPECIAL, SOB RESPONSABILIDADE DE QUEM ABRIU ---
     @Transactional
-    public Uid cadastrar(Long usuarioId, CadastrarAcompanhamentoEspecialParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid cadastrarAcompanhamentoAlunoEspecial(Long usuarioUid, CadastrarAcompanhamentoEspecialParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
 
         Long jaAtivos = em()

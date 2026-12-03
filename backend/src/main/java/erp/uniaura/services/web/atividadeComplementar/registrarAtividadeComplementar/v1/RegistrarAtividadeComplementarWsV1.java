@@ -27,7 +27,7 @@ public class RegistrarAtividadeComplementarWsV1 extends BaseWs {
     @Operation(summary = "Registra uma atividade complementar do aluno logado",
             description = "Cria a atividade com status PENDENTE e devolve o uid. As horas só contam no progresso depois que a coordenação aprovar. "
                     + "Erro 422 se o usuário não tiver cadastro de aluno.")
-    public Uid registrar(@LoggedInUserId String usuarioId, @Valid @RequestBody RegistrarAtividadeComplementarParamsV1 params) {
-        return registrarAtividadeComplementarServiceV1.registrar(Long.valueOf(usuarioId), params);
+    public Uid registrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody RegistrarAtividadeComplementarParamsV1 params) {
+        return registrarAtividadeComplementarServiceV1.registrar(Long.valueOf(usuarioUid), params);
     }
 }

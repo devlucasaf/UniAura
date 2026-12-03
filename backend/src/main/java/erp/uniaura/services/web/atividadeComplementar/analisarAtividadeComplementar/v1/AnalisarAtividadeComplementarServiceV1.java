@@ -7,6 +7,8 @@ import erp.uniaura.persistence.entities.AtividadeComplementar;
 import erp.uniaura.persistence.entities.StatusAtividadeComplementar;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.atividadeComplementar.BuscarAtividadeComplementarComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,11 +21,17 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class AnalisarAtividadeComplementarServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarAtividadeComplementarComponent buscarAtividadeComplementarComponent;
 
     // --- APROVA OU RECUSA UMA ATIVIDADE PENDENTE E REGISTRA QUEM DECIDIU ---
     @Transactional
-    public void analisar(Long usuarioId, AnalisarAtividadeComplementarParamsV1 params) {
+    public void analisar(Long usuarioUid, AnalisarAtividadeComplementarParamsV1 params) {
+        // --- O LOCK VEM ANTES DE CARREGAR: QUEM ESPEROU PRECISA VER A DECISÃO QUE O OUTRO ANALISTA JÁ GRAVOU ---
+        obterLockExclusivoComponent.obter("uniaura:atividade-complementar:" + params.getUid());
+
         AtividadeComplementar atividade = buscarAtividadeComplementarComponent.buscarPorUid(params.getUid());
 
         if (atividade.getStatus() != StatusAtividadeComplementar.PENDENTE) {
@@ -40,7 +48,7 @@ public class AnalisarAtividadeComplementarServiceV1 extends BaseService {
         }
 
         atividade.setStatus(params.getDecisao());
-        atividade.setAnalisadaPor(em().getReference(Usuario.class, usuarioId));
+        atividade.setAnalisadaPor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
         atividade.setAnalisadaEm(LocalDateTime.now());
 
         if (params.getDecisao() == StatusAtividadeComplementar.RECUSADA) {

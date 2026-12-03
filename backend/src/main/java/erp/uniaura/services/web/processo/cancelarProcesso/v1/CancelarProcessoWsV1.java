@@ -26,7 +26,7 @@ public class CancelarProcessoWsV1 extends BaseWs {
     @Operation(summary = "Cancela um processo ainda não concluído",
             description = "Só o aluno autor do processo pode cancelá-lo. "
                     + "Erro 422 se o processo não existir, se o usuário não for o autor ou se o processo já estiver DEFERIDO, INDEFERIDO ou CANCELADO.")
-    public void cancelar(@LoggedInUserId String usuarioId, @Valid @RequestBody CancelarProcessoParamsV1 params) {
-        cancelarProcessoServiceV1.cancelar(Long.valueOf(usuarioId), params);
+    public void cancelar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CancelarProcessoParamsV1 params) {
+        cancelarProcessoServiceV1.cancelar(Long.valueOf(usuarioUid), params);
     }
 }

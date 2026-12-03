@@ -26,8 +26,8 @@ public class PesquisarMinhasManifestacoesWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa as manifestações do usuário autenticado de forma paginada",
             description = "Lista só as manifestações em que o usuário autenticado é o autor, filtrando opcionalmente por status. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
-    public PesquisarMinhasManifestacoesRetornoV1 pesquisar(@LoggedInUserId String usuarioId,
+    public PesquisarMinhasManifestacoesRetornoV1 pesquisar(@LoggedInUserId String usuarioUid,
                                                            @Valid @ParameterObject PesquisarMinhasManifestacoesParamsV1 params) {
-        return pesquisarMinhasManifestacoesServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+        return pesquisarMinhasManifestacoesServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

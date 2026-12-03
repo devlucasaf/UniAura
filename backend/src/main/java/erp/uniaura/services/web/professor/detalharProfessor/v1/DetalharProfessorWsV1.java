@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.professor.detalharProfessor.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -24,7 +25,7 @@ public class DetalharProfessorWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Detalha um professor",
             description = "Devolve os dados completos do professor (incluindo os do usuário vinculado) identificado pelo uid. Erro 422 se o professor não existir.")
-    public DetalharProfessorRetornoV1 detalhar(@Valid @ParameterObject DetalharProfessorParamsV1 params) {
-        return detalharProfessorServiceV1.detalhar(params);
+    public DetalharProfessorRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharProfessorParamsV1 params) {
+        return detalharProfessorServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

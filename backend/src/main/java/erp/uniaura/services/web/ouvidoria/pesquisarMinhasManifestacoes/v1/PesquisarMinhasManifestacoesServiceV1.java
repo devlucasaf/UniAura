@@ -25,8 +25,8 @@ public class PesquisarMinhasManifestacoesServiceV1 extends BaseService {
 
     // --- PESQUISA AS MANIFESTAÇÕES DO PRÓPRIO USUÁRIO COM PAGINAÇÃO E FILTRO POR STATUS ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasManifestacoesRetornoV1 pesquisar(Long usuarioId, PesquisarMinhasManifestacoesParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public PesquisarMinhasManifestacoesRetornoV1 pesquisar(Long usuarioUid, PesquisarMinhasManifestacoesParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMinhasManifestacoesManifestacaoRetornoV1> resultado =
                 PageableQuery.<Manifestacao, PesquisarMinhasManifestacoesManifestacaoRetornoV1>builder()

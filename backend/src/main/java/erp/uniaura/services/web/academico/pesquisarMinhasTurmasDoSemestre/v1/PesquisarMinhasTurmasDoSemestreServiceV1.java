@@ -26,8 +26,8 @@ public class PesquisarMinhasTurmasDoSemestreServiceV1 extends BaseService {
 
     // --- LISTA AS DISCIPLINAS DO ALUNO LOGADO E MARCA AS QUE ELE JÁ AVALIOU ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasTurmasDoSemestreRetornoV1 pesquisar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public PesquisarMinhasTurmasDoSemestreRetornoV1 pesquisarTurmasSemestre(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         List<Long> avaliadas = em()
                 .createQuery("select a.turmaDisciplina.id from AvaliacaoDocente a where a.aluno = :aluno", Long.class)

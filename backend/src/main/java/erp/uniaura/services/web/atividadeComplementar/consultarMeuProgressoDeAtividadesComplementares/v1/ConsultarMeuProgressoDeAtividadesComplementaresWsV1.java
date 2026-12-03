@@ -23,7 +23,7 @@ public class ConsultarMeuProgressoDeAtividadesComplementaresWsV1 extends BaseWs 
     @Operation(summary = "Consulta o progresso do aluno logado nas atividades complementares",
             description = "Devolve as horas exigidas, aprovadas, pendentes e faltantes, com o detalhe por categoria. "
                     + "Só as horas aprovadas contam. Erro 422 se o usuário não tiver cadastro de aluno.")
-    public ConsultarMeuProgressoDeAtividadesComplementaresRetornoV1 consultar(@LoggedInUserId String usuarioId) {
-        return consultarMeuProgressoDeAtividadesComplementaresServiceV1.consultar(Long.valueOf(usuarioId));
+    public ConsultarMeuProgressoDeAtividadesComplementaresRetornoV1 consultar(@LoggedInUserId String usuarioUid) {
+        return consultarMeuProgressoDeAtividadesComplementaresServiceV1.consultar(Long.valueOf(usuarioUid));
     }
 }

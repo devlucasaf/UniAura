@@ -22,7 +22,7 @@ public class PesquisarMinhasInscricoesWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Pesquisa as inscrições em eventos do usuário logado",
             description = "Devolve os eventos em que o usuário identificado pelo token está inscrito, ordenados pela data de início.")
-    public PesquisarMinhasInscricoesRetornoV1 pesquisar(@LoggedInUserId String usuarioId) {
-        return pesquisarMinhasInscricoesServiceV1.pesquisar(Long.valueOf(usuarioId));
+    public PesquisarMinhasInscricoesRetornoV1 pesquisar(@LoggedInUserId String usuarioUid) {
+        return pesquisarMinhasInscricoesServiceV1.pesquisar(Long.valueOf(usuarioUid));
     }
 }

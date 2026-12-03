@@ -4,6 +4,7 @@ import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 
 import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.autenticacao.RevogarRefreshTokensDoUsuarioComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 import erp.uniaura.services.common.usuario.ConsultarUsuarioComponent;
 
@@ -20,6 +21,7 @@ public class AlterarUsuarioServiceV1 extends BaseService {
     private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final ConsultarUsuarioComponent consultarUsuarioComponent;
     private final PasswordEncoder passwordEncoder;
+    private final RevogarRefreshTokensDoUsuarioComponent revogarRefreshTokensDoUsuarioComponent;
 
     // --- ALTERA O USUÁRIO, VALIDANDO E-MAIL ÚNICO E RECODIFICANDO A SENHA SE INFORMADA ---
     @Transactional
@@ -27,6 +29,9 @@ public class AlterarUsuarioServiceV1 extends BaseService {
         Usuario usuario = buscarUsuarioComponent.buscarPorUid(params.getUid());
 
         boolean trocouEmail = !usuario.getEmail().equalsIgnoreCase(params.getEmail());
+        boolean trocouPerfil = usuario.getRole() != params.getRole();
+        boolean desativou = Boolean.FALSE.equals(params.getAtivo()) && Boolean.TRUE.equals(usuario.getAtivo());
+        boolean trocouSenha = params.getSenha() != null && !params.getSenha().isBlank();
 
         if (trocouEmail && consultarUsuarioComponent.porEmail(params.getEmail()).isPresent()) {
             throw new BusinessException("Já existe um usuário cadastrado com o e-mail: " + params.getEmail());
@@ -48,5 +53,10 @@ public class AlterarUsuarioServiceV1 extends BaseService {
         }
 
         usuario.merge();
+
+        // --- MUDAR PERFIL, E-MAIL OU SENHA, OU DESATIVAR, ENCERRA AS SESSÕES: NENHUMA RENOVAÇÃO CONTINUA COM O ACESSO ANTIGO ---
+        if (trocouPerfil || trocouEmail || desativou || trocouSenha) {
+            revogarRefreshTokensDoUsuarioComponent.revogarTodosRefreshTokensUsuario(usuario);
+        }
     }
 }

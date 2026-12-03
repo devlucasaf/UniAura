@@ -26,7 +26,7 @@ public class RegistrarAtendimentoDeAcompanhamentoServiceV1 extends BaseService {
 
     // --- ACRESCENTA UM REGISTRO AO HISTÓRICO DE UM ACOMPANHAMENTO EM ANDAMENTO, TENDO COMO AUTOR O USUÁRIO LOGADO ---
     @Transactional
-    public Uid registrar(Long usuarioId, RegistrarAtendimentoDeAcompanhamentoParamsV1 params) {
+    public Uid registrarHistoricoAcompanhamentoAlunoEspecial(Long usuarioUid, RegistrarAtendimentoDeAcompanhamentoParamsV1 params) {
         AcompanhamentoEspecial acompanhamento = buscarAcompanhamentoEspecialComponent.buscarAcompanhamentoEspecialPorUid(params.getAcompanhamentoUid());
 
         if (acompanhamento.getStatus() == StatusAcompanhamento.ENCERRADO) {
@@ -38,7 +38,7 @@ public class RegistrarAtendimentoDeAcompanhamentoServiceV1 extends BaseService {
         registro.setAcompanhamento(acompanhamento);
         registro.setTipo(params.getTipo());
         registro.setDescricao(params.getDescricao());
-        registro.setAutor(buscarUsuarioComponent.buscarPorId(usuarioId));
+        registro.setAutor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
 
         if (params.getDataRegistro() == null) {
             registro.setDataRegistro(LocalDate.now());

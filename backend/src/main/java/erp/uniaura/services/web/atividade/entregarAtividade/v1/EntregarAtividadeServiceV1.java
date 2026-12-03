@@ -12,6 +12,7 @@ import erp.uniaura.persistence.entities.StatusEntrega;
 import erp.uniaura.persistence.entities.StatusMatricula;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
 import erp.uniaura.services.common.atividade.BuscarAtividadeComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +27,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EntregarAtividadeServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private static final String SUBDIRETORIO_ENTREGAS = "atividades/entregas";
 
     private final BuscarAtividadeComponent buscarAtividadeComponent;
@@ -34,7 +36,7 @@ public class EntregarAtividadeServiceV1 extends BaseService {
 
     // --- O ALUNO ENTREGA O ARQUIVO DA ATIVIDADE ---
     @Transactional
-    public Uid entregar(Long usuarioId, EntregarAtividadeParamsV1 params, MultipartFile arquivo) {
+    public Uid entregarAtividade(Long usuarioUid, EntregarAtividadeParamsV1 params, MultipartFile arquivo) {
         if (arquivo == null || arquivo.isEmpty()) {
             throw new BusinessException("É obrigatório enviar um arquivo.");
         }
@@ -45,7 +47,7 @@ public class EntregarAtividadeServiceV1 extends BaseService {
             throw new BusinessException("Esta atividade não está mais ativa.");
         }
 
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         Long matriculasAtivas = em()
                 .createQuery("select count(m) from Matricula m where m.aluno = :aluno and m.turma = :turma and m.status = :status", Long.class)
@@ -57,6 +59,9 @@ public class EntregarAtividadeServiceV1 extends BaseService {
         if (matriculasAtivas == 0) {
             throw new BusinessException("Aluno não possui matrícula ATIVA na turma desta atividade.");
         }
+
+        // --- A MESMA CHAVE DA AVALIAÇÃO: ENTREGAR DE NOVO E AVALIAR AO MESMO TEMPO NÃO PODEM SE ATROPELAR (A ENTREGA AVALIADA NÃO PODE MAIS MUDAR) ---
+        obterLockExclusivoComponent.obter("uniaura:entrega:atividade:" + atividade.getUid() + ":aluno:" + aluno.getUid());
 
         List<EntregaAtividade> anteriores = em()
                 .createQuery("select e from EntregaAtividade e where e.atividade = :atividade and e.aluno = :aluno", EntregaAtividade.class)

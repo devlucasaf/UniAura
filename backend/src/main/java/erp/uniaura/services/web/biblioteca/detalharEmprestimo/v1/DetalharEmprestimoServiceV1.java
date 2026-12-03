@@ -27,9 +27,9 @@ public class DetalharEmprestimoServiceV1 extends BaseService {
 
     // --- DETALHA O EMPRÉSTIMO COM DIAS DE ATRASO E VALOR DA MULTA ---
     @Transactional(readOnly = true)
-    public DetalharEmprestimoRetornoV1 detalhar(Long usuarioId, DetalharEmprestimoParamsV1 params) {
+    public DetalharEmprestimoRetornoV1 detalhar(Long usuarioUid, DetalharEmprestimoParamsV1 params) {
         Emprestimo emprestimo = buscarEmprestimoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAcessoAoEmprestimoComponent.validar(emprestimo, autenticado);
 

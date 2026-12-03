@@ -9,9 +9,9 @@ import lombok.Setter;
 @Setter
 public class SolicitarRecuperacaoDeSenhaRetornoV1 {
 
-    @Schema(description = "Código de 6 números; só vem preenchido enquanto não há envio de e-mail (app.recuperacao-senha.exibir-codigo)")
-    private String codigoSimulado;
+    @Schema(description = "Mensagem neutra: é a mesma exista ou não o cadastro e conferam ou não os dados")
+    private String mensagem;
 
-    @Schema(description = "Minutos de validade do código")
+    @Schema(description = "Minutos de validade do código enviado por e-mail")
     private Integer validadeMinutos;
 }

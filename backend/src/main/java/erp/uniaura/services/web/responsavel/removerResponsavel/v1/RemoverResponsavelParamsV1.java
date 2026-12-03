@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverResponsavelParamsV1 {
 
-    @Schema(description = "Identificador público do responsável a remover")
+    @Schema(description = "Identificador público do responsável a removerAluno")
     @NotNull(message = "O uid do responsável é obrigatório.")
     private Long uid;
 }

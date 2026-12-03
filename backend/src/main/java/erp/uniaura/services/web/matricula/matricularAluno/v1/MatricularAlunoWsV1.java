@@ -27,7 +27,7 @@ public class MatricularAlunoWsV1 extends BaseWs {
     @Operation(summary = "Matricula um aluno em uma turma",
             description = "Cria a matrícula ATIVA, registra quem a fez, define a turma como a atual do aluno e devolve o uid gerado. "
                     + "Erro 422 se o aluno ou a turma não existirem, se a turma estiver inativa, se o aluno já tiver matrícula ATIVA no mesmo período letivo ou se a turma estiver lotada.")
-    public Uid matricular(@LoggedInUserId String usuarioId, @Valid @RequestBody MatricularAlunoParamsV1 params) {
-        return matricularAlunoServiceV1.matricular(Long.valueOf(usuarioId), params);
+    public Uid matricular(@LoggedInUserId String usuarioUid, @Valid @RequestBody MatricularAlunoParamsV1 params) {
+        return matricularAlunoServiceV1.matricular(Long.valueOf(usuarioUid), params);
     }
 }

@@ -25,9 +25,9 @@ public class CadastrarAulaWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Cadastra uma aula e gera a frequência dos alunos",
             description = "Cria a aula e um registro de presença (presente) para cada aluno com matrícula ATIVA na turma; devolve o uid da aula e a quantidade de alunos. "
-                    + "Só o professor responsável pela disciplina, a coordenação ou o admin podem cadastrar. "
+                    + "Só o professor responsável pela disciplina, a coordenação ou o admin podem cadastrarAcompanhamentoAlunoEspecial. "
                     + "Erro 422 se o vínculo ou o professor informado não existirem, se o vínculo não tiver professor responsável ou se o usuário não for o professor responsável.")
-    public CadastrarAulaRetornoV1 cadastrar(@LoggedInUserId String usuarioId, @Valid @RequestBody CadastrarAulaParamsV1 params) {
-        return cadastrarAulaServiceV1.cadastrar(Long.valueOf(usuarioId), params);
+    public CadastrarAulaRetornoV1 cadastrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CadastrarAulaParamsV1 params) {
+        return cadastrarAulaServiceV1.cadastrar(Long.valueOf(usuarioUid), params);
     }
 }

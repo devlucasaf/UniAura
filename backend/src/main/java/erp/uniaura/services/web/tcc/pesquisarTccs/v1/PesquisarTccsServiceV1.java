@@ -2,6 +2,14 @@ package erp.uniaura.services.web.tcc.pesquisarTccs.v1;
 
 import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
+import jakarta.persistence.criteria.Subquery;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Join;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.persistence.entities.TipoUsuario;
+import erp.uniaura.persistence.entities.BancaTccMembro;
 
 import erp.uniaura.persistence.entities.Aluno;
 import erp.uniaura.persistence.entities.Professor;
@@ -23,11 +31,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PesquisarTccsServiceV1 extends BaseService {
 
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarProfessorComponent buscarProfessorComponent;
 
     @Transactional(readOnly = true)
-    public PesquisarTccsRetornoV1 pesquisar(PesquisarTccsParamsV1 params) {
+    public PesquisarTccsRetornoV1 pesquisar(Long usuarioUid, PesquisarTccsParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
         Aluno aluno = null;
         if (params.getAlunoUid() != null) {
             aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
@@ -61,6 +73,23 @@ public class PesquisarTccsServiceV1 extends BaseService {
 
                             if (params.getStatus() != null) {
                                 condicoes.add(cb().equal(from.get("status"), params.getStatus()));
+                            }
+
+                            // --- O PROFESSOR SÓ ENXERGA OS TCCs EM QUE É ORIENTADOR, COORIENTADOR OU MEMBRO DA BANCA ---
+                            if (autenticado.getRole() == TipoUsuario.PROFESSOR) {
+                                Subquery<Long> naBanca = criteria.subquery(Long.class);
+                                Root<BancaTccMembro> membro = naBanca.from(BancaTccMembro.class);
+
+                                naBanca.select(membro.get("id")).where(
+                                        cb().equal(membro.get("tcc"), from),
+                                        cb().equal(membro.get("professor").get("usuario"), autenticado));
+
+                                Join<Tcc, Professor> coorientador = from.join("professorCoorientador", JoinType.LEFT);
+
+                                condicoes.add(cb().or(
+                                        cb().equal(from.get("professorOrientador").get("usuario"), autenticado),
+                                        cb().equal(coorientador.get("usuario"), autenticado),
+                                        cb().exists(naBanca)));
                             }
 
                             if (!condicoes.isEmpty()) {

@@ -2,6 +2,8 @@ package erp.uniaura.services.web.tcc.pesquisarMembrosDaBanca.v1;
 
 import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.tcc.VerificarAcessoAoTccComponent;
 
 import erp.uniaura.persistence.entities.BancaTccMembro;
 import erp.uniaura.persistence.entities.Tcc;
@@ -16,12 +18,18 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarMembrosDaBancaServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoTccComponent verificarAcessoAoTccComponent;
+
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarTccComponent buscarTccComponent;
 
     // --- PESQUISA OS MEMBROS DA BANCA DE UM TCC COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMembrosDaBancaRetornoV1 pesquisar(PesquisarMembrosDaBancaParamsV1 params) {
+    public PesquisarMembrosDaBancaRetornoV1 pesquisar(Long usuarioUid, PesquisarMembrosDaBancaParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getTccUid());
+
+        verificarAcessoAoTccComponent.validar(tcc, buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
 
         PageableQuery.Result<PesquisarMembrosDaBancaMembroRetornoV1> resultado =
                 PageableQuery.<BancaTccMembro, PesquisarMembrosDaBancaMembroRetornoV1>builder()

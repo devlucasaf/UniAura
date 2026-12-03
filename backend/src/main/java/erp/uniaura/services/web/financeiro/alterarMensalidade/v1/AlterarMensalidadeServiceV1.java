@@ -25,6 +25,11 @@ public class AlterarMensalidadeServiceV1 extends BaseService {
     public void alterar(AlterarMensalidadeParamsV1 params) {
         Mensalidade mensalidade = buscarMensalidadeComponent.buscarPorUid(params.getUid());
 
+        // --- CANCELADA TAMBÉM É HISTÓRICO: NÃO SE REABRE NEM SE ALTERA ---
+        if (mensalidade.getStatus() == StatusMensalidade.CANCELADA) {
+            throw new BusinessException("Não é possível alterar uma mensalidade cancelada.");
+        }
+
         if (mensalidade.getStatus() == StatusMensalidade.PAGA) {
             throw new BusinessException("Não é possível alterarDadosAcademicosUsuario uma mensalidade já paga.");
         }
@@ -37,10 +42,6 @@ public class AlterarMensalidadeServiceV1 extends BaseService {
         mensalidade.setValor(params.getValor());
         mensalidade.setVencimento(params.getVencimento());
         mensalidade.setDescricao(params.getDescricao());
-
-        if (params.getStatus() != null) {
-            mensalidade.setStatus(params.getStatus());
-        }
 
         mensalidade.merge();
     }

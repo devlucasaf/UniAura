@@ -6,6 +6,9 @@ import cloudsupport.services.BaseService;
 import erp.uniaura.persistence.entities.Atividade;
 import erp.uniaura.persistence.entities.TurmaDisciplina;
 import erp.uniaura.services.common.turma.BuscarTurmaDisciplinaComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,12 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarAtividadesDaTurmaDisciplinaServiceV1 extends BaseService {
 
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaDisciplinaComponent buscarTurmaDisciplinaComponent;
 
     // --- LISTA AS ATIVIDADES DE UMA TURMA E DISCIPLINA DE FORMA PAGINADA ---
     @Transactional(readOnly = true)
-    public PesquisarAtividadesDaTurmaDisciplinaRetornoV1 pesquisar(PesquisarAtividadesDaTurmaDisciplinaParamsV1 params) {
+    public PesquisarAtividadesDaTurmaDisciplinaRetornoV1 pesquisar(Long usuarioUid, PesquisarAtividadesDaTurmaDisciplinaParamsV1 params) {
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoATurmaComponent.validarDisciplinaDaTurma(autenticado, turmaDisciplina);
 
         PageableQuery.Result<PesquisarAtividadesDaTurmaDisciplinaAtividadeRetornoV1> resultado =
                 PageableQuery.<Atividade, PesquisarAtividadesDaTurmaDisciplinaAtividadeRetornoV1>builder()

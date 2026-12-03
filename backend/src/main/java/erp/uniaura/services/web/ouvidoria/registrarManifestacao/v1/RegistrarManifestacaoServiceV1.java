@@ -26,11 +26,11 @@ public class RegistrarManifestacaoServiceV1 extends BaseService {
 
     // --- REGISTRA A MANIFESTAÇÃO COM PROTOCOLO ÚNICO E STATUS ABERTA ---
     @Transactional
-    public RegistrarManifestacaoRetornoV1 registrar(Long usuarioId, RegistrarManifestacaoParamsV1 params) {
+    public RegistrarManifestacaoRetornoV1 registrar(Long usuarioUid, RegistrarManifestacaoParamsV1 params) {
         Manifestacao manifestacao = new Manifestacao();
 
         manifestacao.setProtocolo(gerarProtocoloUnico());
-        manifestacao.setAutor(buscarUsuarioComponent.buscarPorId(usuarioId));
+        manifestacao.setAutor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
         manifestacao.setAnonima(Boolean.TRUE.equals(params.getAnonima()));
         manifestacao.setTipo(params.getTipo());
         manifestacao.setAssunto(params.getAssunto());

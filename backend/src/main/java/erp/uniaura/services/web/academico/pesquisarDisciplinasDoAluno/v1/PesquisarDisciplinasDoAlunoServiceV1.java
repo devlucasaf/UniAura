@@ -20,10 +20,10 @@ public class PesquisarDisciplinasDoAlunoServiceV1 extends BaseService {
 
     // --- DEVOLVE A MATRIZ CURRICULAR DO CURSO DO ALUNO AUTENTICADO, COM O SEMESTRE EM CURSO ---
     @Transactional(readOnly = true)
-    public PesquisarDisciplinasDoAlunoRetornoV1 pesquisar(Long usuarioId) {
+    public PesquisarDisciplinasDoAlunoRetornoV1 pesquisarDisciplinaAluno(Long usuarioUid) {
         Aluno aluno = em()
-                .createQuery("select a from Aluno a where a.usuario.id = :usuarioId", Aluno.class)
-                .setParameter("usuarioId", usuarioId)
+                .createQuery("select a from Aluno a where a.usuario.uid = :usuarioUid", Aluno.class)
+                .setParameter("usuarioUid", usuarioUid)
                 .getResultStream()
                 .findFirst()
                 .orElseThrow(() -> new BusinessException("Não encontramos o seu cadastro de aluno."));

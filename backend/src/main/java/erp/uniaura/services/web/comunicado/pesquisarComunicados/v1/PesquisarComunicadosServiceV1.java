@@ -4,13 +4,20 @@ import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
 
 import erp.uniaura.persistence.entities.Comunicado;
+import erp.uniaura.persistence.entities.PublicoAlvoComunicado;
+import erp.uniaura.persistence.entities.TipoUsuario;
+import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.turma.ConsultarUidDasTurmasComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+
+import jakarta.persistence.criteria.Predicate;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -19,10 +26,13 @@ import java.util.Map;
 public class PesquisarComunicadosServiceV1 extends BaseService {
 
     private final ConsultarUidDasTurmasComponent consultarUidDasTurmasComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
 
     // --- PESQUISA COMUNICADOS COM PAGINAÇÃO E FILTRO POR PÚBLICO-ALVO ---
     @Transactional(readOnly = true)
-    public PesquisarComunicadosRetornoV1 pesquisar(PesquisarComunicadosParamsV1 params) {
+    public PesquisarComunicadosRetornoV1 pesquisar(Long usuarioUid, PesquisarComunicadosParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
         PageableQuery.Result<Comunicado> resultado = PageableQuery.<Comunicado, Comunicado>builder()
                 .clazz(Comunicado.class)
                 .entityManager(em())
@@ -30,8 +40,21 @@ public class PesquisarComunicadosServiceV1 extends BaseService {
                 .limit(params.getQtd())
                 .order(params.getOrdem())
                 .predicate((criteria, from) -> {
+                    List<Predicate> filtros = new ArrayList<>();
+
                     if (params.getPublicoAlvo() != null) {
-                        criteria.where(cb().equal(from.get("publicoAlvo"), params.getPublicoAlvo()));
+                        filtros.add(cb().equal(from.get("publicoAlvo"), params.getPublicoAlvo()));
+                    }
+
+                    // --- O PROFESSOR GERENCIA SÓ OS PRÓPRIOS COMUNICADOS; DOS OUTROS, SÓ VÊ OS GERAIS E OS DIRIGIDOS A PROFESSORES ---
+                    if (autenticado.getRole() == TipoUsuario.PROFESSOR) {
+                        filtros.add(cb().or(
+                                cb().equal(from.get("autor"), autenticado),
+                                from.get("publicoAlvo").in(PublicoAlvoComunicado.TODOS, PublicoAlvoComunicado.PROFESSORES)));
+                    }
+
+                    if (!filtros.isEmpty()) {
+                        criteria.where(filtros.toArray(new Predicate[0]));
                     }
                 })
                 .build()

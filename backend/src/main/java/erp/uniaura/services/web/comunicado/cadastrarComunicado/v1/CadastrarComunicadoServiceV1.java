@@ -8,6 +8,7 @@ import erp.uniaura.persistence.entities.Comunicado;
 import erp.uniaura.persistence.entities.PublicoAlvoComunicado;
 import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.comunicado.VerificarAutorizacaoDoComunicadoComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
@@ -22,21 +23,25 @@ public class CadastrarComunicadoServiceV1 extends BaseService {
 
     private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaComponent buscarTurmaComponent;
+    private final VerificarAutorizacaoDoComunicadoComponent verificarAutorizacaoDoComunicadoComponent;
 
     // --- CADASTRA UM COMUNICADO E VALIDA A TURMA QUANDO O PÚBLICO-ALVO FOR TURMA ---
     @Transactional
-    public Uid cadastrar(Long usuarioId, CadastrarComunicadoParamsV1 params) {
-        Usuario autor = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid cadastrar(Long usuarioUid, CadastrarComunicadoParamsV1 params) {
+        Usuario autor = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         Long turmaId = null;
+        Turma turma = null;
         if (params.getPublicoAlvo() == PublicoAlvoComunicado.TURMA) {
             if (params.getTurmaUid() == null) {
                 throw new BusinessException("Informe a turma quando o público-alvo for TURMA.");
             }
 
-            Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
+            turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
             turmaId = turma.getId();
         }
+
+        verificarAutorizacaoDoComunicadoComponent.validarPodePublicar(autor, params.getPublicoAlvo(), turma);
 
         Comunicado comunicado = new Comunicado();
 

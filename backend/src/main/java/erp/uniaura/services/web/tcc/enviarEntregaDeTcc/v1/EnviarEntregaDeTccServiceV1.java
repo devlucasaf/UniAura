@@ -33,13 +33,13 @@ public class EnviarEntregaDeTccServiceV1 extends BaseService {
 
     // --- ENVIA A ENTREGA DO TCC, VALIDANDO ACESSO E STATUS EM ANDAMENTO ---
     @Transactional
-    public Uid enviar(Long usuarioId, EnviarEntregaDeTccParamsV1 params, MultipartFile arquivo) {
+    public Uid enviar(Long usuarioUid, EnviarEntregaDeTccParamsV1 params, MultipartFile arquivo) {
         if (arquivo == null || arquivo.isEmpty()) {
             throw new BusinessException("É obrigatório enviar um arquivo.");
         }
 
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getTccUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAcessoAoTccComponent.validar(tcc, autenticado);
 

@@ -26,7 +26,7 @@ public class DetalharPlanoDeEnsinoWsV1 extends BaseWs {
     @Operation(summary = "Detalha um plano de ensino",
             description = "Devolve o conteúdo e o histórico do plano, achado pelo 'uid' ou pelo 'turmaDisciplinaUid'. "
                     + "Erro 422 se nenhum dos dois for informado, se o plano não existir ou se o professor logado não for o responsável.")
-    public DetalharPlanoDeEnsinoRetornoV1 detalhar(@LoggedInUserId String usuarioId, @Valid @ParameterObject DetalharPlanoDeEnsinoParamsV1 params) {
-        return detalharPlanoDeEnsinoServiceV1.detalhar(Long.valueOf(usuarioId), params);
+    public DetalharPlanoDeEnsinoRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharPlanoDeEnsinoParamsV1 params) {
+        return detalharPlanoDeEnsinoServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

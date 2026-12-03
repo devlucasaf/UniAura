@@ -1,7 +1,5 @@
 package erp.uniaura.services.web.financeiro.cadastrarMensalidade.v1;
 
-import erp.uniaura.persistence.entities.StatusMensalidade;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import jakarta.validation.constraints.DecimalMin;
@@ -36,9 +34,6 @@ public class CadastrarMensalidadeParamsV1 {
     @Schema(description = "Data de vencimento")
     @NotNull(message = "O vencimento é obrigatório.")
     private LocalDate vencimento;
-
-    @Schema(description = "Status inicial; sem valor, a mensalidade nasce PENDENTE", defaultValue = "PENDENTE")
-    private StatusMensalidade status;
 
     @Schema(description = "Descrição livre, de até 255 caracteres")
     @Size(max = 255, message = "A descrição deve ter no máximo 255 caracteres.")

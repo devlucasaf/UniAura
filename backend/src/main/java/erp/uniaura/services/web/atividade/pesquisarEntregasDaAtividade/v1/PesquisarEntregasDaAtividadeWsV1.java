@@ -24,10 +24,10 @@ public class PesquisarEntregasDaAtividadeWsV1 extends BaseWs {
     @GetMapping
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa as entregas dos alunos de uma atividade de forma paginada",
-            description = "Lista as entregas da atividade, filtrando opcionalmente por status. Só o professor dono da atividade, a coordenação ou o admin podem consultar. "
+            description = "Lista as entregas da atividade, filtrando opcionalmente por status. Só o professor dono da atividade, a coordenação ou o admin podem consultarHistoricoEscolar. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se a atividade não existir ou se o usuário não for o professor responsável.")
-    public PesquisarEntregasDaAtividadeRetornoV1 pesquisar(@LoggedInUserId String usuarioId,
+    public PesquisarEntregasDaAtividadeRetornoV1 pesquisar(@LoggedInUserId String usuarioUid,
                                                            @Valid @ParameterObject PesquisarEntregasDaAtividadeParamsV1 params) {
-        return pesquisarEntregasDaAtividadeServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+        return pesquisarEntregasDaAtividadeServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

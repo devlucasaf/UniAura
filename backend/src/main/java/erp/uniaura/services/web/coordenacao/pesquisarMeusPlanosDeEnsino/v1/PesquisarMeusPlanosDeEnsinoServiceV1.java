@@ -22,8 +22,8 @@ public class PesquisarMeusPlanosDeEnsinoServiceV1 extends BaseService {
 
     // --- PESQUISA OS PLANOS DE ENSINO DO PROFESSOR LOGADO COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMeusPlanosDeEnsinoRetornoV1 pesquisar(Long usuarioId, PesquisarMeusPlanosDeEnsinoParamsV1 params) {
-        Professor professor = buscarProfessorComponent.buscarPorUsuarioId(usuarioId)
+    public PesquisarMeusPlanosDeEnsinoRetornoV1 pesquisar(Long usuarioUid, PesquisarMeusPlanosDeEnsinoParamsV1 params) {
+        Professor professor = buscarProfessorComponent.buscarPorUsuarioUid(usuarioUid)
                 .orElseThrow(() -> new BusinessException("O usuário autenticado não possui cadastro de professor."));
 
         PageableQuery.Result<PesquisarMeusPlanosDeEnsinoPlanoRetornoV1> resultado =

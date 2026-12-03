@@ -7,11 +7,11 @@ import erp.uniaura.persistence.entities.Manifestacao;
 import erp.uniaura.persistence.entities.RespostaManifestacao;
 
 import erp.uniaura.services.common.seguranca.LimitarRequisicoesComponent;
+import erp.uniaura.services.common.concorrencia.ExecutarEmTransacaoComponent;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -21,16 +21,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ConsultarManifestacaoPorProtocoloServiceV1 extends BaseService {
 
+    private final ExecutarEmTransacaoComponent executarEmTransacaoComponent;
     private final LimitarRequisicoesComponent limitarRequisicoesComponent;
 
     private static final String MENSAGEM_NAO_ENCONTRADA = "Não encontramos uma manifestação com esse protocolo e CPF.";
 
     // --- QUEM SE MANIFESTOU ACOMPANHA O ANDAMENTO COM O PROTOCOLO E O PRÓPRIO CPF, SEM PRECISAR DE LOGIN ---
-    @Transactional(readOnly = true)
     public ConsultarManifestacaoPorProtocoloRetornoV1 consultar(ConsultarManifestacaoPorProtocoloParamsV1 params) {
         limitarRequisicoesComponent.limitarPorIp("consultarManifestacaoPorProtocolo", 20, Duration.ofMinutes(15));
         limitarRequisicoesComponent.limitarPorAlvo("consultarManifestacaoPorProtocolo", params.getProtocolo(), 5, Duration.ofMinutes(15));
 
+        return executarEmTransacaoComponent.executarSomenteLeitura(() -> consultarEmTransacao(params));
+    }
+
+    // --- O TRABALHO EM SI, NUMA TRANSAÇÃO ABERTA SÓ DEPOIS DO LIMITE: O LIMITE USA TRANSAÇÃO PRÓPRIA (OUTRA CONEXÃO), E SE ESTE MÉTODO JÁ
+    // ESTIVESSE DENTRO DE UMA TRANSAÇÃO, MUITAS REQUISIÇÕES AO MESMO TEMPO ESGOTARIAM O POOL DE CONEXÕES (VER ExecutarEmTransacaoComponent) ---
+    private ConsultarManifestacaoPorProtocoloRetornoV1 consultarEmTransacao(ConsultarManifestacaoPorProtocoloParamsV1 params) {
         String cpfInformado = params.getCpf().replaceAll("\\D", "");
 
         List<Manifestacao> encontradas = em()

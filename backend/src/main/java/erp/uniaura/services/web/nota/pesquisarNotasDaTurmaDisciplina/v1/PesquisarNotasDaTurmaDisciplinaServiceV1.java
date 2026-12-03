@@ -8,6 +8,9 @@ import erp.uniaura.persistence.entities.Nota;
 import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.services.common.disciplina.BuscarDisciplinaComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
 
 import jakarta.persistence.criteria.Predicate;
 
@@ -20,14 +23,19 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarNotasDaTurmaDisciplinaServiceV1 extends BaseService {
 
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaComponent buscarTurmaComponent;
     private final BuscarDisciplinaComponent buscarDisciplinaComponent;
 
     // --- PESQUISA AS NOTAS DA DISCIPLINA NA TURMA COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarNotasDaTurmaDisciplinaRetornoV1 pesquisar(PesquisarNotasDaTurmaDisciplinaParamsV1 params) {
+    public PesquisarNotasDaTurmaDisciplinaRetornoV1 pesquisar(Long usuarioUid, PesquisarNotasDaTurmaDisciplinaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
         Disciplina disciplina = buscarDisciplinaComponent.buscarPorUid(params.getDisciplinaUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoATurmaComponent.validarDisciplinaDaTurma(autenticado, turma, disciplina);
 
         PageableQuery.Result<PesquisarNotasDaTurmaDisciplinaNotaRetornoV1> resultado =
                 PageableQuery.<Nota, PesquisarNotasDaTurmaDisciplinaNotaRetornoV1>builder()

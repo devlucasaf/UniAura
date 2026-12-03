@@ -26,7 +26,7 @@ public class AnalisarAtividadeComplementarWsV1 extends BaseWs {
     @Operation(summary = "Aprova ou recusa uma atividade complementar pendente",
             description = "Define a decisão (APROVADA ou RECUSADA) e, na recusa, o motivo. "
                     + "Erro 422 se a atividade não existir, já tiver sido analisada ou se faltar o motivo da recusa.")
-    public void analisar(@LoggedInUserId String usuarioId, @Valid @RequestBody AnalisarAtividadeComplementarParamsV1 params) {
-        analisarAtividadeComplementarServiceV1.analisar(Long.valueOf(usuarioId), params);
+    public void analisar(@LoggedInUserId String usuarioUid, @Valid @RequestBody AnalisarAtividadeComplementarParamsV1 params) {
+        analisarAtividadeComplementarServiceV1.analisar(Long.valueOf(usuarioUid), params);
     }
 }

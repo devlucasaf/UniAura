@@ -17,6 +17,14 @@ spring.datasource.password=TROQUE_PELA_SUA_SENHA
 #   openssl rand -base64 48
 security.jwt.secret=TROQUE_POR_UM_SEGREDO_ALEATORIO
 
+# --- SWAGGER (SO EM DESENVOLVIMENTO) ---
+springdoc.swagger-ui.enabled=true
+springdoc.api-docs.enabled=true
+
+# --- ADMINISTRADOR INICIAL (SO SE O BANCO AINDA NAO TIVER NENHUM) ---
+# uniaura.admin.email=voce@seudominio.com
+# uniaura.admin.senha=uma-senha-com-12-ou-mais-caracteres
+
 # --- E-MAIL (OPCIONAL) ---
 spring.mail.username=
 spring.mail.password=

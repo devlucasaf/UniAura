@@ -20,13 +20,13 @@ public class LimitarRequisicoesComponent extends BaseComponent {
     @Value("${uniaura.limite-requisicoes.ativo:true}")
     private boolean ativo;
 
-    // --- NO MÁXIMO "maximo" CHAMADAS DA FUNCIONALIDADE POR IP DENTRO DA JANELA; A CHAMADA ACIMA DISSO LEVANTA 429 ---
+    // --- NO MÁXIMO CHAMADAS DA FUNCIONALIDADE POR IP DENTRO DA JANELA ---
     public void limitarPorIp(String funcionalidade, int maximo, Duration janela) {
         if (!ativo) {
             return;
         }
 
-        registrarRequisicaoComponent.registrar(funcionalidade + "|ip|" + obterIpDoClienteComponent.obter(), maximo, janela);
+        registrarRequisicaoComponent.registrarTransacaoPropriaRequisicao(funcionalidade + "|ip|" + obterIpDoClienteComponent.obterIPRequisicao(), maximo, janela);
     }
 
     // --- O MESMO LIMITE, MAS POR UM ALVO, QUE VALE MESMO QUANDO O IP MUDA ---
@@ -41,6 +41,6 @@ public class LimitarRequisicoesComponent extends BaseComponent {
             chave = chave.substring(0, 150);
         }
 
-        registrarRequisicaoComponent.registrar(chave, maximo, janela);
+        registrarRequisicaoComponent.registrarTransacaoPropriaRequisicao(chave, maximo, janela);
     }
 }

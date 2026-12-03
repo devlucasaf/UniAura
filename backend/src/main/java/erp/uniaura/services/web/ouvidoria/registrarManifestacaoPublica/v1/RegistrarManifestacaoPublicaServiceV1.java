@@ -9,11 +9,11 @@ import erp.uniaura.persistence.entities.StatusManifestacao;
 import erp.uniaura.persistence.entities.TipoManifestacao;
 
 import erp.uniaura.services.common.seguranca.LimitarRequisicoesComponent;
+import erp.uniaura.services.common.concorrencia.ExecutarEmTransacaoComponent;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 
@@ -21,6 +21,7 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class RegistrarManifestacaoPublicaServiceV1 extends BaseService {
 
+    private final ExecutarEmTransacaoComponent executarEmTransacaoComponent;
     private final LimitarRequisicoesComponent limitarRequisicoesComponent;
 
     private static final String PREFIXO_PROTOCOLO = "OUV";
@@ -32,10 +33,15 @@ public class RegistrarManifestacaoPublicaServiceV1 extends BaseService {
     private final GeradorProtocolo geradorProtocolo;
 
     // --- REGISTRA UMA MANIFESTAÇÃO FEITA PELO SITE, SEM LOGIN, GUARDANDO OS DADOS DE QUEM SE MANIFESTOU ---
-    @Transactional
     public RegistrarManifestacaoPublicaRetornoV1 registrar(RegistrarManifestacaoPublicaParamsV1 params) {
         limitarRequisicoesComponent.limitarPorIp("registrarManifestacaoPublica", 5, Duration.ofHours(1));
 
+        return executarEmTransacaoComponent.executar(() -> registrarEmTransacao(params));
+    }
+
+    // --- O TRABALHO EM SI, NUMA TRANSAÇÃO ABERTA SÓ DEPOIS DO LIMITE: O LIMITE USA TRANSAÇÃO PRÓPRIA (OUTRA CONEXÃO), E SE ESTE MÉTODO JÁ
+    // ESTIVESSE DENTRO DE UMA TRANSAÇÃO, MUITAS REQUISIÇÕES AO MESMO TEMPO ESGOTARIAM O POOL DE CONEXÕES (VER ExecutarEmTransacaoComponent) ---
+    private RegistrarManifestacaoPublicaRetornoV1 registrarEmTransacao(RegistrarManifestacaoPublicaParamsV1 params) {
         Manifestacao manifestacao = new Manifestacao();
 
         manifestacao.setProtocolo(gerarProtocoloUnico());

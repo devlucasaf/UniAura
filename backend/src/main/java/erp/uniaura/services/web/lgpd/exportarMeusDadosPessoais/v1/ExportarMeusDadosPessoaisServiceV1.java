@@ -42,25 +42,26 @@ public class ExportarMeusDadosPessoaisServiceV1 extends BaseService {
     private final PesquisarMeusDocumentosServiceV1 pesquisarMeusDocumentosServiceV1;
 
     // --- DIREITO DE ACESSO DA LGPD ---
-    @Transactional(readOnly = true)
-    public ExportarMeusDadosPessoaisRetornoV1 exportar(Long usuarioId) {
-        Usuario usuario = buscarUsuarioComponent.buscarPorId(usuarioId);
+    // --- GRAVA A AUDITORIA DA EXPORTAÇÃO (LGPD): POR ISSO NÃO É readOnly. CONTINUA GET DE PROPÓSITO: É A CONSULTA DO PRÓPRIO TITULAR, E O ÚNICO EFEITO É O REGISTRO DE AUDITORIA ---
+    @Transactional
+    public ExportarMeusDadosPessoaisRetornoV1 exportar(Long usuarioUid) {
+        Usuario usuario = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         ExportarMeusDadosPessoaisRetornoV1 retorno = new ExportarMeusDadosPessoaisRetornoV1();
 
-        retorno.setUsuario(consultarUsuarioLogadoServiceV1.consultar(usuarioId));
+        retorno.setUsuario(consultarUsuarioLogadoServiceV1.consultar(usuarioUid));
         retorno.setExportadoEm(LocalDateTime.now());
         retorno.setMensalidades(List.of());
         retorno.setNotas(List.of());
         retorno.setDocumentos(List.of());
 
         if (usuario.getRole() == TipoUsuario.ALUNO) {
-            Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+            Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
-            retorno.setAluno(consultarMeuPerfilDeAlunoServiceV1.consultar(usuarioId));
-            retorno.setMensalidades(mensalidades(usuarioId));
-            retorno.setNotas(notas(aluno.getUid()));
-            retorno.setDocumentos(documentos(usuarioId));
+            retorno.setAluno(consultarMeuPerfilDeAlunoServiceV1.consultar(usuarioUid));
+            retorno.setMensalidades(mensalidades(usuarioUid));
+            retorno.setNotas(notas(usuarioUid, aluno.getUid()));
+            retorno.setDocumentos(documentos(usuarioUid));
         }
 
         registrarAuditoriaComponent.registrar(usuario, "EXPORTACAO_DADOS_LGPD", "Usuario", usuario.getId(),
@@ -70,30 +71,30 @@ public class ExportarMeusDadosPessoaisServiceV1 extends BaseService {
     }
 
     // --- BUSCA TODAS AS MENSALIDADES DO USUÁRIO ---
-    private List<PesquisarMinhasMensalidadesMensalidadeRetornoV1> mensalidades(Long usuarioId) {
+    private List<PesquisarMinhasMensalidadesMensalidadeRetornoV1> mensalidades(Long usuarioUid) {
         PesquisarMinhasMensalidadesParamsV1 params = new PesquisarMinhasMensalidadesParamsV1();
 
         params.setQtd(Integer.MAX_VALUE);
 
-        return pesquisarMinhasMensalidadesServiceV1.pesquisar(usuarioId, params).getLista();
+        return pesquisarMinhasMensalidadesServiceV1.pesquisar(usuarioUid, params).getLista();
     }
 
     // --- BUSCA TODAS AS NOTAS DO ALUNO ---
-    private List<PesquisarNotasDoAlunoNotaRetornoV1> notas(Long alunoUid) {
+    private List<PesquisarNotasDoAlunoNotaRetornoV1> notas(Long usuarioUid, Long alunoUid) {
         PesquisarNotasDoAlunoParamsV1 params = new PesquisarNotasDoAlunoParamsV1();
 
         params.setAlunoUid(alunoUid);
         params.setQtd(Integer.MAX_VALUE);
 
-        return pesquisarNotasDoAlunoServiceV1.pesquisar(params).getLista();
+        return pesquisarNotasDoAlunoServiceV1.pesquisar(usuarioUid, params).getLista();
     }
 
     // --- BUSCA TODOS OS DOCUMENTOS DO USUÁRIO ---
-    private List<PesquisarMeusDocumentosDocumentoRetornoV1> documentos(Long usuarioId) {
+    private List<PesquisarMeusDocumentosDocumentoRetornoV1> documentos(Long usuarioUid) {
         PesquisarMeusDocumentosParamsV1 params = new PesquisarMeusDocumentosParamsV1();
 
         params.setQtd(Integer.MAX_VALUE);
 
-        return pesquisarMeusDocumentosServiceV1.pesquisar(usuarioId, params).getLista();
+        return pesquisarMeusDocumentosServiceV1.pesquisar(usuarioUid, params).getLista();
     }
 }

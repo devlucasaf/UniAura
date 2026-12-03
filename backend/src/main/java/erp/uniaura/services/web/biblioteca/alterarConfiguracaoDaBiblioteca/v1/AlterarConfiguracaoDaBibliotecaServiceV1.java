@@ -17,7 +17,8 @@ public class AlterarConfiguracaoDaBibliotecaServiceV1 extends BaseService {
 
     // --- LÊ A LINHA DIRETO DO BANCO E, AO GRAVAR, LIMPA O CACHE PARA A PRÓXIMA LEITURA ---
     @Transactional
-    @CacheEvict(CacheConfig.CACHE_CONFIGURACAO_BIBLIOTECA)
+    // --- allEntries: A CHAVE DO CACHE É A DE obter() (SEM PARÂMETROS); SEM ISTO O @CacheEvict APAGAVA A CHAVE CALCULADA DOS PARÂMETROS DESTE MÉTODO E A CONFIGURAÇÃO VELHA FICAVA ---
+    @CacheEvict(value = CacheConfig.CACHE_CONFIGURACAO_BIBLIOTECA, allEntries = true)
     public void alterar(AlterarConfiguracaoDaBibliotecaParamsV1 params) {
         List<ConfiguracaoBiblioteca> configuracoes = em()
                 .createQuery("select c from ConfiguracaoBiblioteca c", ConfiguracaoBiblioteca.class)

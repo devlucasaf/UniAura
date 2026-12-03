@@ -12,20 +12,50 @@ import org.springframework.stereotype.Component;
 @Component
 public class VerificarAcessoAoTccComponent extends BaseComponent {
 
-    // --- SÓ O ALUNO DONO DO TCC, OS PROFESSORES, A COORDENAÇÃO E O ADMIN ACESSAM AS ENTREGAS ---
+    static final String MENSAGEM = "TCC não encontrado.";
+
+    // --- VALIDA O ACESSO AO TCC, NEGANDO A SECRETARIA ---
     public void validar(Tcc tcc, Usuario autenticado) {
+        if (autenticado.getRole() == TipoUsuario.SECRETARIA) {
+            throw new BusinessException(MENSAGEM);
+        }
+        validarDetalhe(tcc, autenticado);
+    }
+
+    // --- O MESMO, MAIS A SECRETARIA, QUE CONSULTA O CADASTRO DO TCC ---
+    public void validarDetalhe(Tcc tcc, Usuario autenticado) {
         TipoUsuario perfil = autenticado.getRole();
 
-        boolean equipe = perfil == TipoUsuario.ADMIN
-                || perfil == TipoUsuario.COORDENADOR
-                || perfil == TipoUsuario.PROFESSOR;
-
-        if (equipe) {
+        if (perfil == TipoUsuario.ADMIN || perfil == TipoUsuario.COORDENADOR || perfil == TipoUsuario.SECRETARIA) {
             return;
         }
 
-        if (!tcc.getAluno().getUsuario().getId().equals(autenticado.getId())) {
-            throw new BusinessException("Você não pode acessar as entregas do TCC de outro aluno.");
+        if (perfil == TipoUsuario.PROFESSOR && professorTemVinculo(tcc, autenticado)) {
+            return;
         }
+
+        if (perfil == TipoUsuario.ALUNO && tcc.getAluno().getUsuario().getUid().equals(autenticado.getUid())) {
+            return;
+        }
+        throw new BusinessException(MENSAGEM);
+    }
+
+    // --- PROFESSOR ORIENTADOR, COORIENTADOR OU MEMBRO DA BANCA TEM VÍNCULO COM O TCC ---
+    private boolean professorTemVinculo(Tcc tcc, Usuario professor) {
+        if (tcc.getProfessorOrientador().getUsuario().getUid().equals(professor.getUid())) {
+            return true;
+        }
+
+        if (tcc.getProfessorCoorientador() != null && tcc.getProfessorCoorientador().getUsuario().getUid().equals(professor.getUid())) {
+            return true;
+        }
+
+        Long naBanca = em()
+                .createQuery("select count(m) from BancaTccMembro m where m.tcc = :tcc and m.professor.usuario = :usuario", Long.class)
+                .setParameter("tcc", tcc)
+                .setParameter("usuario", professor)
+                .getSingleResult();
+
+        return naBanca > 0;
     }
 }

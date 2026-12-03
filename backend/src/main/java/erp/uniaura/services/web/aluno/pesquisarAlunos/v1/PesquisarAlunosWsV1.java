@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.aluno.pesquisarAlunos.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -24,7 +25,7 @@ public class PesquisarAlunosWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Pesquisa alunos por situação de forma paginada",
             description = "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
-    public PesquisarAlunosRetornoV1 pesquisar(@Valid @ParameterObject PesquisarAlunosParamsV1 params) {
-        return pesquisarAlunosServiceV1.pesquisar(params);
+    public PesquisarAlunosRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarAlunosParamsV1 params) {
+        return pesquisarAlunosServiceV1.pesquisarAlunoPaginacao(Long.valueOf(usuarioUid), params);
     }
 }

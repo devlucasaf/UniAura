@@ -27,7 +27,7 @@ public class DetalharManifestacaoWsV1 extends BaseWs {
             description = "Busca pelo uid ou pelo número de protocolo. O autor só enxerga as próprias manifestações e não vê as notas internas; "
                     + "a equipe da ouvidoria (ADMIN, COORDENADOR e SECRETARIA) vê todas. "
                     + "Erro 422 se a manifestação não existir, se nenhum dos dois identificadores for informado ou se o usuário não tiver permissão para consultá-la.")
-    public DetalharManifestacaoRetornoV1 detalhar(@LoggedInUserId String usuarioId, @Valid @ParameterObject DetalharManifestacaoParamsV1 params) {
-        return detalharManifestacaoServiceV1.detalhar(Long.valueOf(usuarioId), params);
+    public DetalharManifestacaoRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharManifestacaoParamsV1 params) {
+        return detalharManifestacaoServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

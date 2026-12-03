@@ -9,8 +9,7 @@ import erp.uniaura.persistence.entities.EntregaAtividade;
 import erp.uniaura.persistence.entities.TipoUsuario;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
-import erp.uniaura.services.common.responsavel.BuscarResponsavelComponent;
-import erp.uniaura.services.common.responsavel.BuscarVinculoComponent;
+import erp.uniaura.services.common.aluno.VerificarAcessoAoAlunoComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
 import jakarta.persistence.criteria.Predicate;
@@ -29,16 +28,15 @@ public class PesquisarEntregasDoAlunoServiceV1 extends BaseService {
 
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
-    private final BuscarResponsavelComponent buscarResponsavelComponent;
-    private final BuscarVinculoComponent buscarVinculoComponent;
+    private final VerificarAcessoAoAlunoComponent verificarAcessoAoAlunoComponent;
 
     // --- PESQUISA ENTREGAS DE UM ALUNO COM PAGINAÇÃO E FILTRO POR STATUS ---
     @Transactional(readOnly = true)
-    public PesquisarEntregasDoAlunoRetornoV1 pesquisar(Long usuarioId, PesquisarEntregasDoAlunoParamsV1 params) {
+    public PesquisarEntregasDoAlunoRetornoV1 pesquisar(Long usuarioUid, PesquisarEntregasDoAlunoParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
-        validarAcesso(autenticado, aluno);
+        verificarAcessoAoAlunoComponent.validar(autenticado, aluno);
 
         PageableQuery.Result<PesquisarEntregasDoAlunoEntregaRetornoV1> resultado =
                 PageableQuery.<EntregaAtividade, PesquisarEntregasDoAlunoEntregaRetornoV1>builder()
@@ -68,23 +66,6 @@ public class PesquisarEntregasDoAlunoServiceV1 extends BaseService {
         retorno.setLista(resultado.getList());
 
         return retorno;
-    }
-
-    // --- O ALUNO VÊ AS PRÓPRIAS ENTREGAS, O RESPONSÁVEL VÊ AS DOS ALUNOS VINCULADOS, E A EQUIPE E OS PROFESSORES VEEM TODAS ---
-    private void validarAcesso(Usuario autenticado, Aluno aluno) {
-        if (autenticado.getRole() == TipoUsuario.ALUNO && !aluno.getUsuario().getId().equals(autenticado.getId())) {
-            throw new BusinessException("Você só pode consultar as suas próprias entregas.");
-        }
-
-        if (autenticado.getRole() == TipoUsuario.RESPONSAVEL) {
-            boolean vinculado = buscarVinculoComponent
-                    .buscar(buscarResponsavelComponent.buscarPorUsuarioId(autenticado.getId()), aluno)
-                    .isPresent();
-
-            if (!vinculado) {
-                throw new BusinessException("Você só pode consultar as entregas de alunos vinculados a você.");
-            }
-        }
     }
 
     // --- CONVERTE A ENTREGA NO ITEM DE RETORNO DA PESQUISA ---

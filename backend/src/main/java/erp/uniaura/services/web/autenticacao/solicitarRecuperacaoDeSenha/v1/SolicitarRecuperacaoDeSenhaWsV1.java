@@ -18,11 +18,12 @@ public class SolicitarRecuperacaoDeSenhaWsV1 extends BaseWs {
 
     private final SolicitarRecuperacaoDeSenhaServiceV1 solicitarRecuperacaoDeSenhaServiceV1;
 
-    // --- ENDPOINT QUE GERA O CÓDIGO DE RECUPERAÇÃO DE SENHA ---
+    // --- PÚBLICO (allow-paths): ENVIA POR E-MAIL O CÓDIGO DE RECUPERAÇÃO DE SENHA ---
     @PostMapping
     @Operation(summary = "Solicita o código de recuperação de senha",
-            description = "Confere e-mail, CPF e data de nascimento e gera um código de 6 números válido por 10 minutos (sem envio de e-mail). "
-                    + "Erro 422 se os dados não conferirem ou se houver excesso de tentativas.")
+            description = "Confere e-mail, CPF e data de nascimento e, se conferirem, envia por e-mail um código de 8 caracteres válido por 10 minutos. "
+                    + "A resposta é sempre a mesma, conferindo ou não os dados, e o código nunca volta na resposta. "
+                    + "Erro 429 se houver excesso de solicitações por IP ou por e-mail.")
     public SolicitarRecuperacaoDeSenhaRetornoV1 solicitar(@Valid @RequestBody SolicitarRecuperacaoDeSenhaParamsV1 params) {
         return solicitarRecuperacaoDeSenhaServiceV1.solicitar(params);
     }

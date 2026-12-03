@@ -27,7 +27,7 @@ public class TramitarProcessoWsV1 extends BaseWs {
             description = "Muda o status, registra o passo na linha do tempo e torna quem tramita o responsável pelo processo. "
                     + "Erro 422 se o processo não existir, se já estiver DEFERIDO, INDEFERIDO ou CANCELADO, se o status novo for igual ao atual, "
                     + "se a transição não for permitida ou se faltar o parecer ao deferir ou indeferir.")
-    public void tramitar(@LoggedInUserId String usuarioId, @Valid @RequestBody TramitarProcessoParamsV1 params) {
-        tramitarProcessoServiceV1.tramitar(Long.valueOf(usuarioId), params);
+    public void tramitar(@LoggedInUserId String usuarioUid, @Valid @RequestBody TramitarProcessoParamsV1 params) {
+        tramitarProcessoServiceV1.tramitar(Long.valueOf(usuarioUid), params);
     }
 }

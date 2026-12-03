@@ -2,8 +2,8 @@ package erp.uniaura.services.web.biblioteca.consultarConfiguracaoDaBiblioteca.v1
 
 import cloudsupport.services.BaseService;
 
-import erp.uniaura.persistence.entities.ConfiguracaoBiblioteca;
 import erp.uniaura.services.common.biblioteca.ObterConfiguracaoDaBibliotecaComponent;
+import erp.uniaura.services.common.biblioteca.ParametrosDaBiblioteca;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,7 +19,7 @@ public class ConsultarConfiguracaoDaBibliotecaServiceV1 extends BaseService {
     // --- RETORNA OS PARÂMETROS ATUAIS DA BIBLIOTECA ---
     @Transactional(readOnly = true)
     public ConsultarConfiguracaoDaBibliotecaRetornoV1 consultar() {
-        ConfiguracaoBiblioteca configuracao = obterConfiguracaoDaBibliotecaComponent.obter();
+        ParametrosDaBiblioteca configuracao = obterConfiguracaoDaBibliotecaComponent.obter();
 
         ConsultarConfiguracaoDaBibliotecaRetornoV1 retorno = new ConsultarConfiguracaoDaBibliotecaRetornoV1();
 

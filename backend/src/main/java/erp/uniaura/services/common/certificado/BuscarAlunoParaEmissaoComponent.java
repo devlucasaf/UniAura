@@ -20,15 +20,14 @@ public class BuscarAlunoParaEmissaoComponent extends BaseComponent {
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
-    // --- O ALUNO SÓ EMITE OS PRÓPRIOS DOCUMENTOS; A EQUIPE EMITE DE QUALQUER ALUNO ---
-    public Aluno buscar(Long usuarioId, Long alunoUid) {
+    // --- O ALUNO SÓ EMITE OS PRÓPRIOS DOCUMENTOS ---
+    public Aluno buscar(Long usuarioUid, Long alunoUid) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(alunoUid);
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         if (autenticado.getRole() == TipoUsuario.ALUNO && !aluno.getUsuario().getId().equals(autenticado.getId())) {
             throw new BusinessException("Você só pode emitir documentos do seu próprio cadastro.");
         }
-
         return aluno;
     }
 }

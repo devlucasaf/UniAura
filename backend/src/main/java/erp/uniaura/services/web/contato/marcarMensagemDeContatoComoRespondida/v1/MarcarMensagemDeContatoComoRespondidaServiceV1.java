@@ -6,6 +6,7 @@ import cloudsupport.services.BusinessException;
 import erp.uniaura.persistence.entities.MensagemContato;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.contato.BuscarMensagemDeContatoComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -18,11 +19,13 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class MarcarMensagemDeContatoComoRespondidaServiceV1 extends BaseService {
 
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarMensagemDeContatoComponent buscarMensagemDeContatoComponent;
 
     // --- REGISTRA QUEM RESPONDEU A MENSAGEM E QUANDO ---
     @Transactional
-    public void marcar(Long usuarioId, MarcarMensagemDeContatoComoRespondidaParamsV1 params) {
+    public void marcar(Long usuarioUid, MarcarMensagemDeContatoComoRespondidaParamsV1 params) {
         MensagemContato mensagem = buscarMensagemDeContatoComponent.buscarPorUid(params.getUid());
 
         if (mensagem.getRespondidaEm() != null) {
@@ -30,6 +33,6 @@ public class MarcarMensagemDeContatoComoRespondidaServiceV1 extends BaseService 
         }
 
         mensagem.setRespondidaEm(LocalDateTime.now());
-        mensagem.setRespondidaPor(em().getReference(Usuario.class, usuarioId));
+        mensagem.setRespondidaPor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
     }
 }

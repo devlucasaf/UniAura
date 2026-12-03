@@ -35,8 +35,8 @@ public class LancarNotaServiceV1 extends BaseService {
 
     // --- LANÇA A NOTA, VALIDA A PERMISSÃO E NOTIFICA O ALUNO POR E-MAIL ---
     @Transactional
-    public Uid lancar(Long usuarioId, LancarNotaParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid lancar(Long usuarioUid, LancarNotaParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
 

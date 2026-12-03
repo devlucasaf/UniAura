@@ -5,6 +5,8 @@ import cloudsupport.services.BaseService;
 import erp.uniaura.persistence.entities.Funcionario;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.funcionario.BuscarFuncionarioComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.funcionario.VerificarPermissaoSobreCargoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,12 +17,18 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AlterarFuncionarioServiceV1 extends BaseService {
 
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+    private final VerificarPermissaoSobreCargoComponent verificarPermissaoSobreCargoComponent;
     private final BuscarFuncionarioComponent buscarFuncionarioComponent;
 
     // --- ALTERA OS DADOS DO FUNCIONÁRIO E DO USUÁRIO ---
     @Transactional
-    public void alterar(AlterarFuncionarioParamsV1 params) {
+    public void alterar(Long usuarioUid, AlterarFuncionarioParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Funcionario funcionario = buscarFuncionarioComponent.buscarPorUid(params.getUid());
+
+        verificarPermissaoSobreCargoComponent.validar(autenticado, funcionario.getCargo(), params.getCargo());
+
         Usuario usuario = funcionario.getUsuario();
 
         usuario.setNome(params.getNome());

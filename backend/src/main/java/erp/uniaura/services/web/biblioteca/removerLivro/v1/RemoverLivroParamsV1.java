@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverLivroParamsV1 {
 
-    @Schema(description = "Identificador público do livro a remover")
+    @Schema(description = "Identificador público do livro a removerAluno")
     @NotNull(message = "O uid do livro é obrigatório.")
     private Long uid;
 }

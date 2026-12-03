@@ -26,7 +26,7 @@ public class PesquisarMeusPlanosDeEnsinoWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa os planos de ensino do professor autenticado de forma paginada",
             description = "Lista os planos das turmas e disciplinas do professor logado. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o usuário logado não tiver cadastro de professor.")
-    public PesquisarMeusPlanosDeEnsinoRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMeusPlanosDeEnsinoParamsV1 params) {
-        return pesquisarMeusPlanosDeEnsinoServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMeusPlanosDeEnsinoRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMeusPlanosDeEnsinoParamsV1 params) {
+        return pesquisarMeusPlanosDeEnsinoServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

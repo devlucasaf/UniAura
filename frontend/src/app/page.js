@@ -153,12 +153,12 @@ const MODULOS = [
         )
     },
     {
-        id: "sistemas",
-        nome: "Sistemas",
+        id: "seguranca",
+        nome: "Segurança",
         categoria: "Administrativo",
         descricao: "Gerencie as permissões e o acesso dos usuários ao sistema.",
-        busca: "Sistemas permissões acesso usuários perfis segurança administração",
-        rota: "/sistemas/permissoes",
+        busca: "Segurança permissões acesso usuários perfis administração",
+        rota: "/seguranca/permissoes",
         icone: (
             <>
                 <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z"></path>

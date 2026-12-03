@@ -24,8 +24,8 @@ public class ConsultarMinhaGradeHorariaServiceV1 extends BaseService {
 
     // --- MONTA A GRADE SEMANAL DO ALUNO LOGADO A PARTIR DAS TURMAS EM QUE ELE ESTÁ MATRICULADO ---
     @Transactional(readOnly = true)
-    public ConsultarMinhaGradeHorariaRetornoV1 consultar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public ConsultarMinhaGradeHorariaRetornoV1 consultarGradeHoraria(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         List<ConsultarMinhaGradeHorariaAulaRetornoV1> aulas = new ArrayList<>();
 
@@ -42,10 +42,10 @@ public class ConsultarMinhaGradeHorariaServiceV1 extends BaseService {
             aulas.add(aula);
         }
 
-        ConsultarMinhaGradeHorariaRetornoV1 retorno = new ConsultarMinhaGradeHorariaRetornoV1();
+        ConsultarMinhaGradeHorariaRetornoV1 ConsultarGradeHorariaRetorno = new ConsultarMinhaGradeHorariaRetornoV1();
 
-        retorno.setAulas(aulas);
+        ConsultarGradeHorariaRetorno.setAulas(aulas);
 
-        return retorno;
+        return ConsultarGradeHorariaRetorno;
     }
 }

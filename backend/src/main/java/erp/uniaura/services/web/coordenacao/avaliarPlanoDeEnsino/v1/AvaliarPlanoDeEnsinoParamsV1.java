@@ -14,7 +14,7 @@ import lombok.Setter;
 @Setter
 public class AvaliarPlanoDeEnsinoParamsV1 {
 
-    @Schema(description = "Identificador público do plano a avaliar")
+    @Schema(description = "Identificador público do plano a avaliarEntregaAtividade")
     @NotNull(message = "O uid do plano é obrigatório.")
     private Long uid;
 

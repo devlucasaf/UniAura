@@ -8,6 +8,7 @@ import erp.uniaura.persistence.entities.Exemplar;
 import erp.uniaura.persistence.entities.StatusExemplar;
 import erp.uniaura.services.common.biblioteca.BuscarLivroComponent;
 import erp.uniaura.services.common.biblioteca.GerarCodigoDeBarrasComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CadastrarExemplarServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarLivroComponent buscarLivroComponent;
     private final GerarCodigoDeBarrasComponent gerarCodigoDeBarrasComponent;
 
@@ -34,6 +36,8 @@ public class CadastrarExemplarServiceV1 extends BaseService {
             exemplar.setCodigoBarras(gerarCodigoDeBarrasComponent.gerar());
         } else {
             String codigo = params.getCodigoBarras().trim();
+            obterLockExclusivoComponent.obter("uniaura:exemplar:codigo-de-barras:" + codigo);
+
 
             Long emUso = em()
                     .createQuery("select count(e) from Exemplar e where e.codigoBarras = :codigo", Long.class)

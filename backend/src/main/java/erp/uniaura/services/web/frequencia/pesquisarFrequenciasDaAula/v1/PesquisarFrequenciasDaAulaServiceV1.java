@@ -6,6 +6,9 @@ import cloudsupport.services.BaseService;
 import erp.uniaura.persistence.entities.Aula;
 import erp.uniaura.persistence.entities.Frequencia;
 import erp.uniaura.services.common.frequencia.BuscarAulaComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,12 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarFrequenciasDaAulaServiceV1 extends BaseService {
 
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarAulaComponent buscarAulaComponent;
 
     // --- PESQUISA AS FREQUÊNCIAS DE UMA AULA COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarFrequenciasDaAulaRetornoV1 pesquisar(PesquisarFrequenciasDaAulaParamsV1 params) {
+    public PesquisarFrequenciasDaAulaRetornoV1 pesquisar(Long usuarioUid, PesquisarFrequenciasDaAulaParamsV1 params) {
         Aula aula = buscarAulaComponent.buscarPorUid(params.getAulaUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoATurmaComponent.validarDisciplinaDaTurma(autenticado, aula.getTurmaDisciplina());
 
         PageableQuery.Result<PesquisarFrequenciasDaAulaFrequenciaRetornoV1> resultado =
                 PageableQuery.<Frequencia, PesquisarFrequenciasDaAulaFrequenciaRetornoV1>builder()

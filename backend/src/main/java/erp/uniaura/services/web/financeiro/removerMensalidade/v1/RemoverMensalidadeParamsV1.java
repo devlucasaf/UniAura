@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverMensalidadeParamsV1 {
 
-    @Schema(description = "Identificador público da mensalidade a remover")
+    @Schema(description = "Identificador público da mensalidade a removerAluno")
     @NotNull(message = "O uid da mensalidade é obrigatório.")
     private Long uid;
 }

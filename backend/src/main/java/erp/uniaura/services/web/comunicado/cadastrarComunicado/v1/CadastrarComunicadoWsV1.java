@@ -27,7 +27,7 @@ public class CadastrarComunicadoWsV1 extends BaseWs {
     @Operation(summary = "Cadastra um comunicado",
             description = "Cria o comunicado em nome do usuário do token e devolve o uid gerado. "
                     + "Quando o público-alvo é TURMA, 'turmaUid' é obrigatório. Erro 422 se a turma não existir.")
-    public Uid cadastrar(@LoggedInUserId String usuarioId, @Valid @RequestBody CadastrarComunicadoParamsV1 params) {
-        return cadastrarComunicadoServiceV1.cadastrar(Long.valueOf(usuarioId), params);
+    public Uid cadastrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CadastrarComunicadoParamsV1 params) {
+        return cadastrarComunicadoServiceV1.cadastrar(Long.valueOf(usuarioUid), params);
     }
 }

@@ -2,15 +2,10 @@ package erp.uniaura.services.common.biblioteca;
 
 import cloudsupport.services.BaseComponent;
 
-import erp.uniaura.infra.email.EmailService;
 import erp.uniaura.persistence.entities.Exemplar;
-import erp.uniaura.persistence.entities.Livro;
 import erp.uniaura.persistence.entities.Reserva;
 import erp.uniaura.persistence.entities.StatusExemplar;
 import erp.uniaura.persistence.entities.StatusReserva;
-import erp.uniaura.persistence.entities.TipoNotificacao;
-import erp.uniaura.persistence.entities.Usuario;
-import erp.uniaura.services.common.notificacao.CriarNotificacaoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,11 +19,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ExpirarReservasNaoRetiradasComponent extends BaseComponent {
 
-    private static final int PRAZO_DE_RETIRADA_DA_RESERVA_EM_DIAS = 2;
-
     private final ReordenarFilaDeReservasComponent reordenarFilaDeReservasComponent;
-    private final EmailService emailService;
-    private final CriarNotificacaoComponent criarNotificacaoComponent;
+    private final DestinarExemplarNaFilaComponent destinarExemplarNaFilaComponent;
 
     // --- RESERVAS CUJO PRAZO DE RETIRADA PASSOU EXPIRAM, E O EXEMPLAR VAI PARA O PRÓXIMO DA FILA OU FICA DISPONÍVEL ---
     @Transactional
@@ -44,48 +36,23 @@ public class ExpirarReservasNaoRetiradasComponent extends BaseComponent {
             reserva.merge();
 
             reordenarFilaDeReservasComponent.reordenar(reserva.getLivro());
-            transferirOuLiberarExemplar(reserva.getLivro());
+            liberarExemplarDaReservaExpirada(reserva);
         }
 
         return expiradas.size();
     }
 
-    // --- PASSA O EXEMPLAR RESERVADO PARA O PRÓXIMO DA FILA OU, SEM FILA, O LIBERA ---
-    private void transferirOuLiberarExemplar(Livro livro) {
+    // --- O EXEMPLAR QUE ESTAVA RESERVADO PARA QUEM NÃO RETIROU VAI PARA O PRÓXIMO DA FILA QUE AINDA NÃO TEM EXEMPLAR, OU FICA DISPONÍVEL ---
+    private void liberarExemplarDaReservaExpirada(Reserva reserva) {
         List<Exemplar> reservados = em()
                 .createQuery("select e from Exemplar e where e.livro = :livro and e.status = :status", Exemplar.class)
-                .setParameter("livro", livro)
+                .setParameter("livro", reserva.getLivro())
                 .setParameter("status", StatusExemplar.RESERVADO)
                 .setMaxResults(1)
                 .getResultList();
 
-        if (reservados.isEmpty()) {
-            return;
-        }
-
-        List<Reserva> proximaDaFila = em()
-                .createQuery("select r from Reserva r where r.livro = :livro and r.status = :status order by r.posicaoFila", Reserva.class)
-                .setParameter("livro", livro)
-                .setParameter("status", StatusReserva.AGUARDANDO)
-                .setMaxResults(1)
-                .getResultList();
-
-        if (proximaDaFila.isEmpty()) {
-            Exemplar exemplar = reservados.get(0);
-
-            exemplar.setStatus(StatusExemplar.DISPONIVEL);
-            exemplar.merge();
-        } else {
-            Reserva proxima = proximaDaFila.get(0);
-
-            proxima.setPrazoRetirada(LocalDateTime.now().plusDays(PRAZO_DE_RETIRADA_DA_RESERVA_EM_DIAS));
-            proxima.merge();
-
-            Usuario usuario = proxima.getUsuario();
-
-            emailService.notificarReservaDisponivel(usuario.getEmail(), usuario.getNome(), livro.getTitulo(), proxima.getPrazoRetirada());
-            criarNotificacaoComponent.criar(usuario, TipoNotificacao.BIBLIOTECA, "Livro reservado disponível",
-                    "O livro \"" + livro.getTitulo() + "\" está disponível para retirada.", "/portal-do-aluno/biblioteca/minhas-reservas");
+        if (!reservados.isEmpty()) {
+            destinarExemplarNaFilaComponent.destinar(reservados.get(0), LocalDateTime.now());
         }
     }
 }

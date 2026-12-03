@@ -7,6 +7,7 @@ import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
 import erp.uniaura.services.common.auditoria.RegistrarAuditoriaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.usuario.DesativarUsuarioComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,15 +18,16 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class RemoverAlunoServiceV1 extends BaseService {
 
+    private final DesativarUsuarioComponent desativarUsuarioComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final RegistrarAuditoriaComponent registrarAuditoriaComponent;
 
     // --- A EXCLUSÃO FICA NA TRILHA DE AUDITORIA COM O NOME DO ALUNO REMOVIDO ---
     @Transactional
-    public void remover(Long usuarioId, RemoverAlunoParamsV1 params) {
+    public void removerAluno(Long usuarioUid, RemoverAlunoParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         Long id = aluno.getId();
         String nome = null;
@@ -34,7 +36,11 @@ public class RemoverAlunoServiceV1 extends BaseService {
             nome = aluno.getUsuario().getNome();
         }
 
+        Usuario usuarioDoAluno = aluno.getUsuario();
+
         aluno.remove();
+
+        desativarUsuarioComponent.desativar(usuarioDoAluno);
 
         registrarAuditoriaComponent.registrar(autenticado, "EXCLUSAO", "Aluno", id, "Aluno removido: " + nome);
     }

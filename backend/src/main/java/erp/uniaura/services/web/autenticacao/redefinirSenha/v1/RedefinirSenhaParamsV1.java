@@ -19,9 +19,9 @@ public class RedefinirSenhaParamsV1 {
     @Email(message = "E-mail inválido.")
     private String email;
 
-    @Schema(description = "Código de 6 números recebido na solicitação")
+    @Schema(description = "Código de 8 letras e números recebido por e-mail")
     @NotBlank(message = "O código é obrigatório.")
-    @Pattern(regexp = "\\d{6}", message = "O código deve ter 6 números.")
+    @Pattern(regexp = "[A-Za-z0-9]{8}", message = "O código deve ter 8 letras ou números.")
     private String codigo;
 
     @Schema(description = "Nova senha, de 6 a 100 caracteres")

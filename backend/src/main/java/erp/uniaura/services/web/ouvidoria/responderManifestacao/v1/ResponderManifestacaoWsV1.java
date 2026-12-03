@@ -26,7 +26,7 @@ public class ResponderManifestacaoWsV1 extends BaseWs {
     @Operation(summary = "Registra uma resposta e move a manifestação para um novo status",
             description = "Grava a resposta no histórico e muda o status; quem responde passa a ser o responsável pela manifestação. "
                     + "Erro 422 se a manifestação não existir, se já estiver ENCERRADA ou ARQUIVADA, se o status novo for igual ao atual ou se a transição não for permitida.")
-    public void responder(@LoggedInUserId String usuarioId, @Valid @RequestBody ResponderManifestacaoParamsV1 params) {
-        responderManifestacaoServiceV1.responder(Long.valueOf(usuarioId), params);
+    public void responder(@LoggedInUserId String usuarioUid, @Valid @RequestBody ResponderManifestacaoParamsV1 params) {
+        responderManifestacaoServiceV1.responder(Long.valueOf(usuarioUid), params);
     }
 }

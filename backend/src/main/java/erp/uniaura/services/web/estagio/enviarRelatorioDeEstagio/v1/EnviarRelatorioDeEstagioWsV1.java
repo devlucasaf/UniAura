@@ -30,9 +30,9 @@ public class EnviarRelatorioDeEstagioWsV1 extends BaseWs {
             description = "Os dados vão na parte 'dados' (JSON) e o comprovante, opcional, na parte 'comprovante'. Cria o relatório PENDENTE e devolve o uid gerado. "
                     + "O aluno envia para o próprio estágio; a equipe acadêmica envia para qualquer um. "
                     + "Erro 422 se o estágio não existir, não estiver EM_ANDAMENTO, se o usuário for aluno de outro estágio ou se já houver relatório do mesmo período.")
-    public Uid enviar(@LoggedInUserId String usuarioId,
+    public Uid enviar(@LoggedInUserId String usuarioUid,
                       @Valid @RequestPart("dados") EnviarRelatorioDeEstagioParamsV1 params,
                       @RequestPart(value = "comprovante", required = false) MultipartFile comprovante) {
-        return enviarRelatorioDeEstagioServiceV1.enviar(Long.valueOf(usuarioId), params, comprovante);
+        return enviarRelatorioDeEstagioServiceV1.enviar(Long.valueOf(usuarioUid), params, comprovante);
     }
 }

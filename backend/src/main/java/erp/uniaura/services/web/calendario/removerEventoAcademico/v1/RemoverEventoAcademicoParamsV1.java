@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverEventoAcademicoParamsV1 {
 
-    @Schema(description = "Identificador público do evento a remover")
+    @Schema(description = "Identificador público do evento a removerAluno")
     @NotNull(message = "O uid do evento é obrigatório.")
     private Long uid;
 }

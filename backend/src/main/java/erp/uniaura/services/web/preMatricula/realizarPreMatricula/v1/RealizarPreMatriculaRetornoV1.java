@@ -9,12 +9,9 @@ import lombok.Setter;
 @Setter
 public class RealizarPreMatriculaRetornoV1 {
 
-    @Schema(description = "Identificador público do aluno criado")
-    private Long   alunoUid;
-    private String nome;
-    private String email;
+    @Schema(description = "Mensagem neutra: é a mesma exista ou não um cadastro com o e-mail ou o CPF informados")
+    private String mensagem;
 
-    @Schema(description = "Registro acadêmico (RA) gerado, de 8 números")
-    private String matriculaRA;
-    private String curso;
+    @Schema(description = "Horas de validade do link de confirmação enviado ao e-mail pessoal")
+    private Integer validadeHoras;
 }

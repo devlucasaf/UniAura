@@ -249,7 +249,7 @@ export default function AtividadesComplementares() {
                             <h2 id="tituloRegistradas" className="ua-complementares__titulo">Atividades registradas</h2>
 
                             {atividades.length === 0 && (
-                                <p className="muted">Nenhuma atividade registrada ainda. Use o botão "Registrar atividade" para começar.</p>
+                                <p className="muted">Nenhuma atividade registrada ainda. Use o botão &quot;Registrar atividade&quot; para começar.</p>
                             )}
 
                             <ul className="ua-complementares__lista">

@@ -10,9 +10,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class BuscarUsuarioComponent extends BaseComponent {
 
-    // --- PELO id SEQUENCIAL, QUE É O QUE O TOKEN TRAZ NA CLAIM user_id ---
-    public Usuario buscarPorId(Long id) {
-        return findById(Usuario.class, id)
+    // --- O USUÁRIO DO TOKEN: A CLAIM user_id TRAZ O uid ---
+    public Usuario buscarAutenticadoPorUid(Long uid) {
+        return findByUid(Usuario.class, uid)
                 .orElseThrow(() -> new BusinessException("Usuário autenticado não identificado."));
     }
 

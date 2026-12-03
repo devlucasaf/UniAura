@@ -28,9 +28,9 @@ public class DetalharMensalidadeServiceV1 extends BaseService {
 
     // --- DETALHA A MENSALIDADE E OS DADOS DO PAGAMENTO, SE HOUVER ---
     @Transactional(readOnly = true)
-    public DetalharMensalidadeRetornoV1 detalhar(Long usuarioId, DetalharMensalidadeParamsV1 params) {
+    public DetalharMensalidadeRetornoV1 detalhar(Long usuarioUid, DetalharMensalidadeParamsV1 params) {
         Mensalidade mensalidade = buscarMensalidadeComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAcessoAMensalidadeComponent.validar(mensalidade, autenticado);
 

@@ -3,6 +3,9 @@ package erp.uniaura.services.common.seguranca;
 import cloudsupport.services.BaseComponent;
 
 import erp.uniaura.persistence.entities.RegistroDeRequisicao;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
@@ -12,11 +15,16 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 @Component
+@RequiredArgsConstructor
 public class RegistrarRequisicaoComponent extends BaseComponent {
 
-    // --- TRANSAÇÃO PRÓPRIA ---
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
+
+    // --- A TENTATIVA FICA REGISTRADA MESMO QUE A FUNCIONALIDADE FALHE E DESFAÇA A SUA ---
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void registrar(String chave, int maximo, Duration janela) {
+    public void registrarTransacaoPropriaRequisicao(String chave, int maximo, Duration janela) {
+        obterLockExclusivoComponent.obter("uniaura:limite:" + chave);
+
         Long recentes = em()
                 .createQuery("select count(r) from RegistroDeRequisicao r where r.chave = :chave and r.criadoEm >= :desde", Long.class)
                 .setParameter("chave", chave)
@@ -27,9 +35,18 @@ public class RegistrarRequisicaoComponent extends BaseComponent {
             throw new ExcessoDeRequisicoesException();
         }
 
-        RegistroDeRequisicao registro = new RegistroDeRequisicao();
+        RegistroDeRequisicao registroDeRequisicao = new RegistroDeRequisicao();
 
-        registro.setChave(chave);
-        registro.persist();
+        registroDeRequisicao.setChave(chave);
+        registroDeRequisicao.persist();
+    }
+
+    // --- ZERA O CONTADOR DE UMA CHAVE, EM TRANSAÇÃO PRÓPRIA (EX.: LOGIN CERTO LIMPA AS TENTATIVAS ANTERIORES DAQUELE E-MAIL) ---
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void apagarTransacaoPropriaRegistros(String chave) {
+        em()
+                .createQuery("delete from RegistroDeRequisicao r where r.chave = :chave")
+                .setParameter("chave", chave)
+                .executeUpdate();
     }
 }

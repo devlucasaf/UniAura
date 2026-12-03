@@ -23,8 +23,8 @@ public class PesquisarMinhasMultasPendentesServiceV1 extends BaseService {
 
     // --- LISTA AS MULTAS PENDENTES DO USUÁRIO LOGADO ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasMultasPendentesRetornoV1 pesquisar(Long usuarioId) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public PesquisarMinhasMultasPendentesRetornoV1 pesquisar(Long usuarioUid) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         List<Multa> multas = em()
                 .createQuery("select m from Multa m where m.emprestimo.usuario = :usuario and m.status = :status order by m.geradaEm desc", Multa.class)

@@ -30,9 +30,9 @@ public class EnviarEntregaDeTccWsV1 extends BaseWs {
             description = "Os dados vão na parte 'dados' (JSON) e o arquivo na parte 'arquivo'. Cria a entrega PENDENTE e devolve o uid gerado. "
                     + "O aluno envia para o próprio TCC; professores, coordenação e admin enviam para qualquer um. "
                     + "Erro 422 se faltar o arquivo, se o TCC não existir ou não estiver EM_ANDAMENTO, ou se o usuário for aluno de outro TCC.")
-    public Uid enviar(@LoggedInUserId String usuarioId,
+    public Uid enviar(@LoggedInUserId String usuarioUid,
                       @Valid @RequestPart("dados") EnviarEntregaDeTccParamsV1 params,
                       @RequestPart("arquivo") MultipartFile arquivo) {
-        return enviarEntregaDeTccServiceV1.enviar(Long.valueOf(usuarioId), params, arquivo);
+        return enviarEntregaDeTccServiceV1.enviar(Long.valueOf(usuarioUid), params, arquivo);
     }
 }

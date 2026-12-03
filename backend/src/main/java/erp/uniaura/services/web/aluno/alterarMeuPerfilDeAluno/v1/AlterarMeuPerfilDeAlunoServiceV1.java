@@ -19,8 +19,8 @@ public class AlterarMeuPerfilDeAlunoServiceV1 extends BaseService {
 
     // --- E-MAIL INSTITUCIONAL, CPF, CURSO, TURNO E RA NÃO MUDAM POR AQUI ---
     @Transactional
-    public void alterar(Long usuarioId, AlterarMeuPerfilDeAlunoParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public void alterarDadosPerfilAluno(Long usuarioUid, AlterarMeuPerfilDeAlunoParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
         Usuario usuario = aluno.getUsuario();
 
         usuario.setNome(params.getNome().trim());

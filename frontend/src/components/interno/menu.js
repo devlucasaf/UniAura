@@ -83,11 +83,11 @@ export const GRUPOS_MENU = [
         ]
     },
     {
-        secao: "Sistemas",
+        secao: "Segurança",
         perfis: ["ADMIN"],
         itens: [
             {
-                rota: "/sistemas/permissoes",
+                rota: "/seguranca/permissoes",
                 label: "Permissões",
                 perfis: ["ADMIN"]
             }

@@ -11,6 +11,7 @@ import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,13 +24,18 @@ import java.time.LocalDate;
 @RequiredArgsConstructor
 public class MatricularAlunoServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarTurmaComponent buscarTurmaComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
     // --- MATRICULA O ALUNO NA TURMA APÓS VALIDAR PERÍODO E CAPACIDADE ---
     @Transactional
-    public Uid matricular(Long usuarioId, MatricularAlunoParamsV1 params) {
+    public Uid matricular(Long usuarioUid, MatricularAlunoParamsV1 params) {
+        // --- DOIS LOCKS, SEMPRE NA MESMA ORDEM (ALUNO, DEPOIS TURMA) PARA NÃO HAVER DEADLOCK: UM PROTEGE "UMA MATRÍCULA ATIVA POR PERÍODO", O OUTRO A LOTAÇÃO ---
+        obterLockExclusivoComponent.obter("uniaura:matricula:aluno:" + params.getAlunoUid());
+        obterLockExclusivoComponent.obter("uniaura:matricula:turma:" + params.getTurmaUid());
+
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
 
@@ -64,7 +70,7 @@ public class MatricularAlunoServiceV1 extends BaseService {
         matricula.setTurma(turma);
         matricula.setStatus(StatusMatricula.ATIVA);
         matricula.setObservacoes(params.getObservacoes());
-        matricula.setCriadaPor(buscarUsuarioComponent.buscarPorId(usuarioId));
+        matricula.setCriadaPor(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
 
         if (params.getDataMatricula() == null) {
             matricula.setDataMatricula(LocalDate.now());

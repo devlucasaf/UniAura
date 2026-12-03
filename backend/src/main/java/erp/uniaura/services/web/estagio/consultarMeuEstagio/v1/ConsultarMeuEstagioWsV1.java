@@ -22,7 +22,7 @@ public class ConsultarMeuEstagioWsV1 extends BaseWs {
     @HasAuthority("ROLE_ALUNO")
     @Operation(summary = "Consulta o estágio em andamento do aluno autenticado",
             description = "Devolve o estágio EM_ANDAMENTO do aluno logado. Erro 422 se o usuário não tiver cadastro de aluno ou não tiver estágio em andamento.")
-    public ConsultarMeuEstagioRetornoV1 consultar(@LoggedInUserId String usuarioId) {
-        return consultarMeuEstagioServiceV1.consultar(Long.valueOf(usuarioId));
+    public ConsultarMeuEstagioRetornoV1 consultar(@LoggedInUserId String usuarioUid) {
+        return consultarMeuEstagioServiceV1.consultar(Long.valueOf(usuarioUid));
     }
 }

@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverComunicadoParamsV1 {
 
-    @Schema(description = "Identificador público do comunicado a remover")
+    @Schema(description = "Identificador público do comunicado a removerAluno")
     @NotNull(message = "O uid do comunicado é obrigatório.")
     private Long uid;
 }

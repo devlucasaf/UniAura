@@ -22,7 +22,7 @@ public class ConsultarMeuDesempenhoWsV1 extends BaseWs {
     @HasAuthority("ROLE_PROFESSOR")
     @Operation(summary = "Consulta a média consolidada do professor autenticado",
             description = "Considera todas as turmas e disciplinas do professor autenticado. Erro 422 se o usuário não tiver vínculo de professor.")
-    public ConsultarMeuDesempenhoRetornoV1 consultar(@LoggedInUserId String usuarioId) {
-        return consultarMeuDesempenhoServiceV1.consultar(Long.valueOf(usuarioId));
+    public ConsultarMeuDesempenhoRetornoV1 consultar(@LoggedInUserId String usuarioUid) {
+        return consultarMeuDesempenhoServiceV1.consultar(Long.valueOf(usuarioUid));
     }
 }

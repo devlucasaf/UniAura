@@ -21,9 +21,9 @@ public class PesquisarMinhasTurmasDoSemestreWsV1 extends BaseWs {
     @GetMapping
     @HasAuthority("ROLE_ALUNO")
     @Operation(summary = "Pesquisa as disciplinas das turmas do aluno logado",
-            description = "Considera as turmas em que o aluno tem matrícula ativa. Cada item traz o uid usado para avaliar o docente e se a avaliação já foi feita. "
+            description = "Considera as turmas em que o aluno tem matrícula ativa. Cada item traz o uid usado para avaliarEntregaAtividade o docente e se a avaliação já foi feita. "
                     + "Lista vazia se o aluno ainda não está matriculado em nenhuma turma. Erro 422 se o usuário não tiver cadastro de aluno.")
-    public PesquisarMinhasTurmasDoSemestreRetornoV1 pesquisar(@LoggedInUserId String usuarioId) {
-        return pesquisarMinhasTurmasDoSemestreServiceV1.pesquisar(Long.valueOf(usuarioId));
+    public PesquisarMinhasTurmasDoSemestreRetornoV1 pesquisar(@LoggedInUserId String usuarioUid) {
+        return pesquisarMinhasTurmasDoSemestreServiceV1.pesquisarTurmasSemestre(Long.valueOf(usuarioUid));
     }
 }

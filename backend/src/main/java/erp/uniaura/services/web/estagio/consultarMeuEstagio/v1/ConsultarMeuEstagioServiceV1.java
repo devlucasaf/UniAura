@@ -23,8 +23,8 @@ public class ConsultarMeuEstagioServiceV1 extends BaseService {
 
     // --- RETORNA O ESTÁGIO EM ANDAMENTO DO ALUNO LOGADO ---
     @Transactional(readOnly = true)
-    public ConsultarMeuEstagioRetornoV1 consultar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public ConsultarMeuEstagioRetornoV1 consultar(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         List<Estagio> emAndamento = em()
                 .createQuery("select e from Estagio e where e.aluno = :aluno and e.status = :status", Estagio.class)

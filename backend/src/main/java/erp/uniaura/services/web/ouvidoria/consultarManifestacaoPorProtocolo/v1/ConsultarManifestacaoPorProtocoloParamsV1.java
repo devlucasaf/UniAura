@@ -12,7 +12,7 @@ import lombok.Setter;
 @Setter
 public class ConsultarManifestacaoPorProtocoloParamsV1 {
 
-    @Schema(description = "Número de protocolo recebido ao registrar a manifestação")
+    @Schema(description = "Número de protocolo recebido ao registrarRefreshTokenRecemEmitido a manifestação")
     @NotBlank(message = "O protocolo é obrigatório.")
     @Size(max = 30, message = "O protocolo deve ter no máximo 30 caracteres.")
     private String protocolo;

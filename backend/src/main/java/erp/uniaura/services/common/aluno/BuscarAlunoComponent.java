@@ -19,10 +19,10 @@ public class BuscarAlunoComponent extends BaseComponent {
     }
 
     // --- PELO USUÁRIO LOGADO, QUANDO O PRÓPRIO ALUNO FAZ A OPERAÇÃO ---
-    public Aluno buscarPorUsuarioId(Long usuarioId) {
+    public Aluno buscarPorUsuarioUid(Long usuarioUid) {
         List<Aluno> encontrados = em()
-                .createQuery("select a from Aluno a where a.usuario.id = :usuarioId", Aluno.class)
-                .setParameter("usuarioId", usuarioId)
+                .createQuery("select a from Aluno a where a.usuario.uid = :usuarioUid", Aluno.class)
+                .setParameter("usuarioUid", usuarioUid)
                 .getResultList();
 
         if (encontrados.isEmpty()) {

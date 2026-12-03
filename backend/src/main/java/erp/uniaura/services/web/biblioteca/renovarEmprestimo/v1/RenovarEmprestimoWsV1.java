@@ -26,7 +26,7 @@ public class RenovarEmprestimoWsV1 extends BaseWs {
     @Operation(summary = "Renova um empréstimo",
             description = "Estende o prazo de devolução. A equipe renova qualquer empréstimo; aluno e professor só renovam os próprios. "
                     + "Erro 422 se o empréstimo não existir, se for de outro usuário, se já estiver devolvido, se o limite de renovações foi atingido, se o usuário tiver multa pendente ou se houver reservas para o livro.")
-    public void renovar(@LoggedInUserId String usuarioId, @Valid @RequestBody RenovarEmprestimoParamsV1 params) {
-        renovarEmprestimoServiceV1.renovar(Long.valueOf(usuarioId), params);
+    public void renovar(@LoggedInUserId String usuarioUid, @Valid @RequestBody RenovarEmprestimoParamsV1 params) {
+        renovarEmprestimoServiceV1.renovar(Long.valueOf(usuarioUid), params);
     }
 }

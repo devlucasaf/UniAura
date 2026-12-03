@@ -22,7 +22,7 @@ public class MarcarTodasAsNotificacoesComoLidasWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Marca todas as notificações do usuário logado como lidas",
             description = "Não tem parâmetros; vale para as notificações do usuário identificado pelo token.")
-    public void marcar(@LoggedInUserId String usuarioId) {
-        marcarTodasAsNotificacoesComoLidasServiceV1.marcar(Long.valueOf(usuarioId));
+    public void marcar(@LoggedInUserId String usuarioUid) {
+        marcarTodasAsNotificacoesComoLidasServiceV1.marcar(Long.valueOf(usuarioUid));
     }
 }

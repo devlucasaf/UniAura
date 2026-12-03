@@ -20,8 +20,8 @@ public class PesquisarMinhasReservasServiceV1 extends BaseService {
 
     // --- PESQUISA AS RESERVAS DO USUÁRIO LOGADO COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasReservasRetornoV1 pesquisar(Long usuarioId, PesquisarMinhasReservasParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public PesquisarMinhasReservasRetornoV1 pesquisar(Long usuarioUid, PesquisarMinhasReservasParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMinhasReservasReservaRetornoV1> resultado =
                 PageableQuery.<Reserva, PesquisarMinhasReservasReservaRetornoV1>builder()

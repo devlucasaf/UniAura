@@ -22,7 +22,7 @@ public class ConsultarUsuarioLogadoWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Consulta os dados do usuário autenticado",
             description = "Devolve nome, e-mail, documento, contato e perfil do usuário logado, sem a senha.")
-    public ConsultarUsuarioLogadoRetornoV1 consultar(@LoggedInUserId String usuarioId) {
-        return consultarUsuarioLogadoServiceV1.consultar(Long.valueOf(usuarioId));
+    public ConsultarUsuarioLogadoRetornoV1 consultar(@LoggedInUserId String usuarioUid) {
+        return consultarUsuarioLogadoServiceV1.consultar(Long.valueOf(usuarioUid));
     }
 }

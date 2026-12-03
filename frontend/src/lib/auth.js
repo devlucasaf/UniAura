@@ -1,4 +1,5 @@
 import { autenticarUsuario } from "@/app/remotes/uniaura/autenticacao/autenticarUsuarioRemote";
+import { apagarSessaoDoNavegador } from "@/lib/sessao";
 
 const CHAVE_TOKEN = "token";
 const CHAVE_REFRESH = "refreshToken";
@@ -16,26 +17,17 @@ export const DASHBOARD_POR_PERFIL = {
     ADMIN: "/admin/dashboard"
 };
 
-// --- ROTA DA TELA DE LOGIN DE CADA PERFIL ---
-export const LOGIN_POR_PERFIL = {
-    ALUNO: "/portal-do-aluno/login",
-    PROFESSOR: "/professor/login",
-    COORDENADOR: "/coordenacao/login",
-    SECRETARIA: "/secretaria/login",
-    BIBLIOTECARIO: "/biblioteca/login",
-    FINANCEIRO: "/financeiro/login",
-    RESPONSAVEL: "/responsavel/login",
-    ADMIN: "/admin/login"
-};
+// --- TELA DE LOGIN ÚNICA DO SISTEMA; O PERFIL CADASTRADO DEFINE PARA ONDE O USUÁRIO VAI DEPOIS DE ENTRAR ---
+export const ROTA_DE_LOGIN = "/seguranca/login";
 
-// --- RESOLVE A ROTA DA TELA DE LOGIN DE UM PERFIL ---
-export function loginDoPerfil(perfil) {
-    return LOGIN_POR_PERFIL[perfil] || "/login";
+// --- ROTA DA TELA DE LOGIN (A MESMA PARA TODOS OS PERFIS) ---
+export function loginDoPerfil() {
+    return ROTA_DE_LOGIN;
 }
 
 // --- RESOLVE A ROTA DO DASHBOARD DE UM PERFIL ---
 export function dashboardDoPerfil(perfil) {
-    return DASHBOARD_POR_PERFIL[perfil] || "/login";
+    return DASHBOARD_POR_PERFIL[perfil] || ROTA_DE_LOGIN;
 }
 
 // --- AUTENTICA NO BACKEND E GRAVA A SESSÃO ---
@@ -60,15 +52,12 @@ export function gravarSessao({ token, refreshToken, usuario }) {
 
     if (usuario) {
         localStorage.setItem(CHAVE_USUARIO, JSON.stringify(usuario));
-        if (usuario.uid) {
-            localStorage.setItem("usuarioId", usuario.uid);
-        }
     }
 }
 
 // --- ENCERRA A SESSÃO ---
 export function encerrarSessao() {
-    [CHAVE_TOKEN, CHAVE_REFRESH, CHAVE_USUARIO, "usuarioId"].forEach((chave) => localStorage.removeItem(chave));
+    apagarSessaoDoNavegador();
 }
 
 // --- RETORNA O ACCESS TOKEN ARMAZENADO ---

@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.frequencia.cadastrarAula.v1;
 
 import cloudsupport.services.BaseService;
+import cloudsupport.services.BusinessException;
 
 import erp.uniaura.persistence.entities.Aula;
 import erp.uniaura.persistence.entities.Frequencia;
@@ -13,6 +14,7 @@ import erp.uniaura.services.common.professor.BuscarProfessorComponent;
 import erp.uniaura.services.common.professor.VerificarProfessorDaDisciplinaComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaDisciplinaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.persistence.entities.TipoUsuario;
 
 import lombok.RequiredArgsConstructor;
 
@@ -32,14 +34,19 @@ public class CadastrarAulaServiceV1 extends BaseService {
 
     // --- CADASTRA A AULA E CRIA A FREQUÊNCIA DE TODOS OS ALUNOS MATRICULADOS COMO PRESENTES ---
     @Transactional
-    public CadastrarAulaRetornoV1 cadastrar(Long usuarioId, CadastrarAulaParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public CadastrarAulaRetornoV1 cadastrar(Long usuarioUid, CadastrarAulaParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
         Professor responsavel = verificarProfessorDaDisciplinaComponent.validar(turmaDisciplina, autenticado);
 
         Professor professor = responsavel;
         if (params.getProfessorUid() != null) {
             professor = buscarProfessorComponent.buscarPorUid(params.getProfessorUid());
+
+            // --- O PROFESSOR SÓ REGISTRA AULA EM SEU PRÓPRIO NOME; SUBSTITUIR OUTRO PROFESSOR É COISA DA COORDENAÇÃO ---
+            if (autenticado.getRole() == TipoUsuario.PROFESSOR && !professor.getUid().equals(responsavel.getUid())) {
+                throw new BusinessException("O professor só pode registrar aulas em seu próprio nome.");
+            }
         }
 
         Aula aula = new Aula();

@@ -25,7 +25,7 @@ public class PesquisarMinhasReservasWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Pesquisa as reservas do usuário autenticado de forma paginada",
             description = "Lista só as reservas do usuário logado. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo).")
-    public PesquisarMinhasReservasRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMinhasReservasParamsV1 params) {
-        return pesquisarMinhasReservasServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMinhasReservasRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMinhasReservasParamsV1 params) {
+        return pesquisarMinhasReservasServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

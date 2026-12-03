@@ -6,6 +6,9 @@ import cloudsupport.services.BaseService;
 import erp.uniaura.persistence.entities.Aluno;
 import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.services.common.turma.BuscarTurmaComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,12 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarAlunosDaTurmaServiceV1 extends BaseService {
 
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaComponent buscarTurmaComponent;
 
     // --- PESQUISA OS ALUNOS DA TURMA COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarAlunosDaTurmaRetornoV1 pesquisar(PesquisarAlunosDaTurmaParamsV1 params) {
+    public PesquisarAlunosDaTurmaRetornoV1 pesquisar(Long usuarioUid, PesquisarAlunosDaTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoATurmaComponent.validarTurma(autenticado, turma);
 
         PageableQuery.Result<PesquisarAlunosDaTurmaAlunoRetornoV1> resultado =
                 PageableQuery.<Aluno, PesquisarAlunosDaTurmaAlunoRetornoV1>builder()

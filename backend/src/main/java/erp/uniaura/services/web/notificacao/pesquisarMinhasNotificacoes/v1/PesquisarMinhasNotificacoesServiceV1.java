@@ -13,7 +13,7 @@ public class PesquisarMinhasNotificacoesServiceV1 extends BaseService {
 
     // --- LISTA AS NOTIFICAÇÕES DO USUÁRIO LOGADO, DA MAIS RECENTE PARA A MAIS ANTIGA ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasNotificacoesRetornoV1 pesquisar(Long usuarioId, PesquisarMinhasNotificacoesParamsV1 params) {
+    public PesquisarMinhasNotificacoesRetornoV1 pesquisar(Long usuarioUid, PesquisarMinhasNotificacoesParamsV1 params) {
         PageableQuery.Result<PesquisarMinhasNotificacoesNotificacaoRetornoV1> resultado =
                 PageableQuery.<Notificacao, PesquisarMinhasNotificacoesNotificacaoRetornoV1>builder()
                         .clazz(Notificacao.class)
@@ -24,10 +24,10 @@ public class PesquisarMinhasNotificacoesServiceV1 extends BaseService {
                         .predicate((criteria, from) -> {
                             if (Boolean.TRUE.equals(params.getSomenteNaoLidas())) {
                                 criteria.where(
-                                        cb().equal(from.get("usuario").get("id"), usuarioId),
+                                        cb().equal(from.get("usuario").get("uid"), usuarioUid),
                                         cb().isNull(from.get("lidaEm")));
                             } else {
-                                criteria.where(cb().equal(from.get("usuario").get("id"), usuarioId));
+                                criteria.where(cb().equal(from.get("usuario").get("uid"), usuarioUid));
                             }
                         })
                         .converter(this::paraRetorno)
@@ -35,8 +35,8 @@ public class PesquisarMinhasNotificacoesServiceV1 extends BaseService {
                         .query();
 
         Long naoLidas = em()
-                .createQuery("select count(n) from Notificacao n where n.usuario.id = :usuarioId and n.lidaEm is null", Long.class)
-                .setParameter("usuarioId", usuarioId)
+                .createQuery("select count(n) from Notificacao n where n.usuario.uid = :usuarioUid and n.lidaEm is null", Long.class)
+                .setParameter("usuarioUid", usuarioUid)
                 .getSingleResult();
 
         PesquisarMinhasNotificacoesRetornoV1 retorno = new PesquisarMinhasNotificacoesRetornoV1();

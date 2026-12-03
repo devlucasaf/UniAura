@@ -26,7 +26,7 @@ public class LancarNotaDaBancaWsV1 extends BaseWs {
     @Operation(summary = "Lança a nota e o parecer de um membro da banca",
             description = "Grava a nota e o parecer do membro. O professor só lança a própria nota; coordenação e admin lançam a de qualquer membro. "
                     + "Erro 422 se o membro não existir ou se o professor tentar lançar a nota de outro membro.")
-    public void lancar(@LoggedInUserId String usuarioId, @Valid @RequestBody LancarNotaDaBancaParamsV1 params) {
-        lancarNotaDaBancaServiceV1.lancar(Long.valueOf(usuarioId), params);
+    public void lancar(@LoggedInUserId String usuarioUid, @Valid @RequestBody LancarNotaDaBancaParamsV1 params) {
+        lancarNotaDaBancaServiceV1.lancar(Long.valueOf(usuarioUid), params);
     }
 }

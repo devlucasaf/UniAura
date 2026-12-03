@@ -26,7 +26,7 @@ public class PesquisarMinhasAtividadesComplementaresWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa as atividades complementares do aluno logado de forma paginada",
             description = "Devolve só as atividades do aluno identificado pelo token, com filtro opcional por status. "
                     + "Erro 422 se o usuário não tiver cadastro de aluno.")
-    public PesquisarMinhasAtividadesComplementaresRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMinhasAtividadesComplementaresParamsV1 params) {
-        return pesquisarMinhasAtividadesComplementaresServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMinhasAtividadesComplementaresRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMinhasAtividadesComplementaresParamsV1 params) {
+        return pesquisarMinhasAtividadesComplementaresServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

@@ -31,9 +31,9 @@ public class DetalharPlanoDeEnsinoServiceV1 extends BaseService {
 
     // --- DETALHA O PLANO DE ENSINO, SEUS DADOS E O HISTÓRICO DE AVALIAÇÕES ---
     @Transactional(readOnly = true)
-    public DetalharPlanoDeEnsinoRetornoV1 detalhar(Long usuarioId, DetalharPlanoDeEnsinoParamsV1 params) {
+    public DetalharPlanoDeEnsinoRetornoV1 detalhar(Long usuarioUid, DetalharPlanoDeEnsinoParamsV1 params) {
         PlanoEnsino plano = buscarPlano(params);
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarPermissaoDeEdicaoDoPlanoComponent.validar(plano.getTurmaDisciplina(), autenticado);
 

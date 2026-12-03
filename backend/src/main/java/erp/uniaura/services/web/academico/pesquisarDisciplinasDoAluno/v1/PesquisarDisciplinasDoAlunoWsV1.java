@@ -24,7 +24,7 @@ public class PesquisarDisciplinasDoAlunoWsV1 extends BaseWs {
             description = "Devolve o curso do aluno (pelo cadastro), os semestres com suas disciplinas e o semestre em que o aluno está. "
                     + "O aluno é identificado pelo token; não há parâmetros. "
                     + "Erro 422 se o aluno não tem curso informado ou se o curso não está no catálogo.")
-    public PesquisarDisciplinasDoAlunoRetornoV1 pesquisar(@LoggedInUserId String usuarioId) {
-        return pesquisarDisciplinasDoAlunoServiceV1.pesquisar(Long.valueOf(usuarioId));
+    public PesquisarDisciplinasDoAlunoRetornoV1 pesquisar(@LoggedInUserId String usuarioUid) {
+        return pesquisarDisciplinasDoAlunoServiceV1.pesquisarDisciplinaAluno(Long.valueOf(usuarioUid));
     }
 }

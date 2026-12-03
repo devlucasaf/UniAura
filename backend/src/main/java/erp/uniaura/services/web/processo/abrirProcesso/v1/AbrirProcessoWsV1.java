@@ -26,7 +26,7 @@ public class AbrirProcessoWsV1 extends BaseWs {
     @Operation(summary = "Abre um novo processo em nome do aluno autenticado",
             description = "Cria o requerimento com status ABERTO, registra o primeiro passo da linha do tempo e devolve o uid e o protocolo. "
                     + "Erro 422 se o usuário não tiver cadastro de aluno ou se não for possível gerarProtocolo um protocolo único.")
-    public AbrirProcessoRetornoV1 abrir(@LoggedInUserId String usuarioId, @Valid @RequestBody AbrirProcessoParamsV1 params) {
-        return abrirProcessoServiceV1.abrir(Long.valueOf(usuarioId), params);
+    public AbrirProcessoRetornoV1 abrir(@LoggedInUserId String usuarioUid, @Valid @RequestBody AbrirProcessoParamsV1 params) {
+        return abrirProcessoServiceV1.abrir(Long.valueOf(usuarioUid), params);
     }
 }

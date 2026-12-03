@@ -5,6 +5,9 @@ import cloudsupport.services.BaseService;
 import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.persistence.entities.TurmaDisciplina;
 import erp.uniaura.services.common.turma.BuscarTurmaComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,12 +20,17 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PesquisarDisciplinasDaTurmaServiceV1 extends BaseService {
 
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaComponent buscarTurmaComponent;
 
     // --- LISTA AS DISCIPLINAS DA TURMA ORDENADAS POR DIA E HORÁRIO ---
     @Transactional(readOnly = true)
-    public PesquisarDisciplinasDaTurmaRetornoV1 pesquisar(PesquisarDisciplinasDaTurmaParamsV1 params) {
+    public PesquisarDisciplinasDaTurmaRetornoV1 pesquisar(Long usuarioUid, PesquisarDisciplinasDaTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoATurmaComponent.validarTurma(autenticado, turma);
 
         List<TurmaDisciplina> vinculos = em()
                 .createQuery("select v from TurmaDisciplina v where v.turma = :turma order by v.diaSemana, v.horarioInicio", TurmaDisciplina.class)

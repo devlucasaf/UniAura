@@ -25,8 +25,8 @@ public class PesquisarMinhasMensalidadesServiceV1 extends BaseService {
 
     // --- PESQUISA AS MENSALIDADES DO ALUNO LOGADO COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasMensalidadesRetornoV1 pesquisar(Long usuarioId, PesquisarMinhasMensalidadesParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public PesquisarMinhasMensalidadesRetornoV1 pesquisar(Long usuarioUid, PesquisarMinhasMensalidadesParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMinhasMensalidadesMensalidadeRetornoV1> resultado =
                 PageableQuery.<Mensalidade, PesquisarMinhasMensalidadesMensalidadeRetornoV1>builder()

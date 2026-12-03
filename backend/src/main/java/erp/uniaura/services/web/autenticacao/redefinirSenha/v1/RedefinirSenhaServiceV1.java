@@ -3,65 +3,110 @@ package erp.uniaura.services.web.autenticacao.redefinirSenha.v1;
 import cloudsupport.services.BaseService;
 import cloudsupport.services.BusinessException;
 
+import erp.uniaura.persistence.entities.PedidoRecuperacaoSenha;
 import erp.uniaura.persistence.entities.Usuario;
-import erp.uniaura.services.common.autenticacao.GuardarPedidosDeRecuperacaoComponent;
-import erp.uniaura.services.common.autenticacao.PedidoDeRecuperacaoDeSenha;
+import erp.uniaura.services.common.autenticacao.InvalidarPedidosDeRecuperacaoComponent;
+import erp.uniaura.services.common.autenticacao.RevogarRefreshTokensDoUsuarioComponent;
+import erp.uniaura.services.common.seguranca.LimitarRequisicoesComponent;
 import erp.uniaura.services.common.usuario.ConsultarUsuarioComponent;
+import erp.uniaura.services.common.concorrencia.ExecutarEmTransacaoComponent;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.time.LocalDateTime;
+import java.time.Duration;
+import java.time.OffsetDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class RedefinirSenhaServiceV1 extends BaseService {
 
+    private final ExecutarEmTransacaoComponent executarEmTransacaoComponent;
     private static final int MAX_ERROS_DO_CODIGO = 5;
 
+    // --- UMA ÚNICA MENSAGEM PARA PEDIDO INEXISTENTE, EXPIRADO, JÁ USADO, CÓDIGO ERRADO OU USUÁRIO INATIVO ---
+    static final String MENSAGEM_CODIGO_INVALIDO = "Código inválido ou expirado. Solicite um novo código.";
+
     private final ConsultarUsuarioComponent consultarUsuarioComponent;
-    private final GuardarPedidosDeRecuperacaoComponent guardarPedidosDeRecuperacaoComponent;
+    private final InvalidarPedidosDeRecuperacaoComponent invalidarPedidosDeRecuperacaoComponent;
+    private final RevogarRefreshTokensDoUsuarioComponent revogarRefreshTokensDoUsuarioComponent;
+    private final LimitarRequisicoesComponent limitarRequisicoesComponent;
     private final PasswordEncoder passwordEncoder;
 
-    // --- O CÓDIGO CORRETO E DENTRO DO PRAZO AUTORIZA A NOVA SENHA ---
-    @Transactional
+    // --- A CONTAGEM DE ERROS PRECISA SER GRAVADA MESMO QUANDO A RESPOSTA É UM ERRO (SENÃO O LIMITE NUNCA SERIA ATINGIDO): POR ISSO A TRANSAÇÃO CONFIRMA MESMO QUANDO O NEGÓCIO RECUSA ---
     public void redefinir(RedefinirSenhaParamsV1 params) {
         String email = params.getEmail().trim().toLowerCase();
+        String codigo = params.getCodigo().trim().toUpperCase();
 
-        PedidoDeRecuperacaoDeSenha pedido = guardarPedidosDeRecuperacaoComponent.buscar(email).orElse(null);
+        limitarRequisicoesComponent.limitarPorIp("redefinirSenha", 20, Duration.ofHours(1));
 
-        if (pedido == null || LocalDateTime.now().isAfter(pedido.expiraEm())) {
-            guardarPedidosDeRecuperacaoComponent.remover(email);
+        executarEmTransacaoComponent.executarConfirmandoMesmoQuandoNegocioRecusaSemRetorno(() -> redefinirEmTransacao(params, email, codigo));
+    }
 
-            throw new BusinessException("Código inválido ou expirado. Solicite um novo código.");
+    // --- O TRABALHO EM SI, NUMA TRANSAÇÃO ABERTA SÓ DEPOIS DO LIMITE: O LIMITE USA TRANSAÇÃO PRÓPRIA (OUTRA CONEXÃO), E SE ESTE MÉTODO JÁ
+    // ESTIVESSE DENTRO DE UMA TRANSAÇÃO, MUITAS REQUISIÇÕES AO MESMO TEMPO ESGOTARIAM O POOL DE CONEXÕES (VER ExecutarEmTransacaoComponent) ---
+    private void redefinirEmTransacao(RedefinirSenhaParamsV1 params, String email, String codigo) {
+        Usuario usuario = consultarUsuarioComponent.porEmail(email).orElse(null);
+        PedidoRecuperacaoSenha pedido = null;
+
+        if (usuario != null) {
+            pedido = buscarPedidoPendente(usuario);
         }
 
-        if (!iguais(pedido.codigo(), params.getCodigo())) {
-            if (pedido.erros().incrementAndGet() >= MAX_ERROS_DO_CODIGO) {
-                guardarPedidosDeRecuperacaoComponent.remover(email);
+        if (pedido == null || OffsetDateTime.now().isAfter(pedido.getExpiraEm())) {
+            // --- O BCRYPT É LENTO; SEM ISTO, "SEM PEDIDO" RESPONDERIA MAIS RÁPIDO QUE "CÓDIGO ERRADO" ---
+            passwordEncoder.matches(codigo, passwordEncoder.encode(codigo));
 
-                throw new BusinessException("Muitas tentativas incorretas. Solicite um novo código.");
-            }
-
-            throw new BusinessException("Código incorreto.");
+            throw new BusinessException(MENSAGEM_CODIGO_INVALIDO);
         }
 
-        Usuario usuario = consultarUsuarioComponent.porEmail(email)
-                .orElseThrow(() -> new BusinessException("Não foi possível validar os dados informados."));
+        if (!passwordEncoder.matches(codigo, pedido.getCodigoHash())) {
+            registrarErro(pedido);
+
+            throw new BusinessException(MENSAGEM_CODIGO_INVALIDO);
+        }
+
+        if (!Boolean.TRUE.equals(usuario.getAtivo())) {
+            invalidarPedidosDeRecuperacaoComponent.invalidarPedidosPendentes(usuario);
+
+            throw new BusinessException(MENSAGEM_CODIGO_INVALIDO);
+        }
 
         usuario.setSenha(passwordEncoder.encode(params.getNovaSenha()));
         usuario.merge();
 
-        guardarPedidosDeRecuperacaoComponent.remover(email);
+        // --- QUEM PERDEU A SENHA PODE TER PERDIDO UMA SESSÃO ABERTA TAMBÉM: TODAS SÃO ENCERRADAS ---
+        revogarRefreshTokensDoUsuarioComponent.revogarTodosRefreshTokensUsuario(usuario);
+        invalidarPedidosDeRecuperacaoComponent.invalidarPedidosPendentes(usuario);
     }
 
-    // --- COMPARAÇÃO EM TEMPO CONSTANTE ---
-    private boolean iguais(String esperado, String informado) {
-        return MessageDigest.isEqual(esperado.getBytes(StandardCharsets.UTF_8), informado.getBytes(StandardCharsets.UTF_8));
+    // --- SÓ O PEDIDO MAIS RECENTE E AINDA NÃO CONSUMIDO VALE ---
+    private PedidoRecuperacaoSenha buscarPedidoPendente(Usuario usuario) {
+        List<PedidoRecuperacaoSenha> pendentes = em()
+                .createQuery("select p from PedidoRecuperacaoSenha p where p.usuario = :usuario and p.consumidoEm is null order by p.solicitadoEm desc",
+                        PedidoRecuperacaoSenha.class)
+                .setParameter("usuario", usuario)
+                .setMaxResults(1)
+                .getResultList();
+
+        if (pendentes.isEmpty()) {
+            return null;
+        }
+
+        return pendentes.get(0);
+    }
+
+    // --- CONTA O ERRO E, NO LIMITE, INVALIDA O PEDIDO: DAÍ EM DIANTE É PRECISO SOLICITAR UM CÓDIGO NOVO ---
+    private void registrarErro(PedidoRecuperacaoSenha pedido) {
+        pedido.setTentativas(pedido.getTentativas() + 1);
+
+        if (pedido.getTentativas() >= MAX_ERROS_DO_CODIGO) {
+            pedido.setConsumidoEm(OffsetDateTime.now());
+        }
+
+        pedido.merge();
     }
 }

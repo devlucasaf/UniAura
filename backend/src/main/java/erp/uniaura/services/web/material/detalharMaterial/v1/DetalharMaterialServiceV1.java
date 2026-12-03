@@ -4,6 +4,9 @@ import cloudsupport.services.BaseService;
 
 import erp.uniaura.persistence.entities.Material;
 import erp.uniaura.services.common.material.BuscarMaterialComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.turma.VerificarAcessoATurmaComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -14,12 +17,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DetalharMaterialServiceV1 extends BaseService {
 
+    private final VerificarAcessoATurmaComponent verificarAcessoATurmaComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarMaterialComponent buscarMaterialComponent;
 
     // --- DETALHA O MATERIAL PELO UID ---
     @Transactional(readOnly = true)
-    public DetalharMaterialRetornoV1 detalhar(DetalharMaterialParamsV1 params) {
+    public DetalharMaterialRetornoV1 detalhar(Long usuarioUid, DetalharMaterialParamsV1 params) {
         Material material = buscarMaterialComponent.buscarPorUid(params.getUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoATurmaComponent.validarDisciplinaDaTurma(autenticado, material.getTurmaDisciplina());
 
         DetalharMaterialRetornoV1 retorno = new DetalharMaterialRetornoV1();
 

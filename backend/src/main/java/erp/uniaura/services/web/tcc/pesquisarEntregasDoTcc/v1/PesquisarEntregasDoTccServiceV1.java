@@ -25,9 +25,9 @@ public class PesquisarEntregasDoTccServiceV1 extends BaseService {
 
     // --- PESQUISA AS ENTREGAS DO TCC COM PAGINAÇÃO APÓS VALIDAR O ACESSO ---
     @Transactional(readOnly = true)
-    public PesquisarEntregasDoTccRetornoV1 pesquisar(Long usuarioId, PesquisarEntregasDoTccParamsV1 params) {
+    public PesquisarEntregasDoTccRetornoV1 pesquisar(Long usuarioUid, PesquisarEntregasDoTccParamsV1 params) {
         Tcc tcc = buscarTccComponent.buscarPorUid(params.getTccUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAcessoAoTccComponent.validar(tcc, autenticado);
 

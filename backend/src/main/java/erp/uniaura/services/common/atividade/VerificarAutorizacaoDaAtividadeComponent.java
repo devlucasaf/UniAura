@@ -19,7 +19,7 @@ public class VerificarAutorizacaoDaAtividadeComponent extends BaseComponent {
         }
 
         if (!atividade.getProfessor().getUsuario().getId().equals(autenticado.getId())) {
-            throw new BusinessException("Apenas o professor responsável pode editar/avaliar esta atividade.");
+            throw new BusinessException("Apenas o professor responsável pode editar/avaliarEntregaAtividade esta atividade.");
         }
     }
 }

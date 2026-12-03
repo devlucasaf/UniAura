@@ -25,7 +25,7 @@ public class MarcarNotificacaoComoLidaWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Marca uma notificação do usuário logado como lida",
             description = "Erro 422 se a notificação não existir ou não for do usuário.")
-    public void marcar(@LoggedInUserId String usuarioId, @Valid @RequestBody MarcarNotificacaoComoLidaParamsV1 params) {
-        marcarNotificacaoComoLidaServiceV1.marcar(Long.valueOf(usuarioId), params);
+    public void marcar(@LoggedInUserId String usuarioUid, @Valid @RequestBody MarcarNotificacaoComoLidaParamsV1 params) {
+        marcarNotificacaoComoLidaServiceV1.marcar(Long.valueOf(usuarioUid), params);
     }
 }

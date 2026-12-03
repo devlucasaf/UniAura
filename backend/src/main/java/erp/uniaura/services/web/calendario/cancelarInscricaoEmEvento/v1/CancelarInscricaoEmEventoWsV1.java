@@ -25,7 +25,7 @@ public class CancelarInscricaoEmEventoWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Cancela a inscrição do usuário logado em um evento",
             description = "Erro 422 se o evento não existir ou se o usuário não estiver inscrito nele.")
-    public void cancelar(@LoggedInUserId String usuarioId, @Valid @RequestBody CancelarInscricaoEmEventoParamsV1 params) {
-        cancelarInscricaoEmEventoServiceV1.cancelar(Long.valueOf(usuarioId), params);
+    public void cancelar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CancelarInscricaoEmEventoParamsV1 params) {
+        cancelarInscricaoEmEventoServiceV1.cancelar(Long.valueOf(usuarioUid), params);
     }
 }

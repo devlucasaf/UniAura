@@ -23,8 +23,8 @@ public class RemoverAtividadeComplementarServiceV1 extends BaseService {
 
     // --- O ALUNO SÓ REMOVE ATIVIDADE PRÓPRIA E AINDA NÃO ANALISADA ---
     @Transactional
-    public void remover(Long usuarioId, RemoverAtividadeComplementarParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public void remover(Long usuarioUid, RemoverAtividadeComplementarParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
         AtividadeComplementar atividade = buscarAtividadeComplementarComponent.buscarPorUid(params.getUid());
 
         if (!atividade.getAluno().getId().equals(aluno.getId())) {
@@ -32,7 +32,7 @@ public class RemoverAtividadeComplementarServiceV1 extends BaseService {
         }
 
         if (atividade.getStatus() != StatusAtividadeComplementar.PENDENTE) {
-            throw new BusinessException("Só é possível remover atividades que ainda não foram analisadas.");
+            throw new BusinessException("Só é possível removerAluno atividades que ainda não foram analisadas.");
         }
 
         atividade.remove();

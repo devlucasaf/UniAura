@@ -9,7 +9,7 @@ import java.time.LocalDate;
 @Component
 public class CalcularSemestreAtualComponent extends BaseComponent {
 
-    // --- SEMESTRE EM CURSO CONTADO DESDE O INGRESSO; SEM DATA DE INGRESSO, É O PRIMEIRO ---
+    // --- SEMESTRE EM CURSO CONTADO DESDE O INGRESSO ---
     public int calcular(LocalDate ingresso) {
         if (ingresso == null) {
             return 1;

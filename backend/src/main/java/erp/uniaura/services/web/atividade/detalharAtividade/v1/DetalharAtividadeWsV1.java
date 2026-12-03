@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.atividade.detalharAtividade.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -24,7 +25,7 @@ public class DetalharAtividadeWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'"})
     @Operation(summary = "Detalha uma atividade",
             description = "Devolve os dados da atividade identificada pelo uid. Erro 422 se a atividade não existir.")
-    public DetalharAtividadeRetornoV1 detalhar(@Valid @ParameterObject DetalharAtividadeParamsV1 params) {
-        return detalharAtividadeServiceV1.detalhar(params);
+    public DetalharAtividadeRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharAtividadeParamsV1 params) {
+        return detalharAtividadeServiceV1.detalharAtividade(Long.valueOf(usuarioUid), params);
     }
 }

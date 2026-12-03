@@ -11,7 +11,7 @@ GO
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'erp_academic_user')
 BEGIN
     CREATE LOGIN erp_academic_user
-        WITH PASSWORD          = 'Erp@Academic#2025!',
+        WITH PASSWORD = '<DEFINA_A_SENHA_ANTES_DE_EXECUTAR>',
              CHECK_POLICY       = ON,
              DEFAULT_DATABASE   = UniAuraErpDB;
     PRINT 'Login erp_academic_user criado.';
@@ -33,9 +33,11 @@ ELSE
     PRINT 'Usuario erp_academic_user ja existe no banco. Nenhuma acao.';
 GO
 
--- --- CONCEDE PERMISSÃO TOTAL (db_owner) SOBRE O BANCO ---
-ALTER ROLE db_owner ADD MEMBER erp_academic_user;
-PRINT 'Permissao db_owner concedida a erp_academic_user.';
+-- --- CONCEDE SÓ O NECESSÁRIO: LER, GRAVAR E CRIAR/ALTERAR TABELAS (O LIQUIBASE USA ESTE USUÁRIO). NÃO É db_owner ---
+ALTER ROLE db_datareader ADD MEMBER erp_academic_user;
+ALTER ROLE db_datawriter ADD MEMBER erp_academic_user;
+ALTER ROLE db_ddladmin ADD MEMBER erp_academic_user;
+PRINT 'Permissoes de leitura, escrita e DDL concedidas a erp_academic_user (sem db_owner).';
 GO
 
 /* ------------------------------------------------------------

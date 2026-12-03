@@ -38,7 +38,7 @@ public class RegistrarAtaDaReuniaoServiceV1 extends BaseService {
         List<ParticipanteReuniao> participantes = buscarParticipantesDaReuniaoComponent.buscar(reuniao);
 
         if (participantes.isEmpty()) {
-            throw new BusinessException("Não é possível registrar a ata de uma reunião sem participantes convocados.");
+            throw new BusinessException("Não é possível registrarRefreshTokenRecemEmitido a ata de uma reunião sem participantes convocados.");
         }
 
         Map<Long, Boolean> presencas = new HashMap<>();

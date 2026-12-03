@@ -30,6 +30,6 @@ public class UsuarioAutenticadoProvider {
             return Optional.empty();
         }
 
-        return consultarUsuarioComponent.porId(Long.valueOf(id));
+        return consultarUsuarioComponent.porUid(Long.valueOf(id));
     }
 }

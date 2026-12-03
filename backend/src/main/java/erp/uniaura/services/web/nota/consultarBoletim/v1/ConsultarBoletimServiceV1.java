@@ -6,6 +6,9 @@ import erp.uniaura.persistence.entities.Aluno;
 import erp.uniaura.persistence.entities.Disciplina;
 import erp.uniaura.persistence.entities.Nota;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.aluno.VerificarAcessoAoAlunoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,12 +27,17 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ConsultarBoletimServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoAlunoComponent verificarAcessoAoAlunoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
 
     // --- CONSULTA O BOLETIM DO ALUNO AGRUPADO POR DISCIPLINA ---
     @Transactional(readOnly = true)
-    public ConsultarBoletimRetornoV1 consultar(ConsultarBoletimParamsV1 params) {
+    public ConsultarBoletimRetornoV1 consultar(Long usuarioUid, ConsultarBoletimParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoAoAlunoComponent.validar(autenticado, aluno);
 
         List<Nota> notas = em()
                 .createQuery("select n from Nota n where n.aluno = :aluno and n.turmaDisciplina.turma.periodoLetivo = :periodoLetivo", Nota.class)

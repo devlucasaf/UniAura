@@ -21,8 +21,8 @@ public class ConsultarMeuPerfilDeAlunoServiceV1 extends BaseService {
 
     // --- RETORNA O PERFIL COMPLETO DO ALUNO LOGADO ---
     @Transactional(readOnly = true)
-    public ConsultarMeuPerfilDeAlunoRetornoV1 consultar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public ConsultarMeuPerfilDeAlunoRetornoV1 consultar(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
         Usuario usuario = aluno.getUsuario();
 
         ConsultarMeuPerfilDeAlunoRetornoV1 retorno = new ConsultarMeuPerfilDeAlunoRetornoV1();

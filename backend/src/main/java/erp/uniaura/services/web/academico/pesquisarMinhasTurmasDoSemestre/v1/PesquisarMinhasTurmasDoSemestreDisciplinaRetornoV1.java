@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 public class PesquisarMinhasTurmasDoSemestreDisciplinaRetornoV1 {
 
-    @Schema(description = "Identificador público do vínculo entre turma e disciplina; é o valor pedido ao registrar a avaliação do docente")
+    @Schema(description = "Identificador público do vínculo entre turma e disciplina; é o valor pedido ao registrarRefreshTokenRecemEmitido a avaliação do docente")
     private Long        turmaDisciplinaUid;
     private String      disciplinaCodigo;
     private String      disciplinaNome;

@@ -35,11 +35,10 @@ public class ConsultarMeuHistoricoEscolarServiceV1 extends BaseService {
 
     // --- JUNTA, POR DISCIPLINA, AS NOTAS, A MÉDIA PONDERADA E A FREQUÊNCIA DO ALUNO LOGADO ---
     @Transactional(readOnly = true)
-    public ConsultarMeuHistoricoEscolarRetornoV1 consultar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public ConsultarMeuHistoricoEscolarRetornoV1 consultarHistoricoEscolar(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
         List<Nota> notas = listarNotasDoAlunoComponent.listar(aluno);
 
-        // --- PRIMEIRO AS DISCIPLINAS DAS TURMAS ATUAIS, DEPOIS AS QUE SÓ APARECEM NAS NOTAS ---
         Map<Long, TurmaDisciplina> disciplinas = new LinkedHashMap<>();
 
         for (TurmaDisciplina turmaDisciplina : listarTurmasDoAlunoComponent.listar(aluno)) {
@@ -75,8 +74,9 @@ public class ConsultarMeuHistoricoEscolarServiceV1 extends BaseService {
         return retorno;
     }
 
-    // --- MONTA O RESUMO DE UMA DISCIPLINA: NOTAS, MÉDIA E FREQUÊNCIA ---
-    private ConsultarMeuHistoricoEscolarDisciplinaRetornoV1 montarDisciplina(Aluno aluno, TurmaDisciplina turmaDisciplina, List<Nota> notasDaDisciplina) {
+    // --- MONTA O RESUMO DE UMA DISCIPLINA ---
+    private ConsultarMeuHistoricoEscolarDisciplinaRetornoV1 montarDisciplina(Aluno aluno, TurmaDisciplina turmaDisciplina,
+             List<Nota> notasDaDisciplina) {
         List<Frequencia> frequencias = em()
                 .createQuery("select f from Frequencia f where f.aluno = :aluno and f.aula.turmaDisciplina = :turmaDisciplina", Frequencia.class)
                 .setParameter("aluno", aluno)

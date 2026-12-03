@@ -26,7 +26,7 @@ public class AvaliarPlanoDeEnsinoWsV1 extends BaseWs {
     @Operation(summary = "Avalia um plano de ensino submetido",
             description = "Aprova, devolve para ajuste ou reprova o plano e registra o passo no histórico. "
                     + "Erro 422 se o plano não existir, se não estiver SUBMETIDO, se o desfecho for inválido ou se faltar o parecer ao devolver ou reprovar.")
-    public void avaliar(@LoggedInUserId String usuarioId, @Valid @RequestBody AvaliarPlanoDeEnsinoParamsV1 params) {
-        avaliarPlanoDeEnsinoServiceV1.avaliar(Long.valueOf(usuarioId), params);
+    public void avaliar(@LoggedInUserId String usuarioUid, @Valid @RequestBody AvaliarPlanoDeEnsinoParamsV1 params) {
+        avaliarPlanoDeEnsinoServiceV1.avaliar(Long.valueOf(usuarioUid), params);
     }
 }

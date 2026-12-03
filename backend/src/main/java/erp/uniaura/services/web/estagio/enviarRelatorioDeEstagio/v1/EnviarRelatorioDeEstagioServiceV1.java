@@ -33,9 +33,9 @@ public class EnviarRelatorioDeEstagioServiceV1 extends BaseService {
 
     // --- ENVIA O RELATÓRIO DE ESTÁGIO DO PERÍODO, VALIDANDO ACESSO E DUPLICIDADE ---
     @Transactional
-    public Uid enviar(Long usuarioId, EnviarRelatorioDeEstagioParamsV1 params, MultipartFile comprovante) {
+    public Uid enviar(Long usuarioUid, EnviarRelatorioDeEstagioParamsV1 params, MultipartFile comprovante) {
         Estagio estagio = buscarEstagioComponent.buscarPorUid(params.getEstagioUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAcessoAoEstagioComponent.validar(estagio, autenticado);
 

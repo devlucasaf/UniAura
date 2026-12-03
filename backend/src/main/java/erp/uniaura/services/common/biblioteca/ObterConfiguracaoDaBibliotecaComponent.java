@@ -18,7 +18,7 @@ public class ObterConfiguracaoDaBibliotecaComponent extends BaseComponent {
     // --- A ÚNICA LINHA DE CONFIGURAÇÃO, LIDA EM TODO EMPRÉSTIMO E RENOVAÇÃO ---
     @Transactional(readOnly = true)
     @Cacheable(CacheConfig.CACHE_CONFIGURACAO_BIBLIOTECA)
-    public ConfiguracaoBiblioteca obter() {
+    public ParametrosDaBiblioteca obter() {
         List<ConfiguracaoBiblioteca> configuracoes = em()
                 .createQuery("select c from ConfiguracaoBiblioteca c", ConfiguracaoBiblioteca.class)
                 .setMaxResults(1)
@@ -28,6 +28,9 @@ public class ObterConfiguracaoDaBibliotecaComponent extends BaseComponent {
             throw new BusinessException("Configuração da biblioteca não inicializada.");
         }
 
-        return configuracoes.get(0);
+        ConfiguracaoBiblioteca configuracao = configuracoes.get(0);
+
+        return new ParametrosDaBiblioteca(configuracao.getPrazoEmprestimoAluno(), configuracao.getPrazoEmprestimoProfessor(),
+                configuracao.getMaximosEmprestimosSimultaneos(), configuracao.getMaximasRenovacoes(), configuracao.getValorMultaDia());
     }
 }

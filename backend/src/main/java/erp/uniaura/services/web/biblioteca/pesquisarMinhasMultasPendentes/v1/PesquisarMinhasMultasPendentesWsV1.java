@@ -22,7 +22,7 @@ public class PesquisarMinhasMultasPendentesWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Pesquisa as multas pendentes do usuário autenticado",
             description = "Lista todas as multas ainda não pagas do usuário logado, da mais recente para a mais antiga.")
-    public PesquisarMinhasMultasPendentesRetornoV1 pesquisar(@LoggedInUserId String usuarioId) {
-        return pesquisarMinhasMultasPendentesServiceV1.pesquisar(Long.valueOf(usuarioId));
+    public PesquisarMinhasMultasPendentesRetornoV1 pesquisar(@LoggedInUserId String usuarioUid) {
+        return pesquisarMinhasMultasPendentesServiceV1.pesquisar(Long.valueOf(usuarioUid));
     }
 }

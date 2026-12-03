@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class RegistrarAuditoriaComponent extends BaseComponent {
 
-    // --- GRAVA UM EVENTO DE AUDITORIA; A AUDITORIA É BEST EFFORT E NUNCA DERRUBA A OPERAÇÃO ---
+    // --- GRAVA UM EVENTO DE AUDITORIA ---
     @Transactional
     public void registrar(Usuario usuario, String acao, String entidade, Object entidadeId, String detalhes) {
         try {

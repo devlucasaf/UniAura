@@ -22,7 +22,7 @@ public class ConsultarMeuTccWsV1 extends BaseWs {
     @HasAuthority("ROLE_ALUNO")
     @Operation(summary = "Consulta o TCC em andamento do aluno autenticado",
             description = "Devolve o TCC que ainda não foi aprovado, reprovado nem cancelado. Erro 422 se o usuário não tiver cadastro de aluno ou não tiver TCC em andamento.")
-    public ConsultarMeuTccRetornoV1 consultar(@LoggedInUserId String usuarioId) {
-        return consultarMeuTccServiceV1.consultar(Long.valueOf(usuarioId));
+    public ConsultarMeuTccRetornoV1 consultar(@LoggedInUserId String usuarioUid) {
+        return consultarMeuTccServiceV1.consultar(Long.valueOf(usuarioUid));
     }
 }

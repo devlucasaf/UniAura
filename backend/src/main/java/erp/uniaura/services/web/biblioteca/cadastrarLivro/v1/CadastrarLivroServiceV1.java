@@ -6,6 +6,7 @@ import cloudsupport.services.Uid;
 
 import erp.uniaura.infra.storage.StorageService;
 import erp.uniaura.persistence.entities.Livro;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,6 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class CadastrarLivroServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private static final String SUBDIRETORIO_CAPAS = "biblioteca/capas";
 
     private final StorageService storageService;
@@ -25,6 +27,8 @@ public class CadastrarLivroServiceV1 extends BaseService {
     @Transactional
     public Uid cadastrar(CadastrarLivroParamsV1 params, MultipartFile capa) {
         if (params.getIsbn() != null && !params.getIsbn().isBlank()) {
+            obterLockExclusivoComponent.obter("uniaura:livro:isbn:" + params.getIsbn().trim());
+
             Long comMesmoIsbn = em()
                     .createQuery("select count(l) from Livro l where l.isbn = :isbn", Long.class)
                     .setParameter("isbn", params.getIsbn())

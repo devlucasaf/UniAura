@@ -25,7 +25,7 @@ public class PesquisarMinhasNotificacoesWsV1 extends BaseWs {
     @IsAuthenticated
     @Operation(summary = "Pesquisa as notificações do usuário logado de forma paginada",
             description = "Devolve só as notificações do usuário identificado pelo token, da mais recente para a mais antiga, com a contagem de não lidas.")
-    public PesquisarMinhasNotificacoesRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMinhasNotificacoesParamsV1 params) {
-        return pesquisarMinhasNotificacoesServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMinhasNotificacoesRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMinhasNotificacoesParamsV1 params) {
+        return pesquisarMinhasNotificacoesServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

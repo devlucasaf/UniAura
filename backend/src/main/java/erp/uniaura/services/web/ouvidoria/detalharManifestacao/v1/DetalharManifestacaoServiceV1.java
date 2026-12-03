@@ -27,9 +27,9 @@ public class DetalharManifestacaoServiceV1 extends BaseService {
 
     // --- DETALHA A MANIFESTAÇÃO RESPEITANDO SIGILO E VISIBILIDADE DAS RESPOSTAS ---
     @Transactional(readOnly = true)
-    public DetalharManifestacaoRetornoV1 detalhar(Long usuarioId, DetalharManifestacaoParamsV1 params) {
+    public DetalharManifestacaoRetornoV1 detalhar(Long usuarioUid, DetalharManifestacaoParamsV1 params) {
         Manifestacao manifestacao = buscarManifestacao(params);
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         boolean equipeDaOuvidoria = autenticado.getRole() == TipoUsuario.ADMIN
                 || autenticado.getRole() == TipoUsuario.COORDENADOR
@@ -38,7 +38,7 @@ public class DetalharManifestacaoServiceV1 extends BaseService {
         boolean donoDaManifestacao = manifestacao.getAutor() != null && manifestacao.getAutor().getId().equals(autenticado.getId());
 
         if (!equipeDaOuvidoria && !donoDaManifestacao) {
-            throw new BusinessException("Você não tem permissão para consultar esta manifestação.");
+            throw new BusinessException("Você não tem permissão para consultarHistoricoEscolar esta manifestação.");
         }
 
         DetalharManifestacaoRetornoV1 retorno = new DetalharManifestacaoRetornoV1();

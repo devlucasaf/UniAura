@@ -26,7 +26,7 @@ public class DetalharEmprestimoWsV1 extends BaseWs {
     @Operation(summary = "Detalha um empréstimo",
             description = "Devolve os dados do empréstimo, os dias de atraso e o valor da multa, se houver. A equipe da biblioteca vê qualquer empréstimo; os demais usuários só os próprios. "
                     + "Erro 422 se o empréstimo não existir ou for de outro usuário.")
-    public DetalharEmprestimoRetornoV1 detalhar(@LoggedInUserId String usuarioId, @Valid @ParameterObject DetalharEmprestimoParamsV1 params) {
-        return detalharEmprestimoServiceV1.detalhar(Long.valueOf(usuarioId), params);
+    public DetalharEmprestimoRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharEmprestimoParamsV1 params) {
+        return detalharEmprestimoServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

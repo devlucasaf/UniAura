@@ -22,8 +22,8 @@ public class PesquisarMinhasAtividadesComplementaresServiceV1 extends BaseServic
 
     // --- LISTA SÓ AS ATIVIDADES DO ALUNO LOGADO, COM PAGINAÇÃO E FILTRO POR STATUS ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasAtividadesComplementaresRetornoV1 pesquisar(Long usuarioId, PesquisarMinhasAtividadesComplementaresParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public PesquisarMinhasAtividadesComplementaresRetornoV1 pesquisar(Long usuarioUid, PesquisarMinhasAtividadesComplementaresParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMinhasAtividadesComplementaresAtividadeRetornoV1> resultado =
                 PageableQuery.<AtividadeComplementar, PesquisarMinhasAtividadesComplementaresAtividadeRetornoV1>builder()

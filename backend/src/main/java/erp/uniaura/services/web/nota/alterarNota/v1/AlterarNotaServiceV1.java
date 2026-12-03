@@ -23,9 +23,9 @@ public class AlterarNotaServiceV1 extends BaseService {
 
     // --- ALTERA A NOTA APÓS VALIDAR A PERMISSÃO DE LANÇAMENTO ---
     @Transactional
-    public void alterar(Long usuarioId, AlterarNotaParamsV1 params) {
+    public void alterar(Long usuarioUid, AlterarNotaParamsV1 params) {
         Nota nota = buscarNotaComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarPermissaoDeLancamentoDeNotaComponent.validar(autenticado, nota.getTurmaDisciplina());
 

@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.tcc.pesquisarMembrosDaBanca.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -24,7 +25,7 @@ public class PesquisarMembrosDaBancaWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_PROFESSOR'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Pesquisa os membros da banca de um TCC de forma paginada",
             description = "Lista os professores da banca com as notas e pareceres já lançados, na ordem de convocação. A paginação usa 'de' e 'qtd'. Erro 422 se o TCC não existir.")
-    public PesquisarMembrosDaBancaRetornoV1 pesquisar(@Valid @ParameterObject PesquisarMembrosDaBancaParamsV1 params) {
-        return pesquisarMembrosDaBancaServiceV1.pesquisar(params);
+    public PesquisarMembrosDaBancaRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMembrosDaBancaParamsV1 params) {
+        return pesquisarMembrosDaBancaServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

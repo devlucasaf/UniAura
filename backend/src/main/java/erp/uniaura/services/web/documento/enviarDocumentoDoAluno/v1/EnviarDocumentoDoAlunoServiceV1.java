@@ -31,12 +31,12 @@ public class EnviarDocumentoDoAlunoServiceV1 extends BaseService {
 
     // --- ENVIA O DOCUMENTO DO ALUNO, GRAVANDO O ARQUIVO E A VERSÃO ---
     @Transactional
-    public Uid enviar(Long usuarioId, EnviarDocumentoDoAlunoParamsV1 params, MultipartFile arquivo) {
+    public Uid enviar(Long usuarioUid, EnviarDocumentoDoAlunoParamsV1 params, MultipartFile arquivo) {
         if (arquivo == null || arquivo.isEmpty()) {
             throw new BusinessException("É obrigatório enviar um arquivo.");
         }
 
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Aluno aluno = resolverAluno(autenticado, params);
 
         Long enviados = em()
@@ -61,7 +61,7 @@ public class EnviarDocumentoDoAlunoServiceV1 extends BaseService {
     // --- O ALUNO ENVIA PARA SI MESMO; A EQUIPE ENVIA PARA O ALUNO INFORMADO ---
     private Aluno resolverAluno(Usuario autenticado, EnviarDocumentoDoAlunoParamsV1 params) {
         if (autenticado.getRole() == TipoUsuario.ALUNO) {
-            return buscarAlunoComponent.buscarPorUsuarioId(autenticado.getId());
+            return buscarAlunoComponent.buscarPorUsuarioUid(autenticado.getUid());
         }
 
         if (params.getAlunoUid() == null) {

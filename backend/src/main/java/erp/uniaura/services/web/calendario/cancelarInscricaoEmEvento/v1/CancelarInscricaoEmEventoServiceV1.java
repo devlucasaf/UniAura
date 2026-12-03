@@ -22,13 +22,13 @@ public class CancelarInscricaoEmEventoServiceV1 extends BaseService {
 
     // --- REMOVE A INSCRIÇÃO DO USUÁRIO NO EVENTO ---
     @Transactional
-    public void cancelar(Long usuarioId, CancelarInscricaoEmEventoParamsV1 params) {
+    public void cancelar(Long usuarioUid, CancelarInscricaoEmEventoParamsV1 params) {
         EventoAcademico evento = buscarEventoAcademicoComponent.buscarPorUid(params.getEventoUid());
 
         List<InscricaoEvento> inscricoes = em()
-                .createQuery("select i from InscricaoEvento i where i.evento = :evento and i.usuario.id = :usuarioId", InscricaoEvento.class)
+                .createQuery("select i from InscricaoEvento i where i.evento = :evento and i.usuario.uid = :usuarioUid", InscricaoEvento.class)
                 .setParameter("evento", evento)
-                .setParameter("usuarioId", usuarioId)
+                .setParameter("usuarioUid", usuarioUid)
                 .getResultList();
 
         if (inscricoes.isEmpty()) {

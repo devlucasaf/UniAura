@@ -73,6 +73,8 @@ export default function RootLayout({ children }) {
     return (
         <html lang="pt-BR">
             <head>
+                {/* CONSTANTE DESTE ARQUIVO (SCRIPT_TEMA), SEM NENHUM DADO DE USUÁRIO NEM DA API */}
+                {/* eslint-disable-next-line react/no-danger */}
                 <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
             </head>
             <body>

@@ -1,7 +1,5 @@
 package erp.uniaura.services.web.financeiro.alterarMensalidade.v1;
 
-import erp.uniaura.persistence.entities.StatusMensalidade;
-
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import jakarta.validation.constraints.DecimalMin;
@@ -40,9 +38,6 @@ public class AlterarMensalidadeParamsV1 {
     @Schema(description = "Data de vencimento")
     @NotNull(message = "O vencimento é obrigatório.")
     private LocalDate vencimento;
-
-    @Schema(description = "Novo status; sem valor, mantém o atual")
-    private StatusMensalidade status;
 
     @Schema(description = "Descrição livre, de até 255 caracteres")
     @Size(max = 255, message = "A descrição deve ter no máximo 255 caracteres.")

@@ -12,11 +12,11 @@ public class MarcarTodasAsNotificacoesComoLidasServiceV1 extends BaseService {
 
     // --- MARCA COMO LIDAS, DE UMA VEZ, TODAS AS NOTIFICAÇÕES PENDENTES DO USUÁRIO ---
     @Transactional
-    public void marcar(Long usuarioId) {
+    public void marcar(Long usuarioUid) {
         em()
-                .createQuery("update Notificacao n set n.lidaEm = :agora where n.usuario.id = :usuarioId and n.lidaEm is null")
+                .createQuery("update Notificacao n set n.lidaEm = :agora where n.usuario.uid = :usuarioUid and n.lidaEm is null")
                 .setParameter("agora", LocalDateTime.now())
-                .setParameter("usuarioId", usuarioId)
+                .setParameter("usuarioUid", usuarioUid)
                 .executeUpdate();
     }
 }

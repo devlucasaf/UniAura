@@ -79,6 +79,8 @@ export default function CursoTemplate({ curso, extra }) {
 
                                 <div className="grad-janela-corpo">
                                     {curso.codigoLinhas.map((linha, indice) => (
+                                        // CONTEÚDO ESTÁTICO DO REPOSITÓRIO (src/data), NUNCA DA API NEM DO USUÁRIO
+                                        // eslint-disable-next-line react/no-danger
                                         <span key={indice} className="grad-janela-linha" dangerouslySetInnerHTML={{ __html: linha }} />
                                     ))}
                                 </div>
@@ -123,6 +125,8 @@ export default function CursoTemplate({ curso, extra }) {
                                             strokeWidth="1.8"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
+                                            // SVG ESTÁTICO DO REPOSITÓRIO (src/data/cursosCatalogo.js), NUNCA DA API NEM DO USUÁRIO
+                                            // eslint-disable-next-line react/no-danger
                                             dangerouslySetInnerHTML={{ __html: card.iconeSvg }}
                                         />
                                     </div>

@@ -29,9 +29,9 @@ public class TramitarProcessoServiceV1 extends BaseService {
 
     // --- TRAMITA O PROCESSO, VALIDANDO A TRANSIÇÃO E REGISTRANDO A MOVIMENTAÇÃO ---
     @Transactional
-    public void tramitar(Long usuarioId, TramitarProcessoParamsV1 params) {
+    public void tramitar(Long usuarioUid, TramitarProcessoParamsV1 params) {
         Processo processo = buscarProcessoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         StatusProcesso statusAnterior = processo.getStatus();
         validarTransicaoDoProcessoComponent.validar(statusAnterior, params.getStatus());
@@ -39,7 +39,7 @@ public class TramitarProcessoServiceV1 extends BaseService {
         boolean encerrando = params.getStatus() == StatusProcesso.DEFERIDO || params.getStatus() == StatusProcesso.INDEFERIDO;
 
         if (encerrando && (params.getComentario() == null || params.getComentario().isBlank())) {
-            throw new BusinessException("É obrigatório registrar o parecer ao deferir ou indeferir um processo.");
+            throw new BusinessException("É obrigatório registrarRefreshTokenRecemEmitido o parecer ao deferir ou indeferir um processo.");
         }
 
         processo.setStatus(params.getStatus());

@@ -26,7 +26,7 @@ public class MontarPdfDeCertificadoComponent extends BaseComponent {
     private static final float ALTURA_LINHA = 18f;
 
     // --- MONTA UM PDF SIMPLES DE UMA PÁGINA COM TÍTULO, CORPO E CÓDIGO DE VERIFICAÇÃO NO RODAPÉ ---
-    public byte[] montar(String titulo, List<String> linhasCorpo, String codigoVerificacao) {
+    public byte[] montarPdfCertificado(String titulo, List<String> linhasCorpo, String codigoVerificacao) {
         try (PDDocument documento = new PDDocument()) {
             PDPage pagina = new PDPage(PDRectangle.A4);
             documento.addPage(pagina);

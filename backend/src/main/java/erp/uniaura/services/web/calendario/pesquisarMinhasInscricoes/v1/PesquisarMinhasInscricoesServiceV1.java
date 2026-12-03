@@ -15,10 +15,10 @@ public class PesquisarMinhasInscricoesServiceV1 extends BaseService {
 
     // --- LISTA AS INSCRIÇÕES DO USUÁRIO LOGADO ---
     @Transactional(readOnly = true)
-    public PesquisarMinhasInscricoesRetornoV1 pesquisar(Long usuarioId) {
+    public PesquisarMinhasInscricoesRetornoV1 pesquisar(Long usuarioUid) {
         List<InscricaoEvento> inscricoes = em()
-                .createQuery("select i from InscricaoEvento i join fetch i.evento e where i.usuario.id = :usuarioId order by e.dataInicio", InscricaoEvento.class)
-                .setParameter("usuarioId", usuarioId)
+                .createQuery("select i from InscricaoEvento i join fetch i.evento e where i.usuario.uid = :usuarioUid order by e.dataInicio", InscricaoEvento.class)
+                .setParameter("usuarioUid", usuarioUid)
                 .getResultList();
 
         List<PesquisarMinhasInscricoesInscricaoRetornoV1> lista = new ArrayList<>();

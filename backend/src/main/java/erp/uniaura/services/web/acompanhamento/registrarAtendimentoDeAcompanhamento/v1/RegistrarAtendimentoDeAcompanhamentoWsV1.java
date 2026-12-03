@@ -27,7 +27,7 @@ public class RegistrarAtendimentoDeAcompanhamentoWsV1 extends BaseWs {
     @Operation(summary = "Registra um atendimento no acompanhamento",
             description = "Acrescenta ao histórico do acompanhamento um registro (atendimento, adaptação, contato com a família, encaminhamento ou ocorrência) e devolve o uid gerado; "
                     + "o autor é o usuário logado. Erro 422 se o acompanhamento não existir ou estiver encerrado.")
-    public Uid registrar(@LoggedInUserId String usuarioId, @Valid @RequestBody RegistrarAtendimentoDeAcompanhamentoParamsV1 params) {
-        return registrarAtendimentoDeAcompanhamentoServiceV1.registrar(Long.valueOf(usuarioId), params);
+    public Uid registrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody RegistrarAtendimentoDeAcompanhamentoParamsV1 params) {
+        return registrarAtendimentoDeAcompanhamentoServiceV1.registrarHistoricoAcompanhamentoAlunoEspecial(Long.valueOf(usuarioUid), params);
     }
 }

@@ -24,8 +24,8 @@ public class RegistrarAvaliacaoDocenteServiceV1 extends BaseService {
 
     // --- REGISTRA A AVALIAÇÃO DO DOCENTE APÓS VALIDAR MATRÍCULA E DUPLICIDADE ---
     @Transactional
-    public void registrar(Long usuarioId, RegistrarAvaliacaoDocenteParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public void registrar(Long usuarioUid, RegistrarAvaliacaoDocenteParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
 
         Long matriculasAtivas = em()
@@ -36,7 +36,7 @@ public class RegistrarAvaliacaoDocenteServiceV1 extends BaseService {
                 .getSingleResult();
 
         if (matriculasAtivas == 0) {
-            throw new BusinessException("Você só pode avaliar disciplinas de turmas em que está matriculado.");
+            throw new BusinessException("Você só pode avaliarEntregaAtividade disciplinas de turmas em que está matriculado.");
         }
 
         Long jaAvaliadas = em()

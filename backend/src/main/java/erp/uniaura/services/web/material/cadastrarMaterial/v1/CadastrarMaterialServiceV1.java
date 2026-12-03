@@ -29,8 +29,8 @@ public class CadastrarMaterialServiceV1 extends BaseService {
 
     // --- CADASTRA O MATERIAL DIDÁTICO COM ARQUIVO OU LINK ---
     @Transactional
-    public Uid cadastrar(Long usuarioId, CadastrarMaterialParamsV1 params, MultipartFile arquivo) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid cadastrar(Long usuarioUid, CadastrarMaterialParamsV1 params, MultipartFile arquivo) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
         Professor professor = verificarProfessorDaDisciplinaComponent.validar(turmaDisciplina, autenticado);
 

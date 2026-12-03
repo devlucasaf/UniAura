@@ -26,8 +26,8 @@ public class PesquisarEntregasDoTccWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa as entregas de um TCC de forma paginada",
             description = "O aluno só consulta as entregas do próprio TCC; professores, coordenação e admin consultam de qualquer um. "
                     + "A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o TCC não existir ou se o usuário for aluno de outro TCC.")
-    public PesquisarEntregasDoTccRetornoV1 pesquisar(@LoggedInUserId String usuarioId,
+    public PesquisarEntregasDoTccRetornoV1 pesquisar(@LoggedInUserId String usuarioUid,
                                                      @Valid @ParameterObject PesquisarEntregasDoTccParamsV1 params) {
-        return pesquisarEntregasDoTccServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+        return pesquisarEntregasDoTccServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

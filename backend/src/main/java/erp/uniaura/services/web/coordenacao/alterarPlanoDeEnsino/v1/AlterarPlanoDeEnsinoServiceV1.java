@@ -25,9 +25,9 @@ public class AlterarPlanoDeEnsinoServiceV1 extends BaseService {
 
     // --- ALTERA O PLANO DE ENSINO APÓS VALIDAR PERMISSÃO E SE AINDA É EDITÁVEL ---
     @Transactional
-    public void alterar(Long usuarioId, AlterarPlanoDeEnsinoParamsV1 params) {
+    public void alterar(Long usuarioUid, AlterarPlanoDeEnsinoParamsV1 params) {
         PlanoEnsino plano = buscarPlanoDeEnsinoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarPermissaoDeEdicaoDoPlanoComponent.validar(plano.getTurmaDisciplina(), autenticado);
         verificarPlanoEditavelComponent.validar(plano, "editado");

@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverDisciplinaParamsV1 {
 
-    @Schema(description = "Identificador público da disciplina a remover")
+    @Schema(description = "Identificador público da disciplina a removerAluno")
     @NotNull(message = "O uid da disciplina é obrigatório.")
     private Long uid;
 }

@@ -12,21 +12,25 @@ import org.springframework.stereotype.Component;
 @Component
 public class VerificarAcessoAoEstagioComponent extends BaseComponent {
 
-    // --- SÓ O ALUNO DONO DO ESTÁGIO OU A EQUIPE ACADÊMICA ACESSAM OS RELATÓRIOS ---
+    static final String MENSAGEM = "Estágio não encontrado.";
+
+    // --- ADMIN, COORDENAÇÃO E SECRETARIA; O PROFESSOR SÓ SE FOR O ORIENTADOR DO ESTÁGIO; O ALUNO SÓ O PRÓPRIO ---
     public void validar(Estagio estagio, Usuario autenticado) {
         TipoUsuario perfil = autenticado.getRole();
 
-        boolean equipe = perfil == TipoUsuario.ADMIN
-                || perfil == TipoUsuario.COORDENADOR
-                || perfil == TipoUsuario.SECRETARIA
-                || perfil == TipoUsuario.PROFESSOR;
-
-        if (equipe) {
+        if (perfil == TipoUsuario.ADMIN || perfil == TipoUsuario.COORDENADOR || perfil == TipoUsuario.SECRETARIA) {
             return;
         }
 
-        if (!estagio.getAluno().getUsuario().getId().equals(autenticado.getId())) {
-            throw new BusinessException("Você não pode acessar os relatórios do estágio de outro aluno.");
+        if (perfil == TipoUsuario.PROFESSOR && estagio.getProfessorOrientador() != null
+                && estagio.getProfessorOrientador().getUsuario().getUid().equals(autenticado.getUid())) {
+            return;
         }
+
+        if (perfil == TipoUsuario.ALUNO && estagio.getAluno().getUsuario().getUid().equals(autenticado.getUid())) {
+            return;
+        }
+
+        throw new BusinessException(MENSAGEM);
     }
 }

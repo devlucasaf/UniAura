@@ -28,9 +28,9 @@ public class RemoverAtividadeServiceV1 extends BaseService {
 
     // --- REMOVE A ATIVIDADE, SUAS ENTREGAS E OS ARQUIVOS ENVIADOS ---
     @Transactional
-    public void remover(Long usuarioId, RemoverAtividadeParamsV1 params) {
+    public void remover(Long usuarioUid, RemoverAtividadeParamsV1 params) {
         Atividade atividade = buscarAtividadeComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAutorizacaoDaAtividadeComponent.validarPodeEditar(atividade, autenticado);
 

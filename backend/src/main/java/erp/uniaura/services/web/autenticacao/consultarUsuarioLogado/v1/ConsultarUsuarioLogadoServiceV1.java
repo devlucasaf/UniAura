@@ -17,8 +17,8 @@ public class ConsultarUsuarioLogadoServiceV1 extends BaseService {
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
     @Transactional(readOnly = true)
-    public ConsultarUsuarioLogadoRetornoV1 consultar(Long usuarioId) {
-        Usuario usuario = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public ConsultarUsuarioLogadoRetornoV1 consultar(Long usuarioUid) {
+        Usuario usuario = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         ConsultarUsuarioLogadoRetornoV1 retorno = new ConsultarUsuarioLogadoRetornoV1();
 

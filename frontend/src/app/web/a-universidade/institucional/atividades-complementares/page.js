@@ -180,7 +180,7 @@ export default function AtividadesComplementaresInstitucionalPage() {
                     <Button 
                         label="Abrir o Portal do Aluno" 
                         size="large" 
-                        onClick={() => router.push("/portal-do-aluno/login")} 
+                        onClick={() => router.push("/seguranca/login")} 
                     />
                 </div>
             </section>

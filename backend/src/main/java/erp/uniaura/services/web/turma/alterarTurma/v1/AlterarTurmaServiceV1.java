@@ -7,6 +7,7 @@ import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.services.common.curso.BuscarCursoComponent;
 import erp.uniaura.services.common.professor.BuscarProfessorComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AlterarTurmaServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarTurmaComponent buscarTurmaComponent;
     private final BuscarCursoComponent buscarCursoComponent;
     private final BuscarProfessorComponent buscarProfessorComponent;
@@ -25,6 +27,9 @@ public class AlterarTurmaServiceV1 extends BaseService {
     @Transactional
     public void alterar(AlterarTurmaParamsV1 params) {
         Turma turma = buscarTurmaComponent.buscarPorUid(params.getUid());
+
+        // --- O LOCK É PELO CÓDIGO NOVO; A TURMA JÁ FOI LIDA, MAS SÓ O CÓDIGO (QUE ESTE LOCK PROTEGE) IMPORTA PARA A UNICIDADE ---
+        obterLockExclusivoComponent.obter("uniaura:turma:codigo:" + params.getCodigo().trim().toUpperCase());
 
         boolean codigoMudou = !turma.getCodigo().equalsIgnoreCase(params.getCodigo());
         if (codigoMudou && findByAttr(Turma.class, "codigo", params.getCodigo()).isPresent()) {

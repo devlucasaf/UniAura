@@ -24,9 +24,9 @@ public class RemoverComunicadoWsV1 extends BaseWs {
     @PostMapping
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Remove um comunicado",
-            description = "Remove o comunicado identificado pelo uid. Só o autor, a coordenação ou o admin podem remover. "
+            description = "Remove o comunicado identificado pelo uid. Só o autor, a coordenação ou o admin podem removerAluno. "
                     + "Erro 422 se o comunicado não existir ou se o usuário não puder removê-lo.")
-    public void remover(@LoggedInUserId String usuarioId, @Valid @RequestBody RemoverComunicadoParamsV1 params) {
-        removerComunicadoServiceV1.remover(Long.valueOf(usuarioId), params);
+    public void remover(@LoggedInUserId String usuarioUid, @Valid @RequestBody RemoverComunicadoParamsV1 params) {
+        removerComunicadoServiceV1.remover(Long.valueOf(usuarioUid), params);
     }
 }

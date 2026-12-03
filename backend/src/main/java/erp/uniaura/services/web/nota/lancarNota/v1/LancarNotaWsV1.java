@@ -27,7 +27,7 @@ public class LancarNotaWsV1 extends BaseWs {
     @Operation(summary = "Lança uma nota para um aluno",
             description = "Grava a nota, registra quem lançou, avisa o aluno por e-mail e devolve o uid gerado. Só o professor responsável pela disciplina, a coordenação ou o admin podem lançar. "
                     + "Erro 422 se o aluno ou o vínculo não existirem ou se o usuário não for o professor responsável.")
-    public Uid lancar(@LoggedInUserId String usuarioId, @Valid @RequestBody LancarNotaParamsV1 params) {
-        return lancarNotaServiceV1.lancar(Long.valueOf(usuarioId), params);
+    public Uid lancar(@LoggedInUserId String usuarioUid, @Valid @RequestBody LancarNotaParamsV1 params) {
+        return lancarNotaServiceV1.lancar(Long.valueOf(usuarioUid), params);
     }
 }

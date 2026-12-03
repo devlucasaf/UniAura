@@ -26,7 +26,7 @@ public class PesquisarMeusProcessosWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa os processos do aluno autenticado de forma paginada",
             description = "Lista só os processos do aluno autenticado, filtrando opcionalmente por status. A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo). Erro 422 se o usuário não tiver cadastro de aluno.")
-    public PesquisarMeusProcessosRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarMeusProcessosParamsV1 params) {
-        return pesquisarMeusProcessosServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarMeusProcessosRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMeusProcessosParamsV1 params) {
+        return pesquisarMeusProcessosServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

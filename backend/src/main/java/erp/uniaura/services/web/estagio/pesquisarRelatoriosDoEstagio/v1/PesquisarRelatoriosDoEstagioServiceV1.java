@@ -25,9 +25,9 @@ public class PesquisarRelatoriosDoEstagioServiceV1 extends BaseService {
 
     // --- PESQUISA OS RELATÓRIOS DO ESTÁGIO COM PAGINAÇÃO APÓS VALIDAR O ACESSO ---
     @Transactional(readOnly = true)
-    public PesquisarRelatoriosDoEstagioRetornoV1 pesquisar(Long usuarioId, PesquisarRelatoriosDoEstagioParamsV1 params) {
+    public PesquisarRelatoriosDoEstagioRetornoV1 pesquisar(Long usuarioUid, PesquisarRelatoriosDoEstagioParamsV1 params) {
         Estagio estagio = buscarEstagioComponent.buscarPorUid(params.getEstagioUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAcessoAoEstagioComponent.validar(estagio, autenticado);
 

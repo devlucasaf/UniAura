@@ -23,8 +23,8 @@ public class RemoverComunicadoServiceV1 extends BaseService {
 
     // --- REMOVE O COMUNICADO APÓS VALIDAR A AUTORIZAÇÃO ---
     @Transactional
-    public void remover(Long usuarioId, RemoverComunicadoParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public void remover(Long usuarioUid, RemoverComunicadoParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Comunicado comunicado = buscarComunicadoComponent.buscarPorUid(params.getUid());
 
         verificarAutorizacaoDoComunicadoComponent.validarPodeEditar(comunicado, autenticado);

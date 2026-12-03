@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverNotaParamsV1 {
 
-    @Schema(description = "Identificador público da nota a remover")
+    @Schema(description = "Identificador público da nota a removerAluno")
     @NotNull(message = "O uid da nota é obrigatório.")
     private Long uid;
 }

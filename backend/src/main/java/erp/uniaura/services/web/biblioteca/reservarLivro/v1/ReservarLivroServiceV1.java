@@ -10,6 +10,8 @@ import erp.uniaura.persistence.entities.StatusReserva;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.biblioteca.BuscarLivroComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
+import erp.uniaura.persistence.entities.StatusEmprestimo;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,14 +22,18 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class ReservarLivroServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarLivroComponent buscarLivroComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
 
     // --- RESERVA O LIVRO SEM EXEMPLAR DISPONÍVEL, ENTRANDO NA FILA ---
     @Transactional
-    public ReservarLivroRetornoV1 reservar(Long usuarioId, ReservarLivroParamsV1 params) {
+    public ReservarLivroRetornoV1 reservar(Long usuarioUid, ReservarLivroParamsV1 params) {
+        // --- A POSIÇÃO NA FILA É CONTADA POR LIVRO; DUAS RESERVAS AO MESMO TEMPO RECEBERIAM A MESMA POSIÇÃO ---
+        obterLockExclusivoComponent.obter("uniaura:reserva:livro:" + params.getLivroUid());
+
         Livro livro = buscarLivroComponent.buscarPorUid(params.getLivroUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         // --- COM EXEMPLAR DISPONÍVEL, NÃO PRECISA RESERVAR ---
         Long disponiveis = em()
@@ -38,6 +44,18 @@ public class ReservarLivroServiceV1 extends BaseService {
 
         if (disponiveis > 0) {
             throw new BusinessException("Existe(m) exemplar(es) disponível(is) para este livro. Faça o empréstimo diretamente.");
+        }
+
+        // --- RESERVAR O LIVRO QUE JÁ ESTÁ COM VOCÊ SÓ OCUPARIA UM LUGAR NA FILA DE QUEM ESTÁ ESPERANDO ---
+        Long comOUsuario = em()
+                .createQuery("select count(e) from Emprestimo e where e.exemplar.livro = :livro and e.usuario = :usuario and e.status <> :devolvido", Long.class)
+                .setParameter("livro", livro)
+                .setParameter("usuario", autenticado)
+                .setParameter("devolvido", StatusEmprestimo.DEVOLVIDO)
+                .getSingleResult();
+
+        if (comOUsuario > 0) {
+            throw new BusinessException("Você já está com um exemplar deste livro emprestado.");
         }
 
         Long jaReservou = em()

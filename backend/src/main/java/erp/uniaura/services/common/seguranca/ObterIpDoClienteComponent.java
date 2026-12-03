@@ -15,7 +15,7 @@ public class ObterIpDoClienteComponent extends BaseComponent {
     private static final String SEM_IP = "desconhecido";
 
     // --- IP DE QUEM FEZ A REQUISIÇÃO ---
-    public String obter() {
+    public String obterIPRequisicao() {
         RequestAttributes atributos = RequestContextHolder.getRequestAttributes();
 
         if (!(atributos instanceof ServletRequestAttributes servlet)) {
@@ -23,21 +23,16 @@ public class ObterIpDoClienteComponent extends BaseComponent {
         }
 
         HttpServletRequest requisicao = servlet.getRequest();
-        String encaminhado = requisicao.getHeader("X-Forwarded-For");
-
-        if (encaminhado != null && !encaminhado.isBlank()) {
-            return limitar(encaminhado.split(",")[0].trim());
-        }
 
         if (requisicao.getRemoteAddr() == null) {
             return SEM_IP;
         }
 
-        return limitar(requisicao.getRemoteAddr());
+        return limitarQuantidadeCaracteresIP(requisicao.getRemoteAddr());
     }
 
-    // --- UM IP TEM NO MÁXIMO 45 CARACTERES; O RESTO É LIXO NO CABEÇALHO ---
-    private String limitar(String ip) {
+    // --- UM IP TEM NO MÁXIMO 45 CARACTERES ---
+    private String limitarQuantidadeCaracteresIP(String ip) {
         if (ip.length() > 45) {
             return ip.substring(0, 45);
         }

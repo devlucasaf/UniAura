@@ -12,6 +12,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.net.URI;
+import java.net.URISyntaxException;
+
 @Component
 @RequiredArgsConstructor
 public class AplicarArquivoOuLinkDoMaterialComponent extends BaseComponent {
@@ -26,6 +29,7 @@ public class AplicarArquivoOuLinkDoMaterialComponent extends BaseComponent {
             if (linkUrl == null || linkUrl.isBlank()) {
                 throw new BusinessException("Para tipo LINK é obrigatório informar 'linkUrl'.");
             }
+            validarLink(linkUrl);
 
             if (material.getArquivoUrl() != null) {
                 storageService.delete(material.getArquivoUrl());
@@ -43,6 +47,27 @@ public class AplicarArquivoOuLinkDoMaterialComponent extends BaseComponent {
             material.setLinkUrl(null);
         } else if (material.getArquivoUrl() == null) {
             throw new BusinessException("Para o tipo " + tipo + " é obrigatório enviar um arquivo.");
+        }
+    }
+
+    // --- O LINK É ABERTO NO NAVEGADOR DE OUTRA PESSOA ---
+    private void validarLink(String linkUrl) {
+        URI uri;
+
+        try {
+            uri = new URI(linkUrl.trim());
+        } catch (URISyntaxException ex) {
+            throw new BusinessException("O link informado é inválido.");
+        }
+
+        String esquema = uri.getScheme();
+
+        if (esquema == null || !(esquema.equalsIgnoreCase("http") || esquema.equalsIgnoreCase("https"))) {
+            throw new BusinessException("O link deve começar com http:// ou https://.");
+        }
+
+        if (uri.getHost() == null || uri.getHost().isBlank()) {
+            throw new BusinessException("O link informado é inválido.");
         }
     }
 }

@@ -27,6 +27,6 @@ public class CadastrarAlunoWsV1 extends BaseWs {
             description = "Cria o usuário (perfil ALUNO) e o cadastro acadêmico e devolve o uid do aluno. "
                     + "Erro 422 se a matrícula ou o e-mail já estiverem em uso ou se a turma não existir.")
     public Uid cadastrar(@Valid @RequestBody CadastrarAlunoParamsV1 params) {
-        return cadastrarAlunoServiceV1.cadastrar(params);
+        return cadastrarAlunoServiceV1.cadastrarAluno(params);
     }
 }

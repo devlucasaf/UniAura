@@ -9,6 +9,8 @@ import erp.uniaura.persistence.entities.TipoEvento;
 import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.calendario.BuscarEventoAcademicoComponent;
 import erp.uniaura.services.common.calendario.ContarInscritosDoEventoComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,12 +23,18 @@ import java.time.LocalDate;
 @RequiredArgsConstructor
 public class InscreverEmEventoServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarEventoAcademicoComponent buscarEventoAcademicoComponent;
     private final ContarInscritosDoEventoComponent contarInscritosDoEventoComponent;
 
     // --- INSCREVE O USUÁRIO NO EVENTO, RESPEITANDO O TIPO, A DATA, A DUPLICIDADE E O LIMITE DE VAGAS ---
     @Transactional
-    public void inscrever(Long usuarioId, InscreverEmEventoParamsV1 params) {
+    public void inscrever(Long usuarioUid, InscreverEmEventoParamsV1 params) {
+        // --- AS VAGAS SÃO CONTADAS POR EVENTO; SEM O LOCK, DUAS INSCRIÇÕES NA ÚLTIMA VAGA PASSAM AS DUAS ---
+        obterLockExclusivoComponent.obter("uniaura:evento:" + params.getEventoUid());
+
         EventoAcademico evento = buscarEventoAcademicoComponent.buscarPorUid(params.getEventoUid());
 
         if (evento.getTipo() != TipoEvento.EVENTO) {
@@ -44,9 +52,9 @@ public class InscreverEmEventoServiceV1 extends BaseService {
         }
 
         Long jaInscrito = em()
-                .createQuery("select count(i) from InscricaoEvento i where i.evento = :evento and i.usuario.id = :usuarioId", Long.class)
+                .createQuery("select count(i) from InscricaoEvento i where i.evento = :evento and i.usuario.uid = :usuarioUid", Long.class)
                 .setParameter("evento", evento)
-                .setParameter("usuarioId", usuarioId)
+                .setParameter("usuarioUid", usuarioUid)
                 .getSingleResult();
 
         if (jaInscrito > 0) {
@@ -60,7 +68,7 @@ public class InscreverEmEventoServiceV1 extends BaseService {
         InscricaoEvento inscricao = new InscricaoEvento();
 
         inscricao.setEvento(evento);
-        inscricao.setUsuario(em().getReference(Usuario.class, usuarioId));
+        inscricao.setUsuario(buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
         inscricao.persist();
     }
 }

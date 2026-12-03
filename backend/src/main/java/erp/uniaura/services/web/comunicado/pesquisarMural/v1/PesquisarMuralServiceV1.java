@@ -31,8 +31,8 @@ public class PesquisarMuralServiceV1 extends BaseService {
 
     // --- MONTA O MURAL DE COMUNICADOS CONFORME O PERFIL DO USUÁRIO LOGADO ---
     @Transactional(readOnly = true)
-    public PesquisarMuralRetornoV1 pesquisar(Long usuarioId) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public PesquisarMuralRetornoV1 pesquisar(Long usuarioUid) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         List<Comunicado> comunicados;
 
         if (autenticado.getRole() == TipoUsuario.ALUNO) {
@@ -57,8 +57,8 @@ public class PesquisarMuralServiceV1 extends BaseService {
         List<Comunicado> gerais = recentes(List.of(PublicoAlvoComunicado.TODOS, PublicoAlvoComunicado.ALUNOS));
 
         Aluno aluno = em()
-                .createQuery("select a from Aluno a where a.usuario.id = :usuarioId", Aluno.class)
-                .setParameter("usuarioId", autenticado.getId())
+                .createQuery("select a from Aluno a where a.usuario.uid = :usuarioUid", Aluno.class)
+                .setParameter("usuarioUid", autenticado.getUid())
                 .getResultStream()
                 .findFirst()
                 .orElse(null);

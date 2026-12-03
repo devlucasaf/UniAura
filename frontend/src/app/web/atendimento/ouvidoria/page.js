@@ -302,7 +302,7 @@ export default function OuvidoriaPage() {
                             label="Entrar" 
                             icon="pi pi-sign-in" 
                             outlined 
-                            onClick={() => router.push("/login")} 
+                            onClick={() => router.push("/seguranca/login")} 
                         />
                     </div>
                 </div>

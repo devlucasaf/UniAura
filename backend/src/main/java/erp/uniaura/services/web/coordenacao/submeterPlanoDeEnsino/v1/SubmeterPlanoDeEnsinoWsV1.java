@@ -26,7 +26,7 @@ public class SubmeterPlanoDeEnsinoWsV1 extends BaseWs {
     @Operation(summary = "Submete um plano de ensino à avaliação da coordenação",
             description = "Passa o plano para SUBMETIDO e registra o passo no histórico. "
                     + "Erro 422 se o plano não existir, se o usuário não for o professor responsável ou se o plano não estiver em RASCUNHO ou DEVOLVIDO.")
-    public void submeter(@LoggedInUserId String usuarioId, @Valid @RequestBody SubmeterPlanoDeEnsinoParamsV1 params) {
-        submeterPlanoDeEnsinoServiceV1.submeter(Long.valueOf(usuarioId), params);
+    public void submeter(@LoggedInUserId String usuarioUid, @Valid @RequestBody SubmeterPlanoDeEnsinoParamsV1 params) {
+        submeterPlanoDeEnsinoServiceV1.submeter(Long.valueOf(usuarioUid), params);
     }
 }

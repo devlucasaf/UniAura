@@ -13,6 +13,7 @@ import erp.uniaura.services.common.coordenacao.RegistrarHistoricoDoPlanoComponen
 import erp.uniaura.services.common.coordenacao.VerificarPermissaoDeEdicaoDoPlanoComponent;
 import erp.uniaura.services.common.turma.BuscarTurmaDisciplinaComponent;
 import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CadastrarPlanoDeEnsinoServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarTurmaDisciplinaComponent buscarTurmaDisciplinaComponent;
     private final BuscarPlanoDeEnsinoComponent buscarPlanoDeEnsinoComponent;
@@ -31,8 +33,11 @@ public class CadastrarPlanoDeEnsinoServiceV1 extends BaseService {
 
     // --- O PLANO NASCE EM RASCUNHO, COM O PROFESSOR RESPONSÁVEL PELA TURMA E DISCIPLINA ---
     @Transactional
-    public Uid cadastrar(Long usuarioId, CadastrarPlanoDeEnsinoParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public Uid cadastrar(Long usuarioUid, CadastrarPlanoDeEnsinoParamsV1 params) {
+        // --- UM PLANO DE ENSINO POR TURMA/DISCIPLINA: DOIS CADASTROS AO MESMO TEMPO PASSARIAM OS DOIS NA CHECAGEM ---
+        obterLockExclusivoComponent.obter("uniaura:plano-de-ensino:turma-disciplina:" + params.getTurmaDisciplinaUid());
+
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         TurmaDisciplina turmaDisciplina = buscarTurmaDisciplinaComponent.buscarPorUid(params.getTurmaDisciplinaUid());
 
         if (buscarPlanoDeEnsinoComponent.buscarPorTurmaDisciplina(turmaDisciplina).isPresent()) {

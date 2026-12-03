@@ -26,7 +26,7 @@ public class DetalharMensalidadeWsV1 extends BaseWs {
     @Operation(summary = "Detalha uma mensalidade",
             description = "Devolve os dados da mensalidade e, quando já paga, os do pagamento. "
                     + "Erro 422 se a mensalidade não existir ou se o aluno tentar ver a mensalidade de outro aluno.")
-    public DetalharMensalidadeRetornoV1 detalhar(@LoggedInUserId String usuarioId, @Valid @ParameterObject DetalharMensalidadeParamsV1 params) {
-        return detalharMensalidadeServiceV1.detalhar(Long.valueOf(usuarioId), params);
+    public DetalharMensalidadeRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharMensalidadeParamsV1 params) {
+        return detalharMensalidadeServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

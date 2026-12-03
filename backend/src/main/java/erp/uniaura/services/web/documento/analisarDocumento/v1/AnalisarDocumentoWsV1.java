@@ -25,7 +25,7 @@ public class AnalisarDocumentoWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Aprova ou rejeita um documento enviado pelo aluno",
             description = "Grava o resultado, as observações, quem analisou e quando. Erro 422 se o documento não existir.")
-    public void analisar(@LoggedInUserId String usuarioId, @Valid @RequestBody AnalisarDocumentoParamsV1 params) {
-        analisarDocumentoServiceV1.analisar(Long.valueOf(usuarioId), params);
+    public void analisar(@LoggedInUserId String usuarioUid, @Valid @RequestBody AnalisarDocumentoParamsV1 params) {
+        analisarDocumentoServiceV1.analisar(Long.valueOf(usuarioUid), params);
     }
 }

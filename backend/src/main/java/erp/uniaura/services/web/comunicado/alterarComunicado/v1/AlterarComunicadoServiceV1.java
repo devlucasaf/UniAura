@@ -28,21 +28,24 @@ public class AlterarComunicadoServiceV1 extends BaseService {
 
     // --- ALTERA O COMUNICADO APÓS VALIDAR AUTORIZAÇÃO E TURMA ---
     @Transactional
-    public void alterar(Long usuarioId, AlterarComunicadoParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public void alterar(Long usuarioUid, AlterarComunicadoParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Comunicado comunicado = buscarComunicadoComponent.buscarPorUid(params.getUid());
 
         verificarAutorizacaoDoComunicadoComponent.validarPodeEditar(comunicado, autenticado);
 
         Long turmaId = null;
+        Turma turma = null;
         if (params.getPublicoAlvo() == PublicoAlvoComunicado.TURMA) {
             if (params.getTurmaUid() == null) {
                 throw new BusinessException("Informe a turma quando o público-alvo for TURMA.");
             }
 
-            Turma turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
+            turma = buscarTurmaComponent.buscarPorUid(params.getTurmaUid());
             turmaId = turma.getId();
         }
+
+        verificarAutorizacaoDoComunicadoComponent.validarPodePublicar(autenticado, params.getPublicoAlvo(), turma);
 
         comunicado.setTitulo(params.getTitulo());
         comunicado.setMensagem(params.getMensagem());

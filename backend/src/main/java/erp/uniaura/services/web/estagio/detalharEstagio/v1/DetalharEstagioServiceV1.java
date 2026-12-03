@@ -1,6 +1,8 @@
 package erp.uniaura.services.web.estagio.detalharEstagio.v1;
 
 import cloudsupport.services.BaseService;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.estagio.VerificarAcessoAoEstagioComponent;
 
 import erp.uniaura.persistence.entities.Estagio;
 import erp.uniaura.services.common.estagio.BuscarEstagioComponent;
@@ -14,12 +16,18 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DetalharEstagioServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoEstagioComponent verificarAcessoAoEstagioComponent;
+
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
+
     private final BuscarEstagioComponent buscarEstagioComponent;
 
     // --- DETALHA O ESTÁGIO PELO UID ---
     @Transactional(readOnly = true)
-    public DetalharEstagioRetornoV1 detalhar(DetalharEstagioParamsV1 params) {
+    public DetalharEstagioRetornoV1 detalhar(Long usuarioUid, DetalharEstagioParamsV1 params) {
         Estagio estagio = buscarEstagioComponent.buscarPorUid(params.getUid());
+
+        verificarAcessoAoEstagioComponent.validar(estagio, buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid));
 
         DetalharEstagioRetornoV1 retorno = new DetalharEstagioRetornoV1();
 

@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.frequencia.consultarResumoDeFrequenciaDoAluno.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -24,7 +25,7 @@ public class ConsultarResumoDeFrequenciaDoAlunoWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Consulta o resumo de frequência do aluno por disciplina",
             description = "Devolve, para cada disciplina, o total de aulas, as presenças, as faltas e o percentual. Erro 422 se o aluno não existir ou se não tiver nenhuma frequência registrada.")
-    public ConsultarResumoDeFrequenciaDoAlunoRetornoV1 consultar(@Valid @ParameterObject ConsultarResumoDeFrequenciaDoAlunoParamsV1 params) {
-        return consultarResumoDeFrequenciaDoAlunoServiceV1.consultar(params);
+    public ConsultarResumoDeFrequenciaDoAlunoRetornoV1 consultar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject ConsultarResumoDeFrequenciaDoAlunoParamsV1 params) {
+        return consultarResumoDeFrequenciaDoAlunoServiceV1.consultar(Long.valueOf(usuarioUid), params);
     }
 }

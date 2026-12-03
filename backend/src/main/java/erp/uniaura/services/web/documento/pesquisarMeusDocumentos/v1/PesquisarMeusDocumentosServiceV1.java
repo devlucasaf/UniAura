@@ -20,8 +20,8 @@ public class PesquisarMeusDocumentosServiceV1 extends BaseService {
 
     // --- PESQUISA OS DOCUMENTOS DO ALUNO LOGADO COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMeusDocumentosRetornoV1 pesquisar(Long usuarioId, PesquisarMeusDocumentosParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public PesquisarMeusDocumentosRetornoV1 pesquisar(Long usuarioUid, PesquisarMeusDocumentosParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMeusDocumentosDocumentoRetornoV1> resultado =
                 PageableQuery.<DocumentoAluno, PesquisarMeusDocumentosDocumentoRetornoV1>builder()

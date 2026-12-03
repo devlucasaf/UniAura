@@ -25,8 +25,8 @@ public class ConsultarMeuProgressoDeAtividadesComplementaresServiceV1 extends Ba
 
     // --- SOMA AS HORAS DO ALUNO POR CATEGORIA E STATUS E CALCULA QUANTO FALTA ---
     @Transactional(readOnly = true)
-    public ConsultarMeuProgressoDeAtividadesComplementaresRetornoV1 consultar(Long usuarioId) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public ConsultarMeuProgressoDeAtividadesComplementaresRetornoV1 consultar(Long usuarioUid) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         List<Object[]> somas = em()
                 .createQuery("select a.categoria, a.status, sum(a.horas) from AtividadeComplementar a where a.aluno = :aluno group by a.categoria, a.status", Object[].class)

@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.aluno.detalharAluno.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -25,7 +26,7 @@ public class DetalharAlunoWsV1 extends BaseWs {
     @Operation(summary = "Detalha um aluno",
             description = "Devolve os dados acadêmicos e de contato, achando o aluno pelo 'uid' ou pela 'matriculaRA'. "
                     + "Erro 422 se nenhum dos dois for informado ou se o aluno não existir.")
-    public DetalharAlunoRetornoV1 detalhar(@Valid @ParameterObject DetalharAlunoParamsV1 params) {
-        return detalharAlunoServiceV1.detalhar(params);
+    public DetalharAlunoRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharAlunoParamsV1 params) {
+        return detalharAlunoServiceV1.detalharDadosAlunoTurma(Long.valueOf(usuarioUid), params);
     }
 }

@@ -30,9 +30,9 @@ public class PesquisarEntregasDaAtividadeServiceV1 extends BaseService {
 
     // --- PESQUISA ENTREGAS DA ATIVIDADE COM PAGINAÇÃO E FILTRO POR STATUS ---
     @Transactional(readOnly = true)
-    public PesquisarEntregasDaAtividadeRetornoV1 pesquisar(Long usuarioId, PesquisarEntregasDaAtividadeParamsV1 params) {
+    public PesquisarEntregasDaAtividadeRetornoV1 pesquisar(Long usuarioUid, PesquisarEntregasDaAtividadeParamsV1 params) {
         Atividade atividade = buscarAtividadeComponent.buscarPorUid(params.getAtividadeUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarAutorizacaoDaAtividadeComponent.validarPodeEditar(atividade, autenticado);
 

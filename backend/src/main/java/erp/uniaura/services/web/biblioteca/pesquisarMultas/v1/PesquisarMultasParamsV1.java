@@ -16,7 +16,7 @@ import lombok.Setter;
 public class PesquisarMultasParamsV1 {
 
     @Schema(description = "Status das multas a listar", defaultValue = "PENDENTE")
-    private StatusMulta status = StatusMulta.PENDENTE;
+    private StatusMulta status;
 
     @Schema(description = "Posição do primeiro registro, a partir de 0", defaultValue = "0")
     @Min(value = 0, message = "A posição inicial não pode ser negativa.")

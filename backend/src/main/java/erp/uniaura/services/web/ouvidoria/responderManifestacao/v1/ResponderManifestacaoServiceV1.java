@@ -42,9 +42,9 @@ public class ResponderManifestacaoServiceV1 extends BaseService {
 
     // --- RESPONDE A MANIFESTAÇÃO VALIDANDO A TRANSIÇÃO DE STATUS E GRAVANDO O HISTÓRICO ---
     @Transactional
-    public void responder(Long usuarioId, ResponderManifestacaoParamsV1 params) {
+    public void responder(Long usuarioUid, ResponderManifestacaoParamsV1 params) {
         Manifestacao manifestacao = buscarManifestacaoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         StatusManifestacao statusAnterior = manifestacao.getStatus();
 

@@ -14,10 +14,13 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import lombok.Getter;
 import lombok.Setter;
+
+import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
 
@@ -42,7 +45,7 @@ public class RealizarPreMatriculaParamsV1 {
     private Turno turno;
 
     @NotBlank(message = "A senha é obrigatória.")
-    @Size(min = 6, max = 100, message = "A senha deve ter entre 6 e 100 caracteres.")
+    @Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).{8,100}$", message = "A senha deve ter de 8 a 100 caracteres, com letras e números.")
     private String senha;
 
     @Size(max = 150)
@@ -71,6 +74,7 @@ public class RealizarPreMatriculaParamsV1 {
     private String nacionalidade;
 
     @NotBlank(message = "O CPF é obrigatório.")
+    @CPF(message = "Informe um CPF válido.")
     @Size(max = 14)
     private String cpf;
 

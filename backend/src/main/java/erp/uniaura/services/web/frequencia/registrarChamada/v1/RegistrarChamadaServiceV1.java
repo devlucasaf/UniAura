@@ -27,9 +27,9 @@ public class RegistrarChamadaServiceV1 extends BaseService {
 
     // --- REGISTRA A CHAMADA DA AULA, MARCANDO PRESENÇAS E FALTAS ---
     @Transactional
-    public void registrar(Long usuarioId, RegistrarChamadaParamsV1 params) {
+    public void registrar(Long usuarioUid, RegistrarChamadaParamsV1 params) {
         Aula aula = buscarAulaComponent.buscarPorUid(params.getAulaUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarProfessorDaDisciplinaComponent.validar(aula.getTurmaDisciplina(), autenticado);
 

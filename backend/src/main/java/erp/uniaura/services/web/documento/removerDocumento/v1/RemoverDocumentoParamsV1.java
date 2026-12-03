@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverDocumentoParamsV1 {
 
-    @Schema(description = "Identificador público do documento a remover")
+    @Schema(description = "Identificador público do documento a removerAluno")
     @NotNull(message = "O uid do documento é obrigatório.")
     private Long uid;
 }

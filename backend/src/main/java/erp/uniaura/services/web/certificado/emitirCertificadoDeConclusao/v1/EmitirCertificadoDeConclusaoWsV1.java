@@ -11,11 +11,11 @@ import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @Ws
 @RequiredArgsConstructor
@@ -24,13 +24,13 @@ public class EmitirCertificadoDeConclusaoWsV1 extends BaseWs {
     private final EmitirCertificadoDeConclusaoServiceV1 emitirCertificadoDeConclusaoServiceV1;
 
     // --- ENDPOINT QUE EMITE O CERTIFICADO DE CONCLUSÃO EM PDF ---
-    @GetMapping
+    @PostMapping
     @HasAnyAuthority({"'ROLE_ALUNO'", "'ROLE_SECRETARIA'", "'ROLE_COORDENADOR'", "'ROLE_ADMIN'"})
     @Operation(summary = "Emite o certificado de conclusão do aluno em PDF",
-            description = "Gera o PDF, registra a emissão com um código de verificação e devolve o arquivo como anexo. "
+            description = "Gera o PDF, registra a emissão com um código de verificação e devolve o arquivo como anexo. É POST porque grava a emissão; um GET poderia ser repetido por prefetch ou rastreador e emitir documentos. "
                     + "Erro 422 se o aluno não existir, se não estiver com status FORMADO ou se o aluno tentar emitir o documento de outra pessoa.")
-    public ResponseEntity<byte[]> emitir(@LoggedInUserId String usuarioId, @Valid @ParameterObject EmitirCertificadoDeConclusaoParamsV1 params) {
-        byte[] pdf = emitirCertificadoDeConclusaoServiceV1.emitir(Long.valueOf(usuarioId), params);
+    public ResponseEntity<byte[]> emitir(@LoggedInUserId String usuarioUid, @Valid @RequestBody EmitirCertificadoDeConclusaoParamsV1 params) {
+        byte[] pdf = emitirCertificadoDeConclusaoServiceV1.emitir(Long.valueOf(usuarioUid), params);
 
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)

@@ -6,6 +6,7 @@ import cloudsupport.services.BusinessException;
 import erp.uniaura.infra.storage.StorageService;
 import erp.uniaura.persistence.entities.Livro;
 import erp.uniaura.services.common.biblioteca.BuscarLivroComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,6 +18,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class AlterarLivroServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private static final String SUBDIRETORIO_CAPAS = "biblioteca/capas";
 
     private final BuscarLivroComponent buscarLivroComponent;
@@ -28,6 +30,8 @@ public class AlterarLivroServiceV1 extends BaseService {
         Livro livro = buscarLivroComponent.buscarPorUid(params.getUid());
 
         if (params.getIsbn() != null && !params.getIsbn().isBlank()) {
+            obterLockExclusivoComponent.obter("uniaura:livro:isbn:" + params.getIsbn().trim());
+
             Long emOutroLivro = em()
                     .createQuery("select count(l) from Livro l where l.isbn = :isbn and l <> :livro", Long.class)
                     .setParameter("isbn", params.getIsbn())

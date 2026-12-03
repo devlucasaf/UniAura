@@ -43,11 +43,8 @@ public class CadastrarMensalidadeServiceV1 extends BaseService {
         mensalidade.setVencimento(params.getVencimento());
         mensalidade.setDescricao(params.getDescricao());
 
-        if (params.getStatus() == null) {
-            mensalidade.setStatus(StatusMensalidade.PENDENTE);
-        } else {
-            mensalidade.setStatus(params.getStatus());
-        }
+        // --- O STATUS NÃO VEM DO CLIENTE: A MENSALIDADE NASCE PENDENTE E SÓ MUDA POR PAGAMENTO, CANCELAMENTO OU PELO JOB DE ATRASO ---
+        mensalidade.setStatus(StatusMensalidade.PENDENTE);
 
         mensalidade.persist();
 

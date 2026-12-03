@@ -7,6 +7,7 @@ import cloudsupport.services.Uid;
 import erp.uniaura.persistence.entities.Curso;
 import erp.uniaura.persistence.entities.Disciplina;
 import erp.uniaura.services.common.curso.BuscarCursoComponent;
+import erp.uniaura.services.common.concorrencia.ObterLockExclusivoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,11 +18,14 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class CadastrarDisciplinaServiceV1 extends BaseService {
 
+    private final ObterLockExclusivoComponent obterLockExclusivoComponent;
     private final BuscarCursoComponent buscarCursoComponent;
 
     // --- CADASTRA UMA DISCIPLINA, VALIDANDO CÓDIGO ÚNICO E CURSO ---
     @Transactional
     public Uid cadastrar(CadastrarDisciplinaParamsV1 params) {
+        obterLockExclusivoComponent.obter("uniaura:disciplina:codigo:" + params.getCodigo().trim().toUpperCase());
+
         if (findByAttr(Disciplina.class, "codigo", params.getCodigo()).isPresent()) {
             throw new BusinessException("Já existe uma disciplina com o código: " + params.getCodigo());
         }

@@ -11,6 +11,5 @@ import java.util.List;
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class PesquisarDisciplinasDoAlunoCatalogoV1 {
-
     private List<PesquisarDisciplinasDoAlunoCursoCatalogoV1> cursos;
 }

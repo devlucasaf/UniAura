@@ -29,8 +29,8 @@ public class EmitirHistoricoEscolarServiceV1 extends BaseService {
 
     // --- EMITE O HISTÓRICO ESCOLAR EM PDF COM AS NOTAS DO ALUNO ---
     @Transactional
-    public byte[] emitir(Long usuarioId, EmitirHistoricoEscolarParamsV1 params) {
-        Aluno aluno = buscarAlunoParaEmissaoComponent.buscar(usuarioId, params.getAlunoUid());
+    public byte[] emitir(Long usuarioUid, EmitirHistoricoEscolarParamsV1 params) {
+        Aluno aluno = buscarAlunoParaEmissaoComponent.buscar(usuarioUid, params.getAlunoUid());
         List<Nota> notas = listarNotasDoAlunoComponent.listar(aluno);
 
         List<String> linhas = new ArrayList<>();
@@ -48,9 +48,9 @@ public class EmitirHistoricoEscolarServiceV1 extends BaseService {
                     nota.getPeriodoAvaliacao(), nota.getTipoAvaliacao(), nota.getValor()));
         }
 
-        String codigo = registrarEmissaoDeCertificadoComponent.registrar(usuarioId, aluno, TipoCertificado.HISTORICO_ESCOLAR);
+        String codigo = registrarEmissaoDeCertificadoComponent.registrarEmissaoCertificadoParaAuditoria(usuarioUid, aluno, TipoCertificado.HISTORICO_ESCOLAR);
 
-        return montarPdfDeCertificadoComponent.montar("HISTÓRICO ESCOLAR", linhas, codigo);
+        return montarPdfDeCertificadoComponent.montarPdfCertificado("HISTÓRICO ESCOLAR", linhas, codigo);
     }
 
     // --- TRUNCA O TEXTO PARA O TAMANHO MÁXIMO ---

@@ -30,9 +30,9 @@ public class SubmeterPlanoDeEnsinoServiceV1 extends BaseService {
 
     // --- O PROFESSOR ENVIA O PLANO PARA A AVALIAÇÃO DA COORDENAÇÃO ---
     @Transactional
-    public void submeter(Long usuarioId, SubmeterPlanoDeEnsinoParamsV1 params) {
+    public void submeter(Long usuarioUid, SubmeterPlanoDeEnsinoParamsV1 params) {
         PlanoEnsino plano = buscarPlanoDeEnsinoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         verificarPermissaoDeEdicaoDoPlanoComponent.validar(plano.getTurmaDisciplina(), autenticado);
         verificarPlanoEditavelComponent.validar(plano, "submetido");

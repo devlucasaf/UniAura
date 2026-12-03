@@ -23,7 +23,7 @@ public class PesquisarMuralWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa o mural de comunicados de quem está logado",
             description = "Devolve até 30 comunicados relevantes para o usuário do token: alunos veem os gerais, os para alunos e os da própria turma; "
                     + "professores veem os gerais e os para professores; os demais perfis veem os gerais.")
-    public PesquisarMuralRetornoV1 pesquisar(@LoggedInUserId String usuarioId) {
-        return pesquisarMuralServiceV1.pesquisar(Long.valueOf(usuarioId));
+    public PesquisarMuralRetornoV1 pesquisar(@LoggedInUserId String usuarioUid) {
+        return pesquisarMuralServiceV1.pesquisar(Long.valueOf(usuarioUid));
     }
 }

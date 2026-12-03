@@ -8,6 +8,9 @@ import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
 import erp.uniaura.services.common.aluno.BuscarAlunoPorMatriculaComponent;
 import erp.uniaura.services.common.turma.ConsultarUidDasTurmasComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.persistence.entities.TipoUsuario;
+import erp.uniaura.services.common.aluno.VerificarAcessoAoAlunoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,14 +23,20 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class DetalharAlunoServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoAlunoComponent verificarAcessoAoAlunoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarAlunoPorMatriculaComponent buscarAlunoPorMatriculaComponent;
     private final ConsultarUidDasTurmasComponent consultarUidDasTurmasComponent;
 
     // --- DETALHA UM ALUNO E RETORNA SEUS DADOS COM A TURMA ATUAL ---
     @Transactional(readOnly = true)
-    public DetalharAlunoRetornoV1 detalhar(DetalharAlunoParamsV1 params) {
-        Aluno aluno = buscarAluno(params);
+    public DetalharAlunoRetornoV1 detalharDadosAlunoTurma(Long usuarioUid, DetalharAlunoParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+        Aluno aluno = buscarAlunoPorUidRA(params);
+
+        verificarAcessoAoAlunoComponent.validar(autenticado, aluno);
+
         Usuario usuario = aluno.getUsuario();
 
         DetalharAlunoRetornoV1 retorno = new DetalharAlunoRetornoV1();
@@ -46,6 +55,14 @@ public class DetalharAlunoServiceV1 extends BaseService {
         retorno.setCriadoEm(aluno.getCriadoEm());
         retorno.setAtualizadoEm(aluno.getAtualizadoEm());
 
+        // --- O PROFESSOR ENXERGA O ALUNO DA SUA TURMA, MAS NÃO OS DADOS PESSOAIS NEM AS OBSERVAÇÕES ---
+        if (autenticado.getRole() == TipoUsuario.PROFESSOR) {
+            retorno.setCpf(null);
+            retorno.setTelefone(null);
+            retorno.setDataNascimento(null);
+            retorno.setObservacoes(null);
+        }
+
         if (aluno.getTurmaAtualId() != null) {
             retorno.setTurmaAtualUid(consultarUidDasTurmasComponent
                     .uidsPorId(Collections.singleton(aluno.getTurmaAtualId()))
@@ -56,7 +73,7 @@ public class DetalharAlunoServiceV1 extends BaseService {
     }
 
     // --- O ALUNO É ACHADO PELO UID OU, SEM ELE, PELO RA ---
-    private Aluno buscarAluno(DetalharAlunoParamsV1 params) {
+    private Aluno buscarAlunoPorUidRA(DetalharAlunoParamsV1 params) {
         if (params.getUid() != null) {
             return buscarAlunoComponent.buscarPorUid(params.getUid());
         }

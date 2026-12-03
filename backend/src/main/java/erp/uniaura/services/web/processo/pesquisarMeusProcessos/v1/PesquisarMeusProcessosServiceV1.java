@@ -25,8 +25,8 @@ public class PesquisarMeusProcessosServiceV1 extends BaseService {
 
     // --- PESQUISA OS PROCESSOS DO ALUNO LOGADO COM PAGINAÇÃO E FILTRO POR STATUS ---
     @Transactional(readOnly = true)
-    public PesquisarMeusProcessosRetornoV1 pesquisar(Long usuarioId, PesquisarMeusProcessosParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public PesquisarMeusProcessosRetornoV1 pesquisar(Long usuarioUid, PesquisarMeusProcessosParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMeusProcessosProcessoRetornoV1> resultado =
                 PageableQuery.<Processo, PesquisarMeusProcessosProcessoRetornoV1>builder()

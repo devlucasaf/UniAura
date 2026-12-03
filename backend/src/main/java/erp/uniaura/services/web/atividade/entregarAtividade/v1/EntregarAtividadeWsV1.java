@@ -30,8 +30,8 @@ public class EntregarAtividadeWsV1 extends BaseWs {
             description = "Os dados vão na parte 'dados' (JSON) e o arquivo na parte 'arquivo'. Uma nova entrega substitui a anterior, desde que ainda não tenha sido avaliada; "
                     + "depois do prazo o status fica ATRASADA. Devolve o uid da entrega. "
                     + "Erro 422 se faltar o arquivo, se a atividade não existir ou estiver inativa, se o usuário não for aluno, se não houver matrícula ATIVA na turma ou se a entrega anterior já foi avaliada.")
-    public Uid entregar(@LoggedInUserId String usuarioId, @Valid @RequestPart("dados") EntregarAtividadeParamsV1 params,
+    public Uid entregar(@LoggedInUserId String usuarioUid, @Valid @RequestPart("dados") EntregarAtividadeParamsV1 params,
                   @RequestPart("arquivo") MultipartFile arquivo) {
-        return entregarAtividadeServiceV1.entregar(Long.valueOf(usuarioId), params, arquivo);
+        return entregarAtividadeServiceV1.entregarAtividade(Long.valueOf(usuarioUid), params, arquivo);
     }
 }

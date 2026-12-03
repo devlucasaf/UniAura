@@ -50,7 +50,7 @@ const ATALHOS = [
         titulo: "Entrar no Portal do Aluno",
         icone: "pi pi-sign-in",
         texto: "Já se inscreveu? Acompanhe os seus dados e documentos.",
-        rota: "/portal-do-aluno/login"
+        rota: "/seguranca/login"
     },
     {
         titulo: "Ver os cursos",

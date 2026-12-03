@@ -24,9 +24,9 @@ public class AvaliarEntregaWsV1 extends BaseWs {
     @PostMapping
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Avalia a entrega de um aluno",
-            description = "Grava a nota e o feedback e muda o status da entrega para AVALIADA. Só o professor dono da atividade, a coordenação ou o admin podem avaliar. "
+            description = "Grava a nota e o feedback e muda o status da entrega para AVALIADA. Só o professor dono da atividade, a coordenação ou o admin podem avaliarEntregaAtividade. "
                     + "Erro 422 se a entrega não existir, se o usuário não for o professor responsável ou se a nota ultrapassar o valor máximo da atividade.")
-    public void avaliar(@LoggedInUserId String usuarioId, @Valid @RequestBody AvaliarEntregaParamsV1 params) {
-        avaliarEntregaServiceV1.avaliar(Long.valueOf(usuarioId), params);
+    public void avaliar(@LoggedInUserId String usuarioUid, @Valid @RequestBody AvaliarEntregaParamsV1 params) {
+        avaliarEntregaServiceV1.avaliarEntregaAtividade(Long.valueOf(usuarioUid), params);
     }
 }

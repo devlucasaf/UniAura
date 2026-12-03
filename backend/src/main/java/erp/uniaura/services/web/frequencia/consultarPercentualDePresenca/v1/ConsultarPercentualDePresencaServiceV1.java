@@ -10,6 +10,9 @@ import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
 import erp.uniaura.services.common.disciplina.BuscarDisciplinaComponent;
 import erp.uniaura.services.common.frequencia.CalcularPercentualDePresencaComponent;
 import erp.uniaura.services.common.frequencia.PercentualDePresenca;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.aluno.VerificarAcessoAoAlunoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -22,14 +25,20 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ConsultarPercentualDePresencaServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoAlunoComponent verificarAcessoAoAlunoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final BuscarDisciplinaComponent buscarDisciplinaComponent;
     private final CalcularPercentualDePresencaComponent calcularPercentualDePresencaComponent;
 
     // --- CONSULTA O PERCENTUAL DE PRESENÇA DO ALUNO NA DISCIPLINA ---
     @Transactional(readOnly = true)
-    public ConsultarPercentualDePresencaRetornoV1 consultar(ConsultarPercentualDePresencaParamsV1 params) {
+    public ConsultarPercentualDePresencaRetornoV1 consultar(Long usuarioUid, ConsultarPercentualDePresencaParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoAoAlunoComponent.validar(autenticado, aluno);
+
         Disciplina disciplina = buscarDisciplinaComponent.buscarPorUid(params.getDisciplinaUid());
 
         List<Frequencia> frequencias = em()

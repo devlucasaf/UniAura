@@ -26,7 +26,7 @@ public class CancelarReservaWsV1 extends BaseWs {
     @Operation(summary = "Cancela uma reserva",
             description = "Marca a reserva como CANCELADA e refaz as posições da fila. A equipe da biblioteca cancela qualquer reserva; os demais usuários só as próprias. "
                     + "Erro 422 se a reserva não existir ou for de outro usuário.")
-    public void cancelar(@LoggedInUserId String usuarioId, @Valid @RequestBody CancelarReservaParamsV1 params) {
-        cancelarReservaServiceV1.cancelar(Long.valueOf(usuarioId), params);
+    public void cancelar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CancelarReservaParamsV1 params) {
+        cancelarReservaServiceV1.cancelar(Long.valueOf(usuarioUid), params);
     }
 }

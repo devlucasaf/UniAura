@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverCursoParamsV1 {
 
-    @Schema(description = "Identificador público do curso a remover")
+    @Schema(description = "Identificador público do curso a removerAluno")
     @NotNull(message = "O uid do curso é obrigatório.")
     private Long uid;
 }

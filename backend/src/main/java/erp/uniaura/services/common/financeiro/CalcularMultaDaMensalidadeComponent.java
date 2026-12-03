@@ -19,13 +19,20 @@ public class CalcularMultaDaMensalidadeComponent extends BaseComponent {
     private static final BigDecimal PERCENTUAL_MULTA_ATRASO = new BigDecimal("0.02");
     private static final BigDecimal PERCENTUAL_JUROS_AO_DIA = new BigDecimal("0.00033");
 
-    // --- MULTA FIXA MAIS JUROS POR DIA DE ATRASO, SÓ PARA MENSALIDADE ATRASADA ---
+    // --- MULTA FIXA MAIS JUROS POR DIA DE ATRASO, SÓ PARA MENSALIDADE VENCIDA E AINDA EM ABERTO ---
     public BigDecimal calcular(Mensalidade mensalidade) {
-        if (mensalidade.getStatus() != StatusMensalidade.ATRASADA) {
+        // --- A MULTA SEGUE A DATA DE VENCIMENTO, E NÃO O STATUS: O JOB QUE MARCA "ATRASADA" RODA UMA VEZ POR DIA, E ATÉ ELE PASSAR UMA MENSALIDADE VENCIDA
+        // AINDA ESTÁ "PENDENTE" E SAIRIA SEM MULTA. PAGA E CANCELADA NÃO TÊM MAIS O QUE COBRAR ---
+        if (mensalidade.getStatus() == StatusMensalidade.PAGA || mensalidade.getStatus() == StatusMensalidade.CANCELADA) {
             return BigDecimal.ZERO.setScale(ESCALA, RoundingMode.HALF_UP);
         }
 
         long diasAtraso = Math.max(0, ChronoUnit.DAYS.between(mensalidade.getVencimento(), LocalDate.now()));
+
+        if (diasAtraso == 0) {
+            return BigDecimal.ZERO.setScale(ESCALA, RoundingMode.HALF_UP);
+        }
+
         BigDecimal percentualJuros = PERCENTUAL_JUROS_AO_DIA.multiply(BigDecimal.valueOf(diasAtraso));
         BigDecimal percentualTotal = PERCENTUAL_MULTA_ATRASO.add(percentualJuros);
 

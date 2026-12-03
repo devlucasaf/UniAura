@@ -31,8 +31,8 @@ public class AbrirProcessoServiceV1 extends BaseService {
 
     // --- O ALUNO AUTENTICADO ABRE UM NOVO REQUERIMENTO E DEVOLVE O UID E O PROTOCOLO ---
     @Transactional
-    public AbrirProcessoRetornoV1 abrir(Long usuarioId, AbrirProcessoParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public AbrirProcessoRetornoV1 abrir(Long usuarioUid, AbrirProcessoParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         // --- TODO PROCESSO NASCE COM O STATUS ABERTO ---
         Processo processo = new Processo();

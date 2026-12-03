@@ -6,6 +6,9 @@ import cloudsupport.services.BaseService;
 import erp.uniaura.persistence.entities.Aluno;
 import erp.uniaura.persistence.entities.Nota;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.aluno.VerificarAcessoAoAlunoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,12 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class PesquisarNotasDoAlunoServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoAlunoComponent verificarAcessoAoAlunoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
 
     // --- PESQUISA AS NOTAS DE UM ALUNO COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarNotasDoAlunoRetornoV1 pesquisar(PesquisarNotasDoAlunoParamsV1 params) {
+    public PesquisarNotasDoAlunoRetornoV1 pesquisar(Long usuarioUid, PesquisarNotasDoAlunoParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoAoAlunoComponent.validar(autenticado, aluno);
 
         PageableQuery.Result<PesquisarNotasDoAlunoNotaRetornoV1> resultado =
                 PageableQuery.<Nota, PesquisarNotasDoAlunoNotaRetornoV1>builder()

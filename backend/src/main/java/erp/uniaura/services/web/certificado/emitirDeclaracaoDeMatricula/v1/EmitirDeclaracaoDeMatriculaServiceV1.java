@@ -25,8 +25,8 @@ public class EmitirDeclaracaoDeMatriculaServiceV1 extends BaseService {
 
     // --- EMITE A DECLARAÇÃO DE MATRÍCULA EM PDF E REGISTRA A EMISSÃO ---
     @Transactional
-    public byte[] emitir(Long usuarioId, EmitirDeclaracaoDeMatriculaParamsV1 params) {
-        Aluno aluno = buscarAlunoParaEmissaoComponent.buscar(usuarioId, params.getAlunoUid());
+    public byte[] emitir(Long usuarioUid, EmitirDeclaracaoDeMatriculaParamsV1 params) {
+        Aluno aluno = buscarAlunoParaEmissaoComponent.buscar(usuarioUid, params.getAlunoUid());
 
         List<String> linhas = List.of(
                 "Declaramos, para os devidos fins, que " + aluno.getUsuario().getNome() + ", portador(a) da matrícula " + aluno.getMatriculaRA() + ",",
@@ -35,8 +35,8 @@ public class EmitirDeclaracaoDeMatriculaServiceV1 extends BaseService {
                 "Esta declaração é válida para todos os fins de comprovação de vínculo estudantil."
         );
 
-        String codigo = registrarEmissaoDeCertificadoComponent.registrar(usuarioId, aluno, TipoCertificado.DECLARACAO_MATRICULA);
+        String codigo = registrarEmissaoDeCertificadoComponent.registrarEmissaoCertificadoParaAuditoria(usuarioUid, aluno, TipoCertificado.DECLARACAO_MATRICULA);
 
-        return montarPdfDeCertificadoComponent.montar("DECLARAÇÃO DE MATRÍCULA", linhas, codigo);
+        return montarPdfDeCertificadoComponent.montarPdfCertificado("DECLARAÇÃO DE MATRÍCULA", linhas, codigo);
     }
 }

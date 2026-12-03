@@ -27,16 +27,16 @@ public class DetalharProcessoServiceV1 extends BaseService {
 
     // --- DETALHA O PROCESSO RESPEITANDO A VISIBILIDADE DAS MOVIMENTAÇÕES ---
     @Transactional(readOnly = true)
-    public DetalharProcessoRetornoV1 detalhar(Long usuarioId, DetalharProcessoParamsV1 params) {
+    public DetalharProcessoRetornoV1 detalhar(Long usuarioUid, DetalharProcessoParamsV1 params) {
         Processo processo = buscarProcesso(params);
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         boolean equipeAdministrativa = autenticado.getRole() == TipoUsuario.ADMIN
                 || autenticado.getRole() == TipoUsuario.COORDENADOR
                 || autenticado.getRole() == TipoUsuario.SECRETARIA;
 
         if (!equipeAdministrativa && !processo.getAluno().getUsuario().getId().equals(autenticado.getId())) {
-            throw new BusinessException("Você não tem permissão para consultar este processo.");
+            throw new BusinessException("Você não tem permissão para consultarHistoricoEscolar este processo.");
         }
 
         DetalharProcessoRetornoV1 retorno = new DetalharProcessoRetornoV1();

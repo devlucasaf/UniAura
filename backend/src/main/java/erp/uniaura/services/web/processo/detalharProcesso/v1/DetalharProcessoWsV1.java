@@ -27,7 +27,7 @@ public class DetalharProcessoWsV1 extends BaseWs {
             description = "Busca pelo uid ou pelo número de protocolo. O aluno só enxerga os próprios processos e não vê os despachos internos; "
                     + "a equipe (ADMIN, COORDENADOR e SECRETARIA) vê todos. "
                     + "Erro 422 se o processo não existir, se nenhum dos dois identificadores for informado ou se o usuário não tiver permissão para consultá-lo.")
-    public DetalharProcessoRetornoV1 detalhar(@LoggedInUserId String usuarioId, @Valid @ParameterObject DetalharProcessoParamsV1 params) {
-        return detalharProcessoServiceV1.detalhar(Long.valueOf(usuarioId), params);
+    public DetalharProcessoRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharProcessoParamsV1 params) {
+        return detalharProcessoServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

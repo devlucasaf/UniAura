@@ -26,7 +26,7 @@ public class AnalisarRelatorioDeEstagioWsV1 extends BaseWs {
     @Operation(summary = "Aprova ou rejeita um relatório de estágio",
             description = "Grava o resultado, as observações, quem analisou e quando; ao aprovar, soma as horas do relatório à carga horária cumprida do estágio. "
                     + "Erro 422 se o relatório não existir, se já tiver sido analisado ou se o resultado informado for PENDENTE.")
-    public void analisar(@LoggedInUserId String usuarioId, @Valid @RequestBody AnalisarRelatorioDeEstagioParamsV1 params) {
-        analisarRelatorioDeEstagioServiceV1.analisar(Long.valueOf(usuarioId), params);
+    public void analisar(@LoggedInUserId String usuarioUid, @Valid @RequestBody AnalisarRelatorioDeEstagioParamsV1 params) {
+        analisarRelatorioDeEstagioServiceV1.analisar(Long.valueOf(usuarioUid), params);
     }
 }

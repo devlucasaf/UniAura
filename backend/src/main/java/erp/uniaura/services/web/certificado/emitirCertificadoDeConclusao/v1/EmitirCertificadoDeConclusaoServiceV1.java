@@ -27,8 +27,8 @@ public class EmitirCertificadoDeConclusaoServiceV1 extends BaseService {
 
     // --- EMITE O CERTIFICADO DE CONCLUSÃO EM PDF PARA ALUNO FORMADO ---
     @Transactional
-    public byte[] emitir(Long usuarioId, EmitirCertificadoDeConclusaoParamsV1 params) {
-        Aluno aluno = buscarAlunoParaEmissaoComponent.buscar(usuarioId, params.getAlunoUid());
+    public byte[] emitir(Long usuarioUid, EmitirCertificadoDeConclusaoParamsV1 params) {
+        Aluno aluno = buscarAlunoParaEmissaoComponent.buscar(usuarioUid, params.getAlunoUid());
 
         if (aluno.getStatus() != StatusAluno.FORMADO) {
             throw new BusinessException("Só é possível emitir certificado de conclusão para alunos formados.");
@@ -41,8 +41,8 @@ public class EmitirCertificadoDeConclusaoServiceV1 extends BaseService {
                 "Este certificado é válido para todos os fins legais de comprovação de conclusão de curso."
         );
 
-        String codigo = registrarEmissaoDeCertificadoComponent.registrar(usuarioId, aluno, TipoCertificado.CERTIFICADO_CONCLUSAO);
+        String codigo = registrarEmissaoDeCertificadoComponent.registrarEmissaoCertificadoParaAuditoria(usuarioUid, aluno, TipoCertificado.CERTIFICADO_CONCLUSAO);
 
-        return montarPdfDeCertificadoComponent.montar("CERTIFICADO DE CONCLUSÃO", linhas, codigo);
+        return montarPdfDeCertificadoComponent.montarPdfCertificado("CERTIFICADO DE CONCLUSÃO", linhas, codigo);
     }
 }

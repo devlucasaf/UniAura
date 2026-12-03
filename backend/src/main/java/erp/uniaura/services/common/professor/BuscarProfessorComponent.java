@@ -25,10 +25,10 @@ public class BuscarProfessorComponent extends BaseComponent {
     }
 
     // --- O PROFESSOR DO USUÁRIO LOGADO, SE HOUVER; QUEM CHAMA DECIDE A MENSAGEM QUANDO NÃO HÁ ---
-    public Optional<Professor> buscarPorUsuarioId(Long usuarioId) {
+    public Optional<Professor> buscarPorUsuarioUid(Long usuarioUid) {
         return em()
-                .createQuery("select p from Professor p where p.usuario.id = :usuarioId", Professor.class)
-                .setParameter("usuarioId", usuarioId)
+                .createQuery("select p from Professor p where p.usuario.uid = :usuarioUid", Professor.class)
+                .setParameter("usuarioUid", usuarioUid)
                 .getResultStream()
                 .findFirst();
     }

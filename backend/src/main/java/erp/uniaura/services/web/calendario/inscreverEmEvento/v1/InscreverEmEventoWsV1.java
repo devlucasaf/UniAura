@@ -25,7 +25,7 @@ public class InscreverEmEventoWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Inscreve o usuário logado em um evento do calendário",
             description = "Erro 422 se o evento não existir, não for do tipo EVENTO, já tiver acontecido, se o usuário já estiver inscrito ou se as vagas tiverem acabado.")
-    public void inscrever(@LoggedInUserId String usuarioId, @Valid @RequestBody InscreverEmEventoParamsV1 params) {
-        inscreverEmEventoServiceV1.inscrever(Long.valueOf(usuarioId), params);
+    public void inscrever(@LoggedInUserId String usuarioUid, @Valid @RequestBody InscreverEmEventoParamsV1 params) {
+        inscreverEmEventoServiceV1.inscrever(Long.valueOf(usuarioUid), params);
     }
 }

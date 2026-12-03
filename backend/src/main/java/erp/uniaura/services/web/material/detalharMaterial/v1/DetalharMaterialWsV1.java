@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.material.detalharMaterial.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -24,7 +25,7 @@ public class DetalharMaterialWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_SECRETARIA'", "'ROLE_PROFESSOR'", "'ROLE_ALUNO'", "'ROLE_RESPONSAVEL'"})
     @Operation(summary = "Detalha um material didático",
             description = "Devolve os dados do material identificado pelo uid. Erro 422 se o material não existir.")
-    public DetalharMaterialRetornoV1 detalhar(@Valid @ParameterObject DetalharMaterialParamsV1 params) {
-        return detalharMaterialServiceV1.detalhar(params);
+    public DetalharMaterialRetornoV1 detalhar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject DetalharMaterialParamsV1 params) {
+        return detalharMaterialServiceV1.detalhar(Long.valueOf(usuarioUid), params);
     }
 }

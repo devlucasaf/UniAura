@@ -9,6 +9,9 @@ import erp.uniaura.persistence.entities.Frequencia;
 import erp.uniaura.services.common.aluno.BuscarAlunoComponent;
 import erp.uniaura.services.common.frequencia.CalcularPercentualDePresencaComponent;
 import erp.uniaura.services.common.frequencia.PercentualDePresenca;
+import erp.uniaura.persistence.entities.Usuario;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
+import erp.uniaura.services.common.aluno.VerificarAcessoAoAlunoComponent;
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,13 +27,18 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ConsultarResumoDeFrequenciaDoAlunoServiceV1 extends BaseService {
 
+    private final VerificarAcessoAoAlunoComponent verificarAcessoAoAlunoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
     private final BuscarAlunoComponent buscarAlunoComponent;
     private final CalcularPercentualDePresencaComponent calcularPercentualDePresencaComponent;
 
     // --- RESUMO DE FREQUÊNCIA DO ALUNO AGRUPADO POR DISCIPLINA ---
     @Transactional(readOnly = true)
-    public ConsultarResumoDeFrequenciaDoAlunoRetornoV1 consultar(ConsultarResumoDeFrequenciaDoAlunoParamsV1 params) {
+    public ConsultarResumoDeFrequenciaDoAlunoRetornoV1 consultar(Long usuarioUid, ConsultarResumoDeFrequenciaDoAlunoParamsV1 params) {
         Aluno aluno = buscarAlunoComponent.buscarPorUid(params.getAlunoUid());
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
+        verificarAcessoAoAlunoComponent.validar(autenticado, aluno);
 
         List<Frequencia> frequencias = em()
                 .createQuery("select f from Frequencia f where f.aluno = :aluno", Frequencia.class)

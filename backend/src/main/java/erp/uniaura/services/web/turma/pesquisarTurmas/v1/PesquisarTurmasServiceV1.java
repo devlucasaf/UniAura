@@ -4,11 +4,17 @@ import cloudsupport.persistence.PageableQuery;
 import cloudsupport.services.BaseService;
 
 import erp.uniaura.persistence.entities.Curso;
+import erp.uniaura.persistence.entities.TipoUsuario;
+import erp.uniaura.persistence.entities.TurmaDisciplina;
+import erp.uniaura.persistence.entities.Usuario;
 import erp.uniaura.persistence.entities.Professor;
 import erp.uniaura.persistence.entities.Turma;
 import erp.uniaura.services.common.curso.BuscarCursoComponent;
+import erp.uniaura.services.common.usuario.BuscarUsuarioComponent;
 
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,10 +29,13 @@ import java.util.List;
 public class PesquisarTurmasServiceV1 extends BaseService {
 
     private final BuscarCursoComponent buscarCursoComponent;
+    private final BuscarUsuarioComponent buscarUsuarioComponent;
 
     // --- PESQUISA TURMAS COM PAGINAÇÃO E FILTROS POR CÓDIGO, CURSO E PERÍODO ---
     @Transactional(readOnly = true)
-    public PesquisarTurmasRetornoV1 pesquisar(PesquisarTurmasParamsV1 params) {
+    public PesquisarTurmasRetornoV1 pesquisar(Long usuarioUid, PesquisarTurmasParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
+
         Curso curso = null;
         if (params.getCursoUid() != null) {
             curso = buscarCursoComponent.buscarPorUid(params.getCursoUid());
@@ -52,6 +61,18 @@ public class PesquisarTurmasServiceV1 extends BaseService {
 
                     if (params.getPeriodoLetivo() != null && !params.getPeriodoLetivo().isBlank()) {
                         filtros.add(cb().equal(from.get("periodoLetivo"), params.getPeriodoLetivo().trim()));
+                    }
+
+                    // --- O PROFESSOR SÓ ENXERGA AS TURMAS EM QUE LECIONA ALGUMA DISCIPLINA ---
+                    if (autenticado.getRole() == TipoUsuario.PROFESSOR) {
+                        Subquery<Long> lecionadas = criteria.subquery(Long.class);
+                        Root<TurmaDisciplina> vinculo = lecionadas.from(TurmaDisciplina.class);
+
+                        lecionadas.select(vinculo.get("id")).where(
+                                cb().equal(vinculo.get("turma"), from),
+                                cb().equal(vinculo.get("professor").get("usuario"), autenticado));
+
+                        filtros.add(cb().exists(lecionadas));
                     }
 
                     if (!filtros.isEmpty()) {

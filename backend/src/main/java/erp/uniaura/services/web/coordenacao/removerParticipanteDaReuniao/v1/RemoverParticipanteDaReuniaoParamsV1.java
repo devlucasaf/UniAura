@@ -15,7 +15,7 @@ public class RemoverParticipanteDaReuniaoParamsV1 {
     @NotNull(message = "O uid da reunião é obrigatório.")
     private Long reuniaoUid;
 
-    @Schema(description = "Identificador público do usuário convocado a remover")
+    @Schema(description = "Identificador público do usuário convocado a removerAluno")
     @NotNull(message = "O uid do usuário é obrigatório.")
     private Long usuarioUid;
 }

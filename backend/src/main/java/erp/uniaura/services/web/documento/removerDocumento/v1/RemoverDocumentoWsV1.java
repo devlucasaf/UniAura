@@ -26,7 +26,7 @@ public class RemoverDocumentoWsV1 extends BaseWs {
     @Operation(summary = "Remove um documento do aluno",
             description = "Apaga o registro e o arquivo. A equipe remove qualquer documento; o aluno só remove os próprios, e apenas enquanto estiverem PENDENTES. "
                     + "Erro 422 se o documento não existir, se for de outro aluno ou se já tiver sido analisado.")
-    public void remover(@LoggedInUserId String usuarioId, @Valid @RequestBody RemoverDocumentoParamsV1 params) {
-        removerDocumentoServiceV1.remover(Long.valueOf(usuarioId), params);
+    public void remover(@LoggedInUserId String usuarioUid, @Valid @RequestBody RemoverDocumentoParamsV1 params) {
+        removerDocumentoServiceV1.remover(Long.valueOf(usuarioUid), params);
     }
 }

@@ -25,9 +25,9 @@ public class RegistrarChamadaWsV1 extends BaseWs {
     @HasAnyAuthority({"'ROLE_ADMIN'", "'ROLE_COORDENADOR'", "'ROLE_PROFESSOR'"})
     @Operation(summary = "Registra as presenças e faltas de uma aula em lote",
             description = "Atualiza a presença e a justificativa de cada aluno informado; a justificativa só vale para faltas. "
-                    + "Só o professor responsável pela disciplina, a coordenação ou o admin podem registrar. "
+                    + "Só o professor responsável pela disciplina, a coordenação ou o admin podem registrarRefreshTokenRecemEmitido. "
                     + "Erro 422 se a aula não existir, se o usuário não for o professor responsável ou se algum aluno não tiver registro nesta aula.")
-    public void registrar(@LoggedInUserId String usuarioId, @Valid @RequestBody RegistrarChamadaParamsV1 params) {
-        registrarChamadaServiceV1.registrar(Long.valueOf(usuarioId), params);
+    public void registrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody RegistrarChamadaParamsV1 params) {
+        registrarChamadaServiceV1.registrar(Long.valueOf(usuarioUid), params);
     }
 }

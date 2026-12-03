@@ -27,7 +27,7 @@ public class CadastrarAcompanhamentoEspecialWsV1 extends BaseWs {
     @Operation(summary = "Abre o acompanhamento de um aluno especial",
             description = "Cria o acompanhamento com status ATIVO e devolve o uid gerado; quem abre fica como responsável pelo acompanhamento. "
                     + "Erro 422 se o aluno não existir ou se já houver acompanhamento em andamento (ATIVO ou SUSPENSO) do mesmo aluno para esse tipo de necessidade.")
-    public Uid cadastrar(@LoggedInUserId String usuarioId, @Valid @RequestBody CadastrarAcompanhamentoEspecialParamsV1 params) {
-        return cadastrarAcompanhamentoEspecialServiceV1.cadastrar(Long.valueOf(usuarioId), params);
+    public Uid cadastrar(@LoggedInUserId String usuarioUid, @Valid @RequestBody CadastrarAcompanhamentoEspecialParamsV1 params) {
+        return cadastrarAcompanhamentoEspecialServiceV1.cadastrarAcompanhamentoAlunoEspecial(Long.valueOf(usuarioUid), params);
     }
 }

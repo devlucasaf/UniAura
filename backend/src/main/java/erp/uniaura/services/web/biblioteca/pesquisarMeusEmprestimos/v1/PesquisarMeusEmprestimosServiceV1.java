@@ -24,8 +24,8 @@ public class PesquisarMeusEmprestimosServiceV1 extends BaseService {
 
     // --- PESQUISA OS EMPRÉSTIMOS DO USUÁRIO LOGADO COM PAGINAÇÃO ---
     @Transactional(readOnly = true)
-    public PesquisarMeusEmprestimosRetornoV1 pesquisar(Long usuarioId, PesquisarMeusEmprestimosParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public PesquisarMeusEmprestimosRetornoV1 pesquisar(Long usuarioUid, PesquisarMeusEmprestimosParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         PageableQuery.Result<PesquisarMeusEmprestimosEmprestimoRetornoV1> resultado =
                 PageableQuery.<Emprestimo, PesquisarMeusEmprestimosEmprestimoRetornoV1>builder()

@@ -1,6 +1,7 @@
 package erp.uniaura.services.web.material.pesquisarMateriaisDaTurmaDisciplina.v1;
 
 import cloudsupport.security.HasAnyAuthority;
+import cloudsupport.security.LoggedInUserId;
 import cloudsupport.services.web.BaseWs;
 import cloudsupport.services.web.Ws;
 
@@ -25,7 +26,7 @@ public class PesquisarMateriaisDaTurmaDisciplinaWsV1 extends BaseWs {
     @Operation(summary = "Pesquisa os materiais de uma disciplina em uma turma",
             description = "Lista os materiais didáticos da disciplina ('disciplinaUid') na turma ('turmaUid'). A paginação usa 'de' e 'qtd'; "
                     + "a ordenação usa 'ordem' (+campo ou -campo), por padrão os mais recentes primeiro. Sem materiais, devolve a lista vazia.")
-    public PesquisarMateriaisDaTurmaDisciplinaRetornoV1 pesquisar(@Valid @ParameterObject PesquisarMateriaisDaTurmaDisciplinaParamsV1 params) {
-        return pesquisarMateriaisDaTurmaDisciplinaServiceV1.pesquisar(params);
+    public PesquisarMateriaisDaTurmaDisciplinaRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarMateriaisDaTurmaDisciplinaParamsV1 params) {
+        return pesquisarMateriaisDaTurmaDisciplinaServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

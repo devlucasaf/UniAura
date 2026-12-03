@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 public class RemoverAtividadeComplementarParamsV1 {
 
-    @Schema(description = "Identificador público da atividade a remover")
+    @Schema(description = "Identificador público da atividade a removerAluno")
     @NotNull(message = "O uid da atividade é obrigatório.")
     private Long uid;
 }

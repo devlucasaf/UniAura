@@ -21,10 +21,10 @@ public class MarcarNotificacaoComoLidaServiceV1 extends BaseService {
 
     // --- MARCA COMO LIDA UMA NOTIFICAÇÃO DO PRÓPRIO USUÁRIO; MARCAR DE NOVO NÃO FAZ NADA ---
     @Transactional
-    public void marcar(Long usuarioId, MarcarNotificacaoComoLidaParamsV1 params) {
+    public void marcar(Long usuarioUid, MarcarNotificacaoComoLidaParamsV1 params) {
         Notificacao notificacao = buscarNotificacaoComponent.buscarPorUid(params.getUid());
 
-        if (!notificacao.getUsuario().getId().equals(usuarioId)) {
+        if (!notificacao.getUsuario().getUid().equals(usuarioUid)) {
             throw new BusinessException("Notificação não encontrada.");
         }
 

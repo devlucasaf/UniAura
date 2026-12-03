@@ -21,11 +21,11 @@ public class LancarNotaDaBancaServiceV1 extends BaseService {
 
     // --- LANÇA A NOTA DO MEMBRO DA BANCA, VALIDANDO SE É O PRÓPRIO PROFESSOR ---
     @Transactional
-    public void lancar(Long usuarioId, LancarNotaDaBancaParamsV1 params) {
+    public void lancar(Long usuarioUid, LancarNotaDaBancaParamsV1 params) {
         BancaTccMembro membro = findByUid(BancaTccMembro.class, params.getMembroUid())
                 .orElseThrow(() -> new BusinessException("Membro da banca não encontrado."));
 
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         if (autenticado.getRole() == TipoUsuario.PROFESSOR && !membro.getProfessor().getUsuario().getId().equals(autenticado.getId())) {
             throw new BusinessException("Cada professor só pode lançar a própria nota na banca.");

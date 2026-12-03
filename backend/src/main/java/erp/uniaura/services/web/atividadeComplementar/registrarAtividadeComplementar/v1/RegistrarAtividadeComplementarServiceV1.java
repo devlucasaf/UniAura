@@ -21,8 +21,8 @@ public class RegistrarAtividadeComplementarServiceV1 extends BaseService {
 
     // --- O ALUNO REGISTRA A ATIVIDADE; ELA NASCE PENDENTE ATÉ A COORDENAÇÃO ANALISAR ---
     @Transactional
-    public Uid registrar(Long usuarioId, RegistrarAtividadeComplementarParamsV1 params) {
-        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioId(usuarioId);
+    public Uid registrar(Long usuarioUid, RegistrarAtividadeComplementarParamsV1 params) {
+        Aluno aluno = buscarAlunoComponent.buscarPorUsuarioUid(usuarioUid);
 
         AtividadeComplementar atividade = new AtividadeComplementar();
 

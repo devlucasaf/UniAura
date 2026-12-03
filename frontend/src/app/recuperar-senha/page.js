@@ -27,7 +27,7 @@ export default function RecuperarSenhaPage() {
                                 </Suspense>
 
                                 <p className="site-auth-rodape">
-                                    <Link className="site-link-voltar" href="/portal-do-aluno/login">
+                                    <Link className="site-link-voltar" href="/seguranca/login">
                                         <span className="site-seta-voltar" aria-hidden="true">←</span> Voltar ao login
                                     </Link>
                                 </p>

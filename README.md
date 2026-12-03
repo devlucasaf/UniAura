@@ -287,7 +287,7 @@ Como alternativa, use variáveis de ambiente:
 |---|---|---|
 | `SPRING_PROFILES_ACTIVE` | perfil ativo | `local` |
 | `DB_USER` / `DB_PASS` | credenciais do SQL Server | — |
-| `JWT_SECRET` | segredo de assinatura do JWT | `change-me-in-production` |
+| `JWT_SECRET` | segredo de assinatura do JWT (mínimo de 32 caracteres; **sem valor padrão**, a aplicação não sobe sem ele) | — |
 | `MAIL_HOST` / `MAIL_PORT` / `MAIL_USER` / `MAIL_PASS` | SMTP | `smtp.gmail.com` / `587` |
 | `STORAGE_TYPE` / `STORAGE_LOCAL_PATH` | armazenamento de uploads | `local` / `./storage` |
 | `START_FRONTEND` | backend inicia o frontend junto (dev) | `true` |
@@ -297,11 +297,10 @@ Como alternativa, use variáveis de ambiente:
 Ao subir o Spring Boot:
 
 - O **Liquibase** cria/atualiza o schema (o Hibernate apenas valida com `ddl-auto=validate`).
-- O **`AdminSeeder`** cria o administrador inicial na primeira execução (idempotente):
-  - **email:** `admin@escola.com`
-  - **senha:** `admin123` (hash BCrypt)
-
-  Troque essa senha após o primeiro login.
+- O **`AdminSeeder`** cria o administrador inicial **só se o sistema ainda não tiver nenhum**. Não existe senha padrão:
+  defina antes as variáveis de ambiente `UNIAURA_ADMIN_EMAIL` e `UNIAURA_ADMIN_SENHA` (mínimo de 12 caracteres), ou as
+  chaves `uniaura.admin.email` e `uniaura.admin.senha` no `application-local.properties`. A senha nunca é registrada no log.
+  Sem elas e sem nenhum administrador, a aplicação se recusa a subir.
 
 > ⚠️ O banco muda só por migrations do Liquibase: para alterar uma tabela, crie um novo arquivo em
 > `db/changelog/changes/` (ex.: `002-...sql`) e inclua no `db.changelog-master.xml`. Nunca edite um já executado.

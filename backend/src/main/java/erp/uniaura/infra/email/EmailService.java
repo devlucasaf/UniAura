@@ -24,6 +24,12 @@ public interface EmailService {
     // --- AVISA QUEM ESTAVA NA FILA DE RESERVA QUE O LIVRO ESTÁ DISPONÍVEL PARA RETIRADA ---
     void notificarReservaDisponivel(String destinatario, String nome, String livroTitulo, LocalDateTime prazoRetirada);
 
+    // --- ENVIA O CÓDIGO PARA REDEFINIR A SENHA ---
+    void enviarCodigoDeRecuperacao(String destinatario, String nome, String codigo, int validadeMinutos);
+
+    // --- ENVIA O LINK PARA CONFIRMAR O CADASTRO FEITO PELO SITE; SÓ DEPOIS DELE O ACESSO É ATIVADO ---
+    void enviarConfirmacaoDeCadastro(String destinatario, String nome, String link, int validadeHoras);
+
     // --- AVISA O ALUNO QUE UMA NOTA FOI LANÇADA PARA ELE ---
     void notificarNotaLancada(String destinatario, String nome, String disciplina, BigDecimal valor);
 }

@@ -29,9 +29,9 @@ public class CancelarProcessoServiceV1 extends BaseService {
 
     // --- CANCELA O PROCESSO PELO PRÓPRIO ALUNO E REGISTRA A MOVIMENTAÇÃO ---
     @Transactional
-    public void cancelar(Long usuarioId, CancelarProcessoParamsV1 params) {
+    public void cancelar(Long usuarioUid, CancelarProcessoParamsV1 params) {
         Processo processo = buscarProcessoComponent.buscarPorUid(params.getUid());
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
 
         if (!processo.getAluno().getUsuario().getId().equals(autenticado.getId())) {
             throw new BusinessException("Apenas o aluno autor do processo pode cancelá-lo.");

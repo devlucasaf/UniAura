@@ -26,7 +26,7 @@ public class ReservarLivroWsV1 extends BaseWs {
     @Operation(summary = "Reserva um livro para o usuário autenticado",
             description = "Coloca o usuário no fim da fila de reservas do livro e devolve o uid e a posição. "
                     + "Erro 422 se o livro não existir, se houver exemplar disponível (nesse caso basta pedir o empréstimo) ou se o usuário já tiver reserva ativa do livro.")
-    public ReservarLivroRetornoV1 reservar(@LoggedInUserId String usuarioId, @Valid @RequestBody ReservarLivroParamsV1 params) {
-        return reservarLivroServiceV1.reservar(Long.valueOf(usuarioId), params);
+    public ReservarLivroRetornoV1 reservar(@LoggedInUserId String usuarioUid, @Valid @RequestBody ReservarLivroParamsV1 params) {
+        return reservarLivroServiceV1.reservar(Long.valueOf(usuarioUid), params);
     }
 }

@@ -176,7 +176,7 @@ export default function HomeInstitucionalPage() {
     };
 
     // -- FUNÇÃO PARA REDIRECIONAR PARA O PORTAL DO ALUNO ---
-    const irParaPortal = () => router.push("/portal-do-aluno/login");
+    const irParaPortal = () => router.push("/seguranca/login");
 
     // --- FUNÇÃO DE ENVIO DE FORMULÁRIO DE CONTATO ---
     const enviarContato = (evento) => {

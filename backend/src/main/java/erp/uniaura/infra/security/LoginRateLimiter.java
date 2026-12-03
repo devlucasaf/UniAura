@@ -1,52 +1,46 @@
 package erp.uniaura.infra.security;
 
-import cloudsupport.services.BusinessException;
+import erp.uniaura.services.common.seguranca.RegistrarRequisicaoComponent;
+
+import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
-import java.time.Instant;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.Locale;
 
 @Component
+@RequiredArgsConstructor
 public class LoginRateLimiter {
 
     private static final int MAX_TENTATIVAS = 5;
-    private static final Duration JANELA_BLOQUEIO = Duration.ofMinutes(15);
+    private static final Duration JANELA = Duration.ofMinutes(15);
+    private static final int TAMANHO_MAXIMO_DO_EMAIL_NA_CHAVE = 120;
 
-    private final Map<String, Tentativas> tentativasPorEmail = new ConcurrentHashMap<>();
+    private final RegistrarRequisicaoComponent registrarRequisicaoComponent;
 
-    // --- BLOQUEIA O LOGIN SE O E-MAIL JÁ ATINGIU O LIMITE DE TENTATIVAS FALHAS NA JANELA ATUAL ---
-    public void verificarBloqueioLoginEmail(String email) {
-        Tentativas tentativas = tentativasPorEmail.get(normalizar(email));
-        if (tentativas == null) {
-            return;
-        }
-
-        if (tentativas.quantidade() >= MAX_TENTATIVAS && Instant.now().isBefore(tentativas.expiraEm())) {
-            throw new BusinessException("Muitas tentativas de login falhas. Tente novamente em alguns minutos.");
-        }
+    // --- CONTA A TENTATIVA E LANÇA 429 SE O E-MAIL JÁ USOU TODAS AS DA JANELA ---
+    public void registrarTentativa(String email) {
+        registrarRequisicaoComponent.registrarTransacaoPropriaRequisicao(chave(email), MAX_TENTATIVAS, JANELA);
     }
 
-    // --- REGISTRA UMA TENTATIVA DE LOGIN FALHA, ACUMULANDO NA JANELA ATUAL ---
-    public void registrarFalhaLogin(String email) {
-        tentativasPorEmail.compute(normalizar(email), (chave, atual) -> {
-            if (atual == null || !Instant.now().isBefore(atual.expiraEm())) {
-                return new Tentativas(1, Instant.now().plus(JANELA_BLOQUEIO));
-            }
-            return new Tentativas(atual.quantidade() + 1, atual.expiraEm());
-        });
-    }
-
-    // --- LIMPA O HISTÓRICO DE TENTATIVAS APÓS UM LOGIN BEM-SUCEDIDO ---
+    // --- LOGIN CERTO: AS TENTATIVAS ANTERIORES DAQUELE E-MAIL DEIXAM DE CONTAR ---
     public void registrarSucesso(String email) {
-        tentativasPorEmail.remove(normalizar(email));
+        registrarRequisicaoComponent.apagarTransacaoPropriaRegistros(chave(email));
     }
 
-    // --- NORMALIZA O E-MAIL PARA EVITAR BYPASS POR DIFERENÇA DE CAIXA ---
-    private String normalizar(String email) {
-        return email == null ? "" : email.trim().toLowerCase();
-    }
+    // --- NORMALIZA O E-MAIL PARA NÃO HAVER BYPASS POR DIFERENÇA DE CAIXA OU DE ESPAÇOS ---
+    private String chave(String email) {
+        String normalizado = "";
 
+        if (email != null) {
+            normalizado = email.trim().toLowerCase(Locale.ROOT);
+        }
+
+        if (normalizado.length() > TAMANHO_MAXIMO_DO_EMAIL_NA_CHAVE) {
+            normalizado = normalizado.substring(0, TAMANHO_MAXIMO_DO_EMAIL_NA_CHAVE);
+        }
+
+        return "login|" + normalizado;
+    }
 }

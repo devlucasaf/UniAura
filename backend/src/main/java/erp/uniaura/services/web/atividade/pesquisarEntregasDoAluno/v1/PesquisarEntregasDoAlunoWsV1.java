@@ -27,7 +27,7 @@ public class PesquisarEntregasDoAlunoWsV1 extends BaseWs {
             description = "Lista as entregas do aluno, filtrando opcionalmente por status. O aluno só consulta as próprias entregas e o responsável só as dos alunos vinculados a ele; "
                     + "a equipe e os professores consultam de qualquer aluno. A paginação usa 'de' e 'qtd'; a ordenação usa 'ordem' (+campo ou -campo). "
                     + "Erro 422 se o aluno não existir ou se o usuário não tiver permissão para consultá-lo.")
-    public PesquisarEntregasDoAlunoRetornoV1 pesquisar(@LoggedInUserId String usuarioId, @Valid @ParameterObject PesquisarEntregasDoAlunoParamsV1 params) {
-        return pesquisarEntregasDoAlunoServiceV1.pesquisar(Long.valueOf(usuarioId), params);
+    public PesquisarEntregasDoAlunoRetornoV1 pesquisar(@LoggedInUserId String usuarioUid, @Valid @ParameterObject PesquisarEntregasDoAlunoParamsV1 params) {
+        return pesquisarEntregasDoAlunoServiceV1.pesquisar(Long.valueOf(usuarioUid), params);
     }
 }

@@ -25,8 +25,8 @@ public class RemoverMaterialServiceV1 extends BaseService {
 
     // --- REMOVE O MATERIAL E SEU ARQUIVO APÓS VALIDAR A AUTORIZAÇÃO ---
     @Transactional
-    public void remover(Long usuarioId, RemoverMaterialParamsV1 params) {
-        Usuario autenticado = buscarUsuarioComponent.buscarPorId(usuarioId);
+    public void remover(Long usuarioUid, RemoverMaterialParamsV1 params) {
+        Usuario autenticado = buscarUsuarioComponent.buscarAutenticadoPorUid(usuarioUid);
         Material material = buscarMaterialComponent.buscarPorUid(params.getUid());
 
         verificarAutorizacaoDoMaterialComponent.validarPodeEditar(material, autenticado);

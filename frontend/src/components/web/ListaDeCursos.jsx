@@ -46,6 +46,8 @@ export default function ListaDeCursos({ titulo, subtitulo, filtros, cards, rotaB
                                             strokeWidth="1.8"
                                             strokeLinecap="round"
                                             strokeLinejoin="round"
+                                            // SVG ESTÁTICO DO REPOSITÓRIO (src/data/cursosCatalogo.js), NUNCA DA API NEM DO USUÁRIO
+                                            // eslint-disable-next-line react/no-danger
                                             dangerouslySetInnerHTML={{ __html: card.iconeSvg }}
                                         />
                                     </div>
